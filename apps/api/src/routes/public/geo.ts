@@ -1,6 +1,7 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { query, one } from '../../db.js';
 import { HttpError, todayISO } from '../../lib/core.js';
+import { publicMediaUrl } from '../../lib/storage.js';
 
 const NEXT_EDITION_SQL = `
   SELECT jsonb_build_object(
@@ -221,7 +222,7 @@ export const geoRoutes: FastifyPluginAsync = async (fastify) => {
         latitude: Number(r.latitude),
         longitude: Number(r.longitude),
         festival_count: Number(r.festival_count),
-        primary_photo: r.primary_thumb_key ? { thumb: `/media/${r.primary_thumb_key}`, medium: `/media/${r.primary_thumb_key.replace('thumb.webp', 'medium.webp')}` } : null,
+        primary_photo: r.primary_thumb_key ? { thumb: publicMediaUrl(r.primary_thumb_key), medium: publicMediaUrl(r.primary_thumb_key.replace('thumb.webp', 'medium.webp')) } : null,
         next_edition: r.next_edition ?? null,
       })),
     };
