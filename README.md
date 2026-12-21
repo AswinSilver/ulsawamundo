@@ -80,7 +80,7 @@ ulsavam-kerala/
 
 ## Tech stack
 
-* **Frontend:** React 18, TypeScript, Vite 5, Tailwind CSS, Three.js + `@react-three/fiber` + `@react-three/drei` (home map), Leaflet + `leaflet.markercluster` (district/taluk maps), Framer Motion, Zustand, Recharts (admin charts), `@simplewebauthn/browser`. Bricolage Grotesque and Noto Sans Malayalam are self-hosted via Fontsource.
+* **Frontend:** React 18, TypeScript, Vite 5, Tailwind CSS, Three.js + `@react-three/fiber` + `@react-three/drei` (home map), Leaflet + `leaflet.markercluster` (district/taluk maps), Framer Motion, Zustand, Recharts (admin charts), `@simplewebauthn/browser`. Instrument Sans and Noto Sans Malayalam are self-hosted via Fontsource.
 * **Backend:** Node.js 20+, TypeScript (ESM), Fastify 5, Zod, `pg`, PostGIS, `sharp` (WebP re-encoding, EXIF/GPS stripping).
 * **Security:** `@node-rs/argon2` (argon2id), `otplib` (TOTP), `@simplewebauthn/server` (passkeys), `@fastify/helmet`, `@fastify/rate-limit`, `@fastify/cookie`.
 * **Storage:** local disk by default; S3-compatible object storage (`@aws-sdk/client-s3`) for production.

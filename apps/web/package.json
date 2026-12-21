@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource/noto-sans-malayalam": "^5.1.0",
     "@react-three/drei": "^9.120.4",
     "@react-three/fiber": "^8.17.10",

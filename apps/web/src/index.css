@@ -1,4 +1,4 @@
-@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource-variable/instrument-sans/index.css';
 @import '@fontsource/noto-sans-malayalam/400.css';
 @import '@fontsource/noto-sans-malayalam/600.css';
 @import '@fontsource/noto-sans-malayalam/700.css';
@@ -523,7 +523,7 @@ html[data-theme='dark'] .pub .leaflet-tile-pane {
   border-radius: 999px;
   background: rgb(var(--c-surface));
   color: rgb(var(--c-ink-900));
-  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   border: 1.5px solid rgb(var(--c-ink-900));
@@ -560,7 +560,7 @@ html[data-theme='dark'] .pub .leaflet-tile-pane {
 }
 .leaflet-popup-content {
   margin: 12px 14px;
-  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
   font-size: 14px;
   color: rgb(var(--c-ink-900));
   line-height: 1.5;
@@ -570,7 +570,7 @@ html[data-theme='dark'] .pub .leaflet-tile-pane {
   box-shadow: none;
 }
 .leaflet-container {
-  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
   background: rgb(var(--c-sunk));
 }
 .leaflet-container a {
@@ -587,7 +587,7 @@ html[data-theme='dark'] .pub .leaflet-tile-pane {
   background: rgb(var(--c-surface)) !important;
   border-color: rgb(var(--c-rule)) !important;
   border-radius: 0 !important;
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
 }
 .leaflet-bar a:hover {
   background: rgb(var(--c-sunk)) !important;
@@ -597,7 +597,7 @@ html[data-theme='dark'] .pub .leaflet-tile-pane {
   line-height: 1.4 !important;
   background: rgb(var(--c-surface) / 0.92) !important;
   color: rgb(var(--c-ink-600)) !important;
-  font-family: 'Source Serif 4 Variable', 'Noto Sans Malayalam', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
 }
 .leaflet-control-attribution a {
   color: rgb(var(--c-ink-700)) !important;
@@ -611,13 +611,13 @@ html[data-theme='dark'] .pub .leaflet-tile-pane {
 }
 .ul-pop-badge {
   margin-bottom: 3px;
-  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: rgb(var(--c-ink-500));
 }
 .ul-pop-title {
-  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.25;
@@ -655,7 +655,7 @@ html[data-theme='dark'] .pub .leaflet-tile-pane {
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
-  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.1;
@@ -708,7 +708,7 @@ html[data-theme='dark'] .pub .leaflet-tile-pane {
 }
 .kmap-tip strong {
   display: block;
-  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.25;
@@ -717,7 +717,7 @@ html[data-theme='dark'] .pub .leaflet-tile-pane {
 .kmap-tip span {
   display: block;
   margin-top: 2px;
-  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
   font-size: 13px;
   line-height: 1.4;
   color: rgb(var(--c-ink-600));
@@ -730,7 +730,7 @@ html[data-theme='dark'] .pub .leaflet-tile-pane {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-family: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Malayalam', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 500;
   color: rgb(var(--c-ink-600));
