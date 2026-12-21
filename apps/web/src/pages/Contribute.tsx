@@ -11,7 +11,7 @@ import type { Category, DistrictFeature, FeatureCollection, InstitutionListItem 
 import { DateField, ErrorSummary, Field, Notice, Select, Spinner } from '@/components/ui';
 import { PinPickerMap } from '@/components/PlacesMap';
 
-const MAX_PHOTOS = 6;
+const MAX_PHOTOS = 1;
 const MAX_BYTES = 8 * 1024 * 1024;
 const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const PLACE_SEARCH_LIMIT = 6;
@@ -59,7 +59,7 @@ function PhotoPicker({
     const next = [...files];
     for (const f of Array.from(list)) {
       if (next.length >= MAX_PHOTOS) {
-        setLocalError(t(`You can attach up to ${MAX_PHOTOS} photos.`, `പരമാവധി ${MAX_PHOTOS} ഫോട്ടോകൾ അറ്റാച്ച് ചെയ്യാം.`));
+        setLocalError(t('You can attach only one photo.', 'ഒരു ഫോട്ടോ മാത്രം അറ്റാച്ച് ചെയ്യാം.'));
         break;
       }
       if (!PHOTO_TYPES.includes(f.type)) {
@@ -79,7 +79,7 @@ function PhotoPicker({
   return (
     <div id="photos" tabIndex={-1} className="focus:outline-none">
       <span className="label">
-        {t('Photos', 'ഫോട്ടോകൾ')} <span className="font-normal text-ink-500">({t('optional', 'നിർബന്ധമല്ല')})</span>
+        {t('Photo', 'ഫോട്ടോ')} <span className="font-normal text-ink-500">({t('optional', 'നിർബന്ധമല്ല')})</span>
       </span>
       <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
         {previews.map((p, i) => (
@@ -107,19 +107,18 @@ function PhotoPicker({
             className="flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded-[4px] border border-dashed border-rule bg-paper text-ink-600 transition-colors hover:border-ink-700 hover:text-ink-900"
           >
             <ImagePlus size={20} aria-hidden />
-            <span className="text-[13px] font-medium">{t('Add photos', 'ഫോട്ടോകൾ ചേർക്കുക')}</span>
-            <span className="tnum text-[13px] text-ink-500">{files.length}/{MAX_PHOTOS}</span>
+            <span className="text-[13px] font-medium">{t('Add a photo', 'ഫോട്ടോ ചേർക്കുക')}</span>
           </button>
         )}
       </div>
-      <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" multiple className="hidden" onChange={(e) => add(e.target.files)} />
+      <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => add(e.target.files)} />
       <div
         id="photos-hint"
         className="mt-2 text-sm leading-relaxed text-ink-500"
       >
         {t(
-          'JPEG, PNG or WebP, up to 8 MB each. Photos are re-encoded, stripped of location data and reviewed before they appear.',
-          'JPEG, PNG അല്ലെങ്കിൽ WebP, ഓരോന്നും പരമാവധി 8 MB. ഫോട്ടോകൾ വീണ്ടും എൻകോഡ് ചെയ്ത്, ലൊക്കേഷൻ വിവരങ്ങൾ നീക്കി, പരിശോധിച്ച ശേഷം മാത്രം പ്രദർശിപ്പിക്കുന്നു.',
+          'JPEG, PNG or WebP, up to 8 MB. One photo per submission, re-encoded, stripped of location data and reviewed before it appears.',
+          'JPEG, PNG അല്ലെങ്കിൽ WebP, പരമാവധി 8 MB. സമർപ്പണത്തിന് ഒരു ഫോട്ടോ മാത്രം; ഫോട്ടോ വീണ്ടും എൻകോഡ് ചെയ്ത്, ലൊക്കേഷൻ വിവരങ്ങൾ നീക്കി, പരിശോധിച്ച ശേഷം മാത്രം പ്രദർശിപ്പിക്കുന്നു.',
         )}
       </div>
       {(localError || error) && (
@@ -856,9 +855,9 @@ export default function ContributePage() {
             )}
           </fieldset>
 
-          {/* Photos and source */}
+          {/* Photo and source */}
           <fieldset className="mt-8 border-t border-rule pt-7">
-            <legend className="float-left w-full font-display text-[20px] font-semibold leading-snug text-ink-900">{t('Photos and source', 'ഫോട്ടോകളും സ്രോതസ്സും')}</legend>
+            <legend className="float-left w-full font-display text-[20px] font-semibold leading-snug text-ink-900">{t('Photo and source', 'ഫോട്ടോയും സ്രോതസ്സും')}</legend>
             <div className="clear-both grid gap-4 pt-4">
               <PhotoPicker files={photos} onChange={(next) => { setPhotos(next); clearError('photos'); }} error={errors.photos} disabled={submitting} />
               <Field

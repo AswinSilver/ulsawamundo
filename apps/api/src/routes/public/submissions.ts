@@ -137,7 +137,7 @@ export const submissionRoutes: FastifyPluginAsync = async (fastify) => {
         }
         throw new HttpError(400, 'The submission could not be read. Please try again.', 'bad_multipart');
       }
-      if (tooManyFiles) throw new HttpError(400, `Please upload at most ${MAX_FILES_PER_SUBMISSION} photos.`, 'too_many_files');
+      if (tooManyFiles) throw new HttpError(400, 'Please upload only one photo.', 'too_many_files');
       if (badField) throw new HttpError(400, 'Too many fields in the submission.', 'bad_request');
 
       const kind = fields.kind as (typeof SUBMISSION_KINDS)[number];

@@ -20,7 +20,7 @@ The map is the landing page. There are no accounts, no editorial sections and no
 | Upcoming | `/upcoming` | Chronological feed grouped by month, with optional date/tradition/district filters |
 | Calendar | `/calendar` | Month-by-month view of upcoming dates |
 | Search | `/search` | Full-text search over festivals and institutions (`noindex`) |
-| Contribute | `/contribute` | No-account form to add an ulsavam or perunnal: name, date, place (search a listed temple or church, or choose Not listed yet to add a new one with a map pin) and up to 6 optional photos; queued for hand review |
+| Contribute | `/contribute` | No-account form to add an ulsavam or perunnal: name, date, place (search a listed temple or church, or choose Not listed yet to add a new one with a map pin) and one optional photo; queued for hand review |
 | Privacy notice | `/privacy` | Bilingual (English/Malayalam) notice of what the site stores, the cookies and local storage it uses, and how to ask for a correction or removal |
 | Terms of use | `/terms` | Bilingual terms for using the site and contributing dates, text and photos |
 | About | `/about` | How the dataset is built, its sources and its limits |
@@ -173,7 +173,7 @@ Base URL: `/api`. Health check: `GET /api/health`. Errors use one envelope: `{ "
 | Festivals | `GET /festivals` (when=today/upcoming, district, taluk, category, from/to, pagination), `GET /festivals/calendar?from&to`, `GET /festivals/:slug` (editions grouped, photos, siblings) |
 | Discovery | `GET /discovery/overview` (totals, today/week/month windows, categories, upcoming, monthly counts), `GET /discovery/upcoming` |
 | Search & meta | `GET /search?q=`, `GET /meta` (categories, institution types, correction fields, upload limits) |
-| Contributions | `POST /submissions` (multipart: `kind`, `payload`, optional `photos[]`) → `201 { status: "pending", kind, photo_count, duplicate_warning, message }` |
+| Contributions | `POST /submissions` (multipart: `kind`, `payload`, optional single `photos` file) → `201 { status: "pending", kind, photo_count, duplicate_warning, message }` |
 
 All submissions are stored in separate pending tables (`community_submissions`, `submission_photos`) and never appear publicly until approved.
 

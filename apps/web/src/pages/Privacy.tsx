@@ -3,7 +3,7 @@ import { breadcrumbJsonLd, usePageMeta } from '@/lib/meta';
 import { useI18n } from '@/lib/i18n';
 import { Crumbs } from '@/components/ui';
 
-const UPDATED_ISO = '2026-12-20';
+const UPDATED_ISO = '2026-12-21';
 
 function Code({ children }: { children: string }) {
   return <code className="rounded-[3px] border border-rule bg-sunk px-1.5 py-0.5 font-sans text-[13px] font-medium text-ink-800">{children}</code>;
@@ -98,8 +98,8 @@ export default function PrivacyPage() {
           <li>
             <strong className="font-semibold text-ink-900">{t('What you type. ', 'നിങ്ങൾ നൽകുന്ന വിവരങ്ങൾ. ')}</strong>
             {t(
-              'The proposed ulsavam or perunnal details (name, category, dates, district, place name, optional coordinates, photos and a source note) and, if you choose to fill them in, your name and contact (email or phone). Your name and contact are used only if a moderator needs to follow up and are never shown on public pages. Approved entries publish only the festival details and approved photos.',
-              'നിർദ്ദേശിക്കുന്ന ഉത്സവത്തിന്റെയോ പെരുന്നാളിന്റെയോ വിവരങ്ങൾ (പേര്, തരം, തീയതികൾ, ജില്ല, സ്ഥലനാമം, ഐച്ഛിക കോർഡിനേറ്റുകൾ, ഫോട്ടോകൾ, സ്രോതസ്സ് കുറിപ്പ്), നിങ്ങൾ നൽകാൻ തീരുമാനിക്കുന്നെങ്കിൽ പേരും ബന്ധപ്പെടാനുള്ള വിവരവും (ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ). മോഡറേറ്റർക്ക് ബന്ധപ്പെടേണ്ടിവന്നാൽ മാത്രമാണ് പേരും ബന്ധപ്പെടാനുള്ള വിവരവും ഉപയോഗിക്കുന്നത്; അവ പൊതു പേജുകളിൽ ഒരിക്കലും കാണിക്കുന്നില്ല. അംഗീകരിക്കപ്പെട്ട എൻട്രികളിൽ ഉത്സവ വിവരങ്ങളും അംഗീകരിച്ച ഫോട്ടോകളും മാത്രം പ്രസിദ്ധീകരിക്കുന്നു.',
+              'The proposed ulsavam or perunnal details (name, category, dates, district, place name, optional coordinates, a photo and a source note) and, if you choose to fill them in, your name and contact (email or phone). Your name and contact are used only if a moderator needs to follow up and are never shown on public pages. Approved entries publish only the festival details and the approved photo.',
+              'നിർദ്ദേശിക്കുന്ന ഉത്സവത്തിന്റെയോ പെരുന്നാളിന്റെയോ വിവരങ്ങൾ (പേര്, തരം, തീയതികൾ, ജില്ല, സ്ഥലനാമം, ഐച്ഛിക കോർഡിനേറ്റുകൾ, ഒരു ഫോട്ടോ, സ്രോതസ്സ് കുറിപ്പ്), നിങ്ങൾ നൽകാൻ തീരുമാനിക്കുന്നെങ്കിൽ പേരും ബന്ധപ്പെടാനുള്ള വിവരവും (ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ). മോഡറേറ്റർക്ക് ബന്ധപ്പെടേണ്ടിവന്നാൽ മാത്രമാണ് പേരും ബന്ധപ്പെടാനുള്ള വിവരവും ഉപയോഗിക്കുന്നത്; അവ പൊതു പേജുകളിൽ ഒരിക്കലും കാണിക്കുന്നില്ല. അംഗീകരിക്കപ്പെട്ട എൻട്രികളിൽ ഉത്സവ വിവരങ്ങളും അംഗീകരിച്ച ഫോട്ടോയും മാത്രം പ്രസിദ്ധീകരിക്കുന്നു.',
             )}
           </li>
           <li>
@@ -126,14 +126,14 @@ export default function PrivacyPage() {
         <>
           <p>
             {t(
-              'Each submission can carry up to 6 photos, JPEG, PNG or WebP, up to 8 MB each. Files are validated and re-encoded to WebP in three sizes. EXIF and other hidden metadata, including GPS coordinates, are dropped; photos are rotated upright first. Original files are not kept.',
-              'ഓരോ സമർപ്പണത്തിനും പരമാവധി 6 ഫോട്ടോകൾ വരെ നൽകാം; JPEG, PNG അല്ലെങ്കിൽ WebP, ഓരോന്നിനും 8 MB വരെ. ഫയലുകൾ പരിശോധിച്ച് മൂന്ന് വലുപ്പങ്ങളിൽ WebP ആയി വീണ്ടും എൻകോഡ് ചെയ്യുന്നു. GPS കോർഡിനേറ്റുകൾ ഉൾപ്പെടെയുള്ള EXIF-ഉം മറഞ്ഞ മറ്റ് മെറ്റാഡാറ്റയും ഒഴിവാക്കുന്നു; ആദ്യം ഫോട്ടോ നേരെ തിരിക്കുന്നു. യഥാർത്ഥ ഫയലുകൾ സൂക്ഷിക്കുന്നില്ല.',
+              'Each submission can carry one photo, JPEG, PNG or WebP, up to 8 MB. The file is validated and re-encoded to WebP in three sizes. EXIF and other hidden metadata, including GPS coordinates, is dropped; the photo is rotated upright first. The original file is not kept.',
+              'ഓരോ സമർപ്പണത്തിനും ഒരു ഫോട്ടോ മാത്രം നൽകാം; JPEG, PNG അല്ലെങ്കിൽ WebP, പരമാവധി 8 MB. ഫയൽ പരിശോധിച്ച് മൂന്ന് വലുപ്പങ്ങളിൽ WebP ആയി വീണ്ടും എൻകോഡ് ചെയ്യുന്നു. GPS കോർഡിനേറ്റുകൾ ഉൾപ്പെടെയുള്ള EXIF-ഉം മറഞ്ഞ മറ്റ് മെറ്റാഡാറ്റയും ഒഴിവാക്കുന്നു; ആദ്യം ഫോട്ടോ നേരെ തിരിക്കുന്നു. യഥാർത്ഥ ഫയൽ സൂക്ഷിക്കുന്നില്ല.',
             )}
           </p>
           <p>
             {t(
-              'Pending photos stay in a private staging area until a moderator approves or rejects them. Only approved photos move to public media.',
-              'മോഡറേറ്റർ അംഗീകരിക്കുകയോ നിരസിക്കുകയോ ചെയ്യുന്നതുവരെ കാത്തിരിക്കുന്ന ഫോട്ടോകൾ സ്വകാര്യ സ്റ്റേജിംഗ് മേഖലയിൽ നിൽക്കുന്നു. അംഗീകരിച്ചവ മാത്രം പൊതു മീഡിയയിലേക്ക് മാറുന്നു.',
+              'A pending photo stays in a private staging area until a moderator approves or rejects it. Only an approved photo moves to public media.',
+              'മോഡറേറ്റർ അംഗീകരിക്കുകയോ നിരസിക്കുകയോ ചെയ്യുന്നതുവരെ കാത്തിരിക്കുന്ന ഫോട്ടോ സ്വകാര്യ സ്റ്റേജിംഗ് മേഖലയിൽ നിൽക്കുന്നു. അംഗീകരിച്ച ഫോട്ടോ മാത്രം പൊതു മീഡിയയിലേക്ക് മാറുന്നു.',
             )}
           </p>
         </>
@@ -253,7 +253,7 @@ export default function PrivacyPage() {
             'ULSAVAM KERALA പൊതുജനങ്ങൾക്ക് അക്കൗണ്ട് ഇല്ലാത്ത, അനലിറ്റിക്സും പരസ്യവുമില്ലാത്ത ഒരു സമൂഹ റഫറൻസ് മാപ്പാണ്. സൈറ്റ് എന്താണ് സൂക്ഷിക്കുന്നത്, എന്തിനുവേണ്ടി എന്ന് ലളിതമായി ഇവിടെ വിശദീകരിക്കുന്നു.',
           )}
         </p>
-        <p className="tnum mt-4 text-sm text-ink-500">{t('Last updated: 20 December 2026', 'അവസാനം പുതുക്കിയത്: 2026 ഡിസംബർ 20')}</p>
+        <p className="tnum mt-4 text-sm text-ink-500">{t('Last updated: 21 December 2026', 'അവസാനം പുതുക്കിയത്: 2026 ഡിസംബർ 21')}</p>
       </div>
 
       <div className="mt-10 max-w-[65ch]">

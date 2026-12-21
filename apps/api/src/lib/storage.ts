@@ -137,7 +137,7 @@ export function publicMediaUrl(key: string): string {
 // Image pipeline: validate, strip metadata, compress & produce variants
 // ---------------------------------------------------------------------------
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB per image
-export const MAX_FILES_PER_SUBMISSION = 6;
+export const MAX_FILES_PER_SUBMISSION = 1;
 export const ALLOWED_MIME = ['image/jpeg', 'image/png', 'image/webp'];
 
 export interface ProcessedImage {

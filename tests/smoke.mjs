@@ -96,7 +96,7 @@ async function main() {
   r = await req('GET', '/api/v1/search?q=thrissur');
   check('search', r.status === 200 && Array.isArray(r.json?.institutions) && r.json.institutions.length > 0, Object.keys(r.json ?? {}));
   r = await req('GET', '/api/v1/meta');
-  check('meta', r.status === 200 && r.json?.categories?.length === 9 && r.json?.limits?.max_photos > 0);
+  check('meta', r.status === 200 && r.json?.categories?.length === 9 && r.json?.limits?.max_photos === 1);
 
   // Seed photo serving
   const mediaFiles = [];
