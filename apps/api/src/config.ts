@@ -127,6 +127,10 @@ export const config = {
 const DEV_IP_HASH_SALT = '3ae626bb4cfdca70cffc500f70f1fa2b9462971a1beea41f';
 const DEV_ENCRYPTION_KEY = 'Lrkv5OisvEH3Zqmht0mcTjoz/enYncxPW2FX5gwgyG4=';
 
+export function isDevEncryptionKey(raw: string = config.encryptionKey): boolean {
+  return raw === DEV_ENCRYPTION_KEY;
+}
+
 function encryptionKeyBytes(raw: string): Buffer {
   return /^[0-9a-f]{64}$/i.test(raw) ? Buffer.from(raw, 'hex') : Buffer.from(raw, 'base64');
 }
@@ -145,7 +149,7 @@ export function assertProductionSafety(): void {
     if (!config.storage.supabase.bucket) problems.push('SUPABASE_BUCKET is required when STORAGE_DRIVER=supabase');
   }
   if (config.ipHashSalt.length < 32 || config.ipHashSalt === DEV_IP_HASH_SALT) problems.push('IP_HASH_SALT must be a fresh random value of at least 32 characters');
-  if (config.encryptionKey === DEV_ENCRYPTION_KEY || encryptionKeyBytes(config.encryptionKey).length !== 32) {
+  if (isDevEncryptionKey() || encryptionKeyBytes(config.encryptionKey).length !== 32) {
     problems.push('APP_ENCRYPTION_KEY must be a fresh base64/hex value that decodes to exactly 32 bytes');
   }
   const cidrRe = /^(?:\d{1,3}(?:\.\d{1,3}){3}|[0-9a-fA-F:]+)\/(?:\d{1,3})$/;

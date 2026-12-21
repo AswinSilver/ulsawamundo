@@ -207,7 +207,7 @@ All submissions are stored in separate pending tables (`community_submissions`, 
 
 ## Owner security
 
-* **Single account.** `admin:create` refuses to run if an owner exists. No registration route exists.
+* **Single account.** `admin:create` refuses to run if an owner exists, and refuses to write a remote database while `APP_ENCRYPTION_KEY` is still the local development key. No registration route exists. When creating the owner for a hosted database, set `APP_ENCRYPTION_KEY` in the terminal to the same value the production server uses, otherwise the server cannot decrypt the TOTP secret and every sign-in code is rejected.
 * **Passwords** hashed with argon2id; minimum 12 characters with mixed character types; changing the password revokes all sessions.
 * **Sessions:** random 256-bit tokens stored hashed, `HttpOnly`, `SameSite=Strict`, `Secure` in production, scoped to `/api/<ADMIN_PATH>` so the cookie is never sent to public pages or media. Absolute TTL (`ADMIN_SESSION_TTL_HOURS`, default 8h) plus an idle timeout (`ADMIN_SESSION_IDLE_MINUTES`, default 60 min). The CSRF token is returned only to the signed-in client and kept in memory by the frontend; it is required in `X-CSRF-Token` on every mutation and compared in constant time. If a session ends mid-use, the admin UI drops its state and returns to the sign-in screen on the next request.
 * **Same-origin enforcement:** on top of SameSite cookies and CSRF tokens, the admin API rejects cross-site browser requests (mismatched `Origin` or `Sec-Fetch-Site`) with `403 bad_origin`, including the login endpoints.
@@ -251,7 +251,7 @@ All submissions are stored in separate pending tables (`community_submissions`, 
 
 1. Provision PostgreSQL 14+ with PostGIS; run `npm run db:migrate` and `npm run db:seed` (or import your own data), then `npm run admin:create` for the owner.
 2. Set all variables in `apps/api/.env` from `.env.example`: strong random `IP_HASH_SALT` / `APP_ENCRYPTION_KEY`, `NODE_ENV=production`, `ADMIN_COOKIE_SECURE=true`, HTTPS origins in `PUBLIC_ORIGIN` / `WEBAUTHN_ORIGINS`, and S3 storage credentials.
-3. Set a random `ADMIN_PATH` slug (for example `rm9248ucl10`) so the owner panel is not guessable at `/admin`; run `npm run admin:create` and sign in at `/<ADMIN_PATH>`. `npm run build` and run `npm start` behind an HTTPS reverse proxy (Caddy/nginx) that forwards to `127.0.0.1:8787`. Keep `TRUST_PROXY=loopback` unless your proxy is elsewhere; set `ADMIN_ALLOWED_CIDRS` if the owner panel should only be reachable over a VPN/private network.
+3. Set a random `ADMIN_PATH` slug (for example `rm9248ucl10`) so the owner panel is not guessable at `/admin`. When running `npm run admin:create` against the production database from your own machine, set `$env:APP_ENCRYPTION_KEY` to the same value as the production host first so the encrypted TOTP secret is readable by the server; then sign in at `/<ADMIN_PATH>`. `npm run build` and run `npm start` behind an HTTPS reverse proxy (Caddy/nginx) that forwards to `127.0.0.1:8787`. Keep `TRUST_PROXY=loopback` unless your proxy is elsewhere; set `ADMIN_ALLOWED_CIDRS` if the owner panel should only be reachable over a VPN/private network.
 4. Keep `.env`, database backups and object storage private. Serve public media through `MEDIA_BASE_URL` (CDN or `/media`).
 5. Re-verify festival editions annually from published sources and add each year as a new edition; never copy dates forward.
 

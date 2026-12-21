@@ -4,7 +4,7 @@
 import readline from 'node:readline';
 import QRCode from 'qrcode';
 import { pool, one } from '../db.js';
-import { config } from '../config.js';
+import { config, isDevEncryptionKey } from '../config.js';
 import { encryptSecret } from '../lib/core.js';
 import {
   assertStrongPassword,
@@ -47,6 +47,19 @@ async function main() {
   if (existing) {
     console.error(`An admin account already exists (${existing.username}). Only one owner account is permitted.`);
     console.error('To reset it, remove the row from admin_users in the database and run this script again.');
+    process.exit(1);
+  }
+
+  // The TOTP secret is encrypted with APP_ENCRYPTION_KEY. When creating the owner for a remote
+  // database that a hosted server reads, the server must use the same key or every code fails.
+  const dbHost = (() => {
+    try { return new URL(config.databaseUrl).hostname.toLowerCase(); } catch { return ''; }
+  })();
+  const isLocalDb = ['localhost', '127.0.0.1', '::1', '[::1]'].includes(dbHost);
+  if (!isLocalDb && isDevEncryptionKey()) {
+    console.error('\nRefusing to create the owner: this database is remote, but APP_ENCRYPTION_KEY is the local development key.');
+    console.error('Set APP_ENCRYPTION_KEY in this terminal to the same value configured on your production host, then run again.');
+    console.error('Example: $env:APP_ENCRYPTION_KEY = "<your production APP_ENCRYPTION_KEY>"');
     process.exit(1);
   }
 
