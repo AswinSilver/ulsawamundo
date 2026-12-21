@@ -18,44 +18,19 @@ import {
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 const ask = (q: string) => new Promise<string>((resolve) => rl.question(q, (a) => resolve(a.trim())));
 
-async function askHidden(q: string): Promise<string> {
-  if (!process.stdin.isTTY) return ask(q);
+function askHidden(q: string): Promise<string> {
+  // Keep the shared readline interface active and mute its echo instead of toggling raw mode.
+  // Raw mode + stdin.pause() would also pause the next prompt and end the process silently.
   return new Promise((resolve) => {
+    const iface = rl as unknown as { _writeToOutput: (text: string) => void };
+    const original = iface._writeToOutput;
     process.stdout.write(q);
-    const stdin = process.stdin;
-    stdin.setRawMode(true);
-    stdin.resume();
-    stdin.setEncoding('utf8');
-    let value = '';
-    const onData = (chunk: string) => {
-      for (const ch of chunk) {
-        if (ch === '\r' || ch === '\n' || ch === '\u0004') {
-          stdin.setRawMode(false);
-          stdin.pause();
-          stdin.removeListener('data', onData);
-          process.stdout.write('\n');
-          resolve(value);
-          return;
-        }
-        if (ch === '\u0003') {
-          stdin.setRawMode(false);
-          process.stdout.write('\n');
-          process.exit(130);
-        }
-        if (ch === '\u007f' || ch === '\b') {
-          if (value.length) {
-            value = value.slice(0, -1);
-            process.stdout.write('\b \b');
-          }
-          continue;
-        }
-        if (ch >= ' ') {
-          value += ch;
-          process.stdout.write('*');
-        }
-      }
-    };
-    stdin.on('data', onData);
+    iface._writeToOutput = () => {};
+    rl.question('', (answer) => {
+      iface._writeToOutput = original;
+      process.stdout.write('\n');
+      resolve(answer.trim());
+    });
   });
 }
 
