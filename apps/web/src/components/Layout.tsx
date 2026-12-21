@@ -103,10 +103,10 @@ export function Footer() {
   ];
   return (
     <footer className="border-t border-rule bg-paper">
-      <div className="container-x flex flex-col gap-4 py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-        <div className="flex items-start gap-3 lg:items-center">
-          <Logo compact />
-          <p className="min-w-0 text-[13px] leading-snug text-ink-600">
+      <div className="container-x flex flex-col gap-5 py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+        <div className="flex flex-col gap-2">
+          <Logo />
+          <p className="max-w-md text-[13px] leading-snug text-ink-600">
             {t(
               'Community festival dates from Kerala’s temples and churches. Every entry is read by a person before it goes live.',
               'കേരളത്തിലെ ക്ഷേത്രങ്ങളുടെയും പള്ളികളുടെയും ഉത്സവ തീയതികൾ സമൂഹം പങ്കിടുന്നു. പ്രസിദ്ധീകരിക്കുന്നതിന് മുൻപ് ഓരോ എൻട്രിയും ഒരു വ്യക്തി പരിശോധിക്കുന്നു.',
@@ -120,18 +120,6 @@ export function Footer() {
             </Link>
           ))}
         </nav>
-      </div>
-      <div className="border-t border-rule">
-        <div className="container-x flex flex-col gap-2 py-3 text-[13px] leading-relaxed text-ink-500 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} ULSAVAM KERALA. {t('Dates are never copied year to year.', 'തീയതികൾ ഒരിക്കലും വർഷം തോറും പകർത്തുന്നില്ല.')}</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <nav className="flex items-center gap-5" aria-label="Legal">
-              <Link to="/privacy" className="text-ink-600 no-underline hover:text-ink-900 hover:underline">{t('Privacy', 'സ്വകാര്യത')}</Link>
-              <Link to="/terms" className="text-ink-600 no-underline hover:text-ink-900 hover:underline">{t('Terms of use', 'ഉപയോഗ നിബന്ധനകൾ')}</Link>
-            </nav>
-            <p>{t('Photos © their authors. Map data from the community.', 'ഫോട്ടോകൾ © അവരുടെ രചയിതാക്കൾ. മാപ്പ് ഡാറ്റ സമൂഹത്തിൽ നിന്ന്.')}</p>
-          </div>
-        </div>
       </div>
     </footer>
   );
