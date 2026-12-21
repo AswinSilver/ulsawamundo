@@ -72,7 +72,7 @@ export default function AdminInstitutions() {
         kicker="Dataset management"
         title="Institutions"
         body="Every temple and church in the atlas, including hidden and archived records. Open a record to edit details and reassign district or taluk."
-        actions={<Link to="/admin/institutions/new" className="btn-primary btn-sm no-underline"><Plus size={15} /> New institution</Link>}
+        actions={<Link to="/institutions/new" className="btn-primary btn-sm no-underline"><Plus size={15} /> New institution</Link>}
       />
 
       <div className="card mb-4 flex flex-wrap items-center gap-2 p-3">
@@ -131,7 +131,7 @@ export default function AdminInstitutions() {
           <ul className="divide-y divide-forest-900/[0.07]">
             {data.items.map((i) => (
               <li key={i.id}>
-                <Link to={`/admin/institutions/${i.id}`} className="flex items-center gap-3.5 px-4 py-3 no-underline transition hover:bg-ivory-100/70 sm:px-5">
+                <Link to={`/institutions/${i.id}`} className="flex items-center gap-3.5 px-4 py-3 no-underline transition hover:bg-ivory-100/70 sm:px-5">
                   <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-forest-900/10 bg-ivory-200 text-ink-400">
                     <Landmark size={18} />
                   </span>

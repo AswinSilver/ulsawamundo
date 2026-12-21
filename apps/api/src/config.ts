@@ -37,6 +37,24 @@ function resolveFromApi(p: string): string {
 const nodeEnv = optional('NODE_ENV', 'development');
 const isProd = nodeEnv === 'production';
 
+const RESERVED_ADMIN_PATHS = new Set([
+  'map', 'map3d', 'explore', 'upcoming', 'calendar', 'search', 'contribute', 'about', 'privacy', 'terms',
+  'districts', 'taluks', 'institutions', 'festivals', 'api', 'assets', 'media', 'sitemap.xml', 'robots.txt',
+  'favicon.ico', 'favicon.svg', 'site.webmanifest', 'health',
+]);
+
+/** Secret owner-panel path segment. A random slug keeps the sign-in page from being found by guessing /admin. */
+function parseAdminPath(): string {
+  const raw = optional('ADMIN_PATH', 'admin').replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (!/^[a-z0-9][a-z0-9_-]{2,47}$/.test(raw)) {
+    throw new Error('ADMIN_PATH must be 3 to 48 characters using lowercase letters, numbers, hyphen or underscore.');
+  }
+  if (RESERVED_ADMIN_PATHS.has(raw)) {
+    throw new Error(`ADMIN_PATH cannot be "${raw}" because it clashes with a public route.`);
+  }
+  return raw;
+}
+
 /** TRUST_PROXY: 'false' | 'true' | 'loopback' | comma-separated IPs/CIDRs (e.g. '127.0.0.1,10.0.0.0/8'). */
 function parseTrustProxy(raw: string): boolean | string {
   const v = raw.trim();
@@ -86,8 +104,10 @@ export const config = {
       .filter(Boolean),
   },
   admin: {
-    // Optional extra network gate. Left empty = disabled. Accepts CIDR list; when set, /api/admin
-    // refuses requests whose socket address is not inside one of the ranges. This is an ADDITIONAL
+    // Owner panel URL segment (UI: /<path>, API: /api/<path>). Defaults to "admin" for local dev.
+    path: parseAdminPath(),
+    // Optional extra network gate. Left empty = disabled. Accepts CIDR list; when set, the admin
+    // area refuses requests whose socket address is not inside one of the ranges. This is an ADDITIONAL
     // layer on top of auth (never a replacement for it).
     allowedCidrs: optional('ADMIN_ALLOWED_CIDRS', '')
       .split(',')

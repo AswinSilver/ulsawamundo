@@ -3,6 +3,7 @@ import { Suspense, lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from '@/components/Layout';
 import { LoadingBlock } from '@/components/ui';
+import { getAdminPath } from '@/lib/admin-path';
 import HomePage from '@/pages/Home';
 
 // Public pages are split into their own chunks so the first paint on the home
@@ -31,14 +32,18 @@ function PageFallback() {
 }
 
 export default function App() {
+  const adminPath = getAdminPath();
   return (
     <MotionConfig reducedMotion="user">
       <Suspense fallback={<PageFallback />}>
-        <Routes>
-          {/* Private owner area. Deliberately outside the public layout. */}
-          <Route path="/admin/*" element={<AdminApp />} />
-
-          <Route element={<Layout />}>
+        {adminPath ? (
+          <Routes>
+            {/* Private owner area, mounted under the configurable secret basename. */}
+            <Route path="/*" element={<AdminApp />} />
+          </Routes>
+        ) : (
+          <Routes>
+            <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/map" element={<HomePage />} />
             <Route path="/explore" element={<ExplorePage />} />
@@ -55,8 +60,9 @@ export default function App() {
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/map3d" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFoundPage />} />
-          </Route>
-        </Routes>
+            </Route>
+          </Routes>
+        )}
       </Suspense>
     </MotionConfig>
   );

@@ -82,7 +82,7 @@ export default function AdminInstitutionDetail() {
     try {
       if (isNew) {
         const res = await aSend<{ id: string; slug: string }>('POST', '/institutions', payload);
-        navigate(`/admin/institutions/${res.id}`, { replace: true });
+        navigate(`/institutions/${res.id}`, { replace: true });
         return;
       }
       await aSend('PATCH', `/institutions/${id}`, payload);
@@ -114,14 +114,14 @@ export default function AdminInstitutionDetail() {
   };
 
   if (!isNew && detail.loading && !detail.data) return <LoadingBlock label="Opening institution…" />;
-  if (!isNew && detail.error) return <div><Link to="/admin/institutions" className="btn-ghost btn-sm mb-4 no-underline"><ArrowLeft size={15} /> Back to institutions</Link><ErrorBlock error={detail.error} onRetry={detail.reload} /></div>;
+  if (!isNew && detail.error) return <div><Link to="/institutions" className="btn-ghost btn-sm mb-4 no-underline"><ArrowLeft size={15} /> Back to institutions</Link><ErrorBlock error={detail.error} onRetry={detail.reload} /></div>;
 
   const inst = detail.data?.institution;
   const publicHref = inst ? `/institutions/${inst.slug}` : null;
 
   return (
     <div>
-      <Link to="/admin/institutions" className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700 no-underline hover:underline">
+      <Link to="/institutions" className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700 no-underline hover:underline">
         <ArrowLeft size={15} /> Back to institutions
       </Link>
 
@@ -223,7 +223,7 @@ export default function AdminInstitutionDetail() {
             <section className="card p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg text-forest-900">Festivals at this institution</h2>
-                <Link to={`/admin/festivals/new?institution=${inst.id}`} className="btn-outline btn-sm no-underline">Add a festival</Link>
+                <Link to={`/festivals/new?institution=${inst.id}`} className="btn-outline btn-sm no-underline">Add a festival</Link>
               </div>
               {(detail.data?.festivals.length ?? 0) === 0 ? (
                 <EmptyState title="No festivals recorded yet" body="Festivals are added separately with year-by-year editions so dates are never assumed." />
@@ -231,7 +231,7 @@ export default function AdminInstitutionDetail() {
                 <ul className="divide-y divide-forest-900/[0.07]">
                   {detail.data!.festivals.map((f) => (
                     <li key={f.id}>
-                      <Link to={`/admin/festivals/${f.id}`} className="flex flex-wrap items-center gap-2.5 py-2.5 no-underline transition hover:bg-ivory-100/60">
+                      <Link to={`/festivals/${f.id}`} className="flex flex-wrap items-center gap-2.5 py-2.5 no-underline transition hover:bg-ivory-100/60">
                         <CategoryBadge category={f.category} size="xs" />
                         <span className="text-sm font-bold text-forest-900">{f.name}</span>
                         {f.status !== 'published' && <EntityStatusPill status={f.status} />}

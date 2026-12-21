@@ -137,7 +137,7 @@ function InstitutionChooser({ selected, onSelect, prefillId }: { selected: InstC
                   ))}
                 </ul>
               ) : (
-                <p className="px-4 py-3 text-xs text-ink-600">No institution matches “{q}”. <Link to="/admin/institutions/new" className="font-semibold text-forest-700 underline">Create it first</Link>.</p>
+                <p className="px-4 py-3 text-xs text-ink-600">No institution matches “{q}”. <Link to="/institutions/new" className="font-semibold text-forest-700 underline">Create it first</Link>.</p>
               )}
             </div>
           )}
@@ -200,7 +200,7 @@ export default function AdminFestivalDetail() {
     try {
       if (isNew) {
         const res = await aSend<{ id: string; slug: string }>('POST', '/festivals', { ...payload, institution_id: inst.id });
-        navigate(`/admin/festivals/${res.id}`, { replace: true });
+        navigate(`/festivals/${res.id}`, { replace: true });
         return;
       }
       await aSend('PATCH', `/festivals/${id}`, payload);
@@ -230,7 +230,7 @@ export default function AdminFestivalDetail() {
   };
 
   if (!isNew && detail.loading && !detail.data) return <LoadingBlock label="Opening festival…" />;
-  if (!isNew && detail.error) return <div><Link to="/admin/festivals" className="btn-ghost btn-sm mb-4 no-underline"><ArrowLeft size={15} /> Back to festivals</Link><ErrorBlock error={detail.error} onRetry={detail.reload} /></div>;
+  if (!isNew && detail.error) return <div><Link to="/festivals" className="btn-ghost btn-sm mb-4 no-underline"><ArrowLeft size={15} /> Back to festivals</Link><ErrorBlock error={detail.error} onRetry={detail.reload} /></div>;
 
   const f = detail.data?.festival;
   const editions = detail.data?.editions ?? [];
@@ -239,7 +239,7 @@ export default function AdminFestivalDetail() {
 
   return (
     <div>
-      <Link to="/admin/festivals" className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700 no-underline hover:underline">
+      <Link to="/festivals" className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700 no-underline hover:underline">
         <ArrowLeft size={15} /> Back to festivals
       </Link>
 
@@ -282,7 +282,7 @@ export default function AdminFestivalDetail() {
                       <p className="truncate text-sm font-bold text-forest-900">{f.institution.name}</p>
                       <p className="text-xs text-ink-600">{f.institution.type === 'church' ? 'Church' : 'Temple'}, {f.district_name}</p>
                     </div>
-                    <Link to={`/admin/institutions/${f.institution.id}`} className="btn-ghost btn-sm shrink-0 no-underline">Open institution</Link>
+                    <Link to={`/institutions/${f.institution.id}`} className="btn-ghost btn-sm shrink-0 no-underline">Open institution</Link>
                   </div>
                   <p className="mt-1 text-xs text-ink-500">The hosting institution is fixed after creation. Move the festival by creating it under the correct institution and archiving this one.</p>
                 </div>

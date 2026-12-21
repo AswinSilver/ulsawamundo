@@ -7,8 +7,10 @@ import { one, query } from '../db.js';
 import { HttpError, cleanLine, hashIp, randomToken, sha256 } from './core.js';
 
 export const ADMIN_COOKIE = 'ulsavam_admin';
+/** Admin API prefix, configurable through ADMIN_PATH. */
+export const ADMIN_API_PREFIX = `/api/${config.admin.path}`;
 /** Scope the session cookie to the admin API only — it is never sent to public pages or media. */
-export const ADMIN_COOKIE_PATH = '/api/admin';
+export const ADMIN_COOKIE_PATH = ADMIN_API_PREFIX;
 const ARGON_OPTS = { memoryCost: 19456, timeCost: 2, parallelism: 1, outputLen: 32, algorithm: Algorithm.Argon2id } as const;
 
 // Used to equalise timing when the supplied username does not exist.

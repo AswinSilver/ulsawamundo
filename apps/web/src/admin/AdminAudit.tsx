@@ -88,9 +88,9 @@ function displayAction(action: string): string {
 function entityLink(item: AuditItem): { to: string; label: string } | null {
   if (!item.entity_id) return null;
   switch (item.entity_type) {
-    case 'submission': return { to: `/admin/submissions/${item.entity_id}`, label: 'Open submission' };
-    case 'institution': return { to: `/admin/institutions/${item.entity_id}`, label: 'Open institution' };
-    case 'festival': return { to: `/admin/festivals/${item.entity_id}`, label: 'Open festival' };
+    case 'submission': return { to: `/submissions/${item.entity_id}`, label: 'Open submission' };
+    case 'institution': return { to: `/institutions/${item.entity_id}`, label: 'Open institution' };
+    case 'festival': return { to: `/festivals/${item.entity_id}`, label: 'Open festival' };
     default: return null;
   }
 }

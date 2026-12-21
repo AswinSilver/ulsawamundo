@@ -5,7 +5,7 @@ import { HttpError, clampInt } from '../../lib/core.js';
 import { findInstitutionDuplicates, findFestivalDuplicates } from '../../lib/duplicates.js';
 import { getObjectBuffer, publicMediaUrl } from '../../lib/storage.js';
 import { reviewSubmission } from '../../lib/moderation.js';
-import { writeAudit } from '../../lib/admin-auth.js';
+import { ADMIN_API_PREFIX, writeAudit } from '../../lib/admin-auth.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -37,9 +37,9 @@ function photoAdminJson(row: any, submissionId: string) {
     height: row.height,
     status: row.status,
     created_at: row.created_at,
-    thumb: `/api/admin/submissions/${submissionId}/photos/${row.id}/thumb`,
-    medium: `/api/admin/submissions/${submissionId}/photos/${row.id}/medium`,
-    full: `/api/admin/submissions/${submissionId}/photos/${row.id}/full`,
+    thumb: `${ADMIN_API_PREFIX}/submissions/${submissionId}/photos/${row.id}/thumb`,
+    medium: `${ADMIN_API_PREFIX}/submissions/${submissionId}/photos/${row.id}/medium`,
+    full: `${ADMIN_API_PREFIX}/submissions/${submissionId}/photos/${row.id}/full`,
   };
 }
 
@@ -102,7 +102,7 @@ export const adminSubmissionRoutes: FastifyPluginAsync = async (fastify) => {
         submitter_name: r.submitter_name,
         duplicate_score: r.duplicate_score === null ? null : Number(r.duplicate_score),
         photo_count: r.photo_count,
-        cover_url: r.cover_photo_id ? `/api/admin/submissions/${r.id}/photos/${r.cover_photo_id}/thumb` : null,
+        cover_url: r.cover_photo_id ? `${ADMIN_API_PREFIX}/submissions/${r.id}/photos/${r.cover_photo_id}/thumb` : null,
         created_at: r.created_at,
         reviewed_at: r.reviewed_at,
         review_note: r.review_note,

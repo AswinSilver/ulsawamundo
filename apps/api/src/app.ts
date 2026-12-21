@@ -240,15 +240,21 @@ export async function buildApp(): Promise<FastifyInstance> {
     if (fs.existsSync(indexPath) && req.method === 'GET') {
       // Inline PUBLIC_ORIGIN so default canonical, Open Graph and Twitter tags are absolute
       // even for crawlers that do not run the client-side metadata hook.
-      const renderIndexHtml = () => {
+      const renderIndexHtml = (admin = false) => {
         try {
-          return fs.readFileSync(indexPath, 'utf8').replace(/__PUBLIC_ORIGIN__/g, config.publicOrigin);
+          const placeholder = '<!--__ADMIN_META__-->';
+          const html = fs.readFileSync(indexPath, 'utf8').replace(/__PUBLIC_ORIGIN__/g, config.publicOrigin);
+          if (admin) {
+            return html.replace(placeholder, `<meta name="ulsavam-admin" content="${config.admin.path}" />`);
+          }
+          return html.replace(placeholder, '');
         } catch {
           return '';
         }
       };
+      const adminUiPath = `/${config.admin.path}`;
       const pathname = (req.url.split('?')[0] ?? '/').replace(/\/+$/, '') || '/';
-      if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+      if (pathname === adminUiPath || pathname.startsWith(adminUiPath + '/')) {
         // Private owner area: honour the optional network gate and never let it be cached or indexed.
         if (config.admin.allowedCidrs.length) {
           const ip = req.ip || req.socket?.remoteAddress || '';
@@ -259,7 +265,7 @@ export async function buildApp(): Promise<FastifyInstance> {
         reply.header('Cache-Control', 'no-store, max-age=0');
         reply.header('X-Robots-Tag', 'noindex, nofollow, noarchive');
         reply.header('Referrer-Policy', 'no-referrer');
-        return reply.type('text/html; charset=utf-8').send(renderIndexHtml());
+        return reply.type('text/html; charset=utf-8').send(renderIndexHtml(true));
       }
       // Unknown public paths still render the app's "not found" page, but with a real
       // 404 status so crawlers and link checkers are not told the page exists.
@@ -302,7 +308,7 @@ export async function buildApp(): Promise<FastifyInstance> {
     { prefix: '/api/v1' },
   );
 
-  await app.register(adminRoutes, { prefix: '/api/admin' });
+  await app.register(adminRoutes, { prefix: `/api/${config.admin.path}` });
 
   app.get('/sitemap.xml', async (req, reply) => {
     try {
@@ -328,11 +334,12 @@ export async function buildApp(): Promise<FastifyInstance> {
   });
 
   app.get('/robots.txt', async (_req, reply) => {
+    // Never list a custom admin path here: robots.txt is public and would reveal the secret slug.
+    const adminLines = config.admin.path === 'admin' ? ['Disallow: /admin', 'Disallow: /admin/'] : [];
     const body = [
       'User-agent: *',
       'Allow: /',
-      'Disallow: /admin',
-      'Disallow: /admin/',
+      ...adminLines,
       'Disallow: /api/',
       '',
       `Sitemap: ${config.publicOrigin}/sitemap.xml`,

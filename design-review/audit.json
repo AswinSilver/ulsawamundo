@@ -1461,13 +1461,13 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 76
+      "Instrument Sans Variable": 75
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 4977
+      "scrollH": 5006
     },
     "th": 0,
     "kickerClasses": 0
@@ -1482,13 +1482,13 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 76
+      "Instrument Sans Variable": 75
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 4977
+      "scrollH": 5006
     },
     "th": 0,
     "kickerClasses": 0
@@ -1512,7 +1512,7 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 83
+      "Instrument Sans Variable": 82
     },
     "small": [],
     "overflow": {
@@ -1542,7 +1542,7 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 83
+      "Instrument Sans Variable": 82
     },
     "small": [],
     "overflow": {
@@ -1563,7 +1563,7 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 63
+      "Instrument Sans Variable": 61
     },
     "small": [],
     "overflow": {
@@ -1584,7 +1584,7 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 63
+      "Instrument Sans Variable": 61
     },
     "small": [],
     "overflow": {
@@ -1614,7 +1614,7 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 70
+      "Instrument Sans Variable": 68
     },
     "small": [],
     "overflow": {
@@ -1644,7 +1644,7 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 70
+      "Instrument Sans Variable": 68
     },
     "small": [],
     "overflow": {

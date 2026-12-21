@@ -11,7 +11,7 @@ import { useTheme } from '@/lib/theme';
 function ScrollToTop() {
   const { pathname, search } = useLocation();
   useEffect(() => {
-    if (pathname.startsWith('/admin')) return;
+    if (document.querySelector('meta[name="ulsavam-admin"]')) return;
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname, search]);
   return null;

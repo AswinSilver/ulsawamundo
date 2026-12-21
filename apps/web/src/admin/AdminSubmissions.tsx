@@ -155,7 +155,7 @@ export default function AdminSubmissions() {
               const flaggedRow = s.duplicate_score !== null && s.duplicate_score >= 0.62;
               return (
                 <li key={s.id}>
-                  <Link to={`/admin/submissions/${s.id}`} className="flex items-start gap-3.5 px-4 py-3.5 no-underline transition hover:bg-ivory-100/70 sm:px-5">
+                  <Link to={`/submissions/${s.id}`} className="flex items-start gap-3.5 px-4 py-3.5 no-underline transition hover:bg-ivory-100/70 sm:px-5">
                     <div className="hidden h-[62px] w-[84px] shrink-0 overflow-hidden rounded-xl border border-forest-900/10 bg-ivory-200 sm:block">
                       {s.cover_url && !coverFailed[s.id] ? (
                         <img src={s.cover_url} alt="" className="h-full w-full object-cover" loading="lazy" onError={() => setCoverFailed((m) => ({ ...m, [s.id]: true }))} />

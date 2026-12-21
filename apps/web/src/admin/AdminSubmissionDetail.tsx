@@ -163,7 +163,7 @@ export default function AdminSubmissionDetail() {
   }, [overrides, payload, sub]);
 
   if (loading && !data) return <LoadingBlock label="Opening submission…" />;
-  if (error || !data || !sub) return <div><Link to="/admin/submissions" className="btn-ghost btn-sm mb-4 no-underline"><ArrowLeft size={15} /> Back to queue</Link><ErrorBlock error={error ?? new Error('Submission not found')} onRetry={reload} /></div>;
+  if (error || !data || !sub) return <div><Link to="/submissions" className="btn-ghost btn-sm mb-4 no-underline"><ArrowLeft size={15} /> Back to queue</Link><ErrorBlock error={error ?? new Error('Submission not found')} onRetry={reload} /></div>;
 
   const sm = statusMeta(sub.status);
   const current = data.current ?? {};
@@ -274,7 +274,7 @@ export default function AdminSubmissionDetail() {
           ) : (
             <Row label="Institution">
               {current.institution ? (
-                <Link to={`/admin/institutions/${current.institution.id}`} className="font-semibold text-forest-800 underline">{current.institution.name}</Link>
+                <Link to={`/institutions/${current.institution.id}`} className="font-semibold text-forest-800 underline">{current.institution.name}</Link>
               ) : val(payload.institution_name)}
               {payload.institution_name && current.institution && payload.institution_name !== current.institution.name ? <span className="text-ink-500"> (submitted as “{payload.institution_name}”)</span> : null}
             </Row>
@@ -376,7 +376,7 @@ export default function AdminSubmissionDetail() {
 
   return (
     <div>
-      <Link to="/admin/submissions" className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700 no-underline hover:underline">
+      <Link to="/submissions" className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700 no-underline hover:underline">
         <ArrowLeft size={15} /> Back to moderation queue
       </Link>
 
@@ -406,10 +406,10 @@ export default function AdminSubmissionDetail() {
                   <span className="text-xs">Photos published: <strong>{reviewResult.photos_published ?? 0}</strong></span>
                 )}
                 {reviewResult.result?.institution_id && (
-                  <Link to={`/admin/institutions/${reviewResult.result.institution_id}`} className="btn-primary btn-sm no-underline">Open institution <ArrowUpRight size={13} /></Link>
+                  <Link to={`/institutions/${reviewResult.result.institution_id}`} className="btn-primary btn-sm no-underline">Open institution <ArrowUpRight size={13} /></Link>
                 )}
                 {reviewResult.result?.festival_id && (
-                  <Link to={`/admin/festivals/${reviewResult.result.festival_id}`} className="btn-primary btn-sm no-underline">Open festival <ArrowUpRight size={13} /></Link>
+                  <Link to={`/festivals/${reviewResult.result.festival_id}`} className="btn-primary btn-sm no-underline">Open festival <ArrowUpRight size={13} /></Link>
                 )}
                 {reviewResult.result?.institution_slug && (
                   <a href={`/institutions/${reviewResult.result.institution_slug}`} target="_blank" rel="noreferrer" className="btn-outline btn-sm no-underline">View public page <ExternalLink size={13} /></a>
@@ -521,8 +521,8 @@ export default function AdminSubmissionDetail() {
                 <p className="flex items-center gap-2 font-bold text-forest-900"><CheckCircle2 size={17} className="text-forest-700" /> Approved {sub.reviewed_at ? fmtDateTime(sub.reviewed_at) : ''}</p>
                 {sub.review_note && <p className="rounded-xl bg-ivory-100 px-3.5 py-2.5">Note: “{sub.review_note}”</p>}
                 <div className="flex flex-wrap gap-2">
-                  {sub.result_institution_id && <Link to={`/admin/institutions/${sub.result_institution_id}`} className="btn-primary btn-sm no-underline">Institution record</Link>}
-                  {sub.result_festival_id && <Link to={`/admin/festivals/${sub.result_festival_id}`} className="btn-primary btn-sm no-underline">Festival record</Link>}
+                  {sub.result_institution_id && <Link to={`/institutions/${sub.result_institution_id}`} className="btn-primary btn-sm no-underline">Institution record</Link>}
+                  {sub.result_festival_id && <Link to={`/festivals/${sub.result_festival_id}`} className="btn-primary btn-sm no-underline">Festival record</Link>}
                 </div>
               </div>
             ) : (
@@ -650,7 +650,7 @@ export default function AdminSubmissionDetail() {
                       <a href={`/${m.kind === 'institution' ? 'institutions' : 'festivals'}/${m.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-forest-700 underline">
                         View public page <ExternalLink size={11} />
                       </a>
-                      <Link to={`/admin/${m.kind === 'institution' ? 'institutions' : 'festivals'}/${m.id}`} className="inline-flex items-center gap-1 text-xs font-bold text-forest-700 underline">
+                      <Link to={`/${m.kind === 'institution' ? 'institutions' : 'festivals'}/${m.id}`} className="inline-flex items-center gap-1 text-xs font-bold text-forest-700 underline">
                         Open in admin <ArrowUpRight size={11} />
                       </Link>
                       {m.kind === 'institution' && typeof m.latitude === 'number' && typeof m.longitude === 'number' && (

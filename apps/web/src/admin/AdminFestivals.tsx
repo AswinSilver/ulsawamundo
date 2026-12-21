@@ -59,7 +59,7 @@ export default function AdminFestivals() {
         kicker="Dataset management"
         title="Festivals &amp; editions"
         body="Each festival belongs to one institution and holds one edition per year. Dates are stored per edition with their own source, never carried over from a previous year."
-        actions={<Link to="/admin/festivals/new" className="btn-primary btn-sm no-underline"><Plus size={15} /> New festival</Link>}
+        actions={<Link to="/festivals/new" className="btn-primary btn-sm no-underline"><Plus size={15} /> New festival</Link>}
       />
 
       <div className="card mb-4 flex flex-wrap items-center gap-2 p-3">
@@ -89,7 +89,7 @@ export default function AdminFestivals() {
       {error && <div className="mb-4"><FormError message={errorMessage(error)} /></div>}
       {loading && !data && <LoadingBlock label="Loading festivals…" />}
       {data && data.items.length === 0 && (
-        <EmptyState icon={<CalendarDays size={20} />} title="No festivals match" body={hasFilters ? 'Try clearing some filters or searching for a different name.' : 'No festivals have been added yet.'} action={<Link to="/admin/festivals/new" className="btn-primary btn-sm no-underline"><Plus size={14} /> New festival</Link>} />
+        <EmptyState icon={<CalendarDays size={20} />} title="No festivals match" body={hasFilters ? 'Try clearing some filters or searching for a different name.' : 'No festivals have been added yet.'} action={<Link to="/festivals/new" className="btn-primary btn-sm no-underline"><Plus size={14} /> New festival</Link>} />
       )}
 
       {data && data.items.length > 0 && (
@@ -97,7 +97,7 @@ export default function AdminFestivals() {
           <ul className="divide-y divide-forest-900/[0.07]">
             {data.items.map((f) => (
               <li key={f.id}>
-                <Link to={`/admin/festivals/${f.id}`} className="flex items-center gap-3.5 px-4 py-3 no-underline transition hover:bg-ivory-100/70 sm:px-5">
+                <Link to={`/festivals/${f.id}`} className="flex items-center gap-3.5 px-4 py-3 no-underline transition hover:bg-ivory-100/70 sm:px-5">
                   <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-forest-900/10 bg-ivory-200">
                     {f.thumb ? <img src={f.thumb} alt="" className="h-full w-full object-cover" loading="lazy" /> : <span className="grid h-full w-full place-items-center text-ink-500"><CalendarDays size={18} /></span>}
                   </span>

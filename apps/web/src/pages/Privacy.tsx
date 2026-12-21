@@ -83,9 +83,10 @@ export default function PrivacyPage() {
               'ഒരേയൊരു കുക്കി സൈറ്റ് ഉടമയുടേതാണ്. സ്വകാര്യ മോഡറേഷൻ മേഖലയിൽ സൈൻ ഇൻ ചെയ്യുമ്പോൾ ',
             )}
             <Code>ulsavam_admin</Code>
-            {t(', an HttpOnly, SameSite=Strict cookie scoped to ', ' എന്ന HttpOnly, SameSite=Strict കുക്കി ')}
-            <Code>/api/admin</Code>
-            {t('; public visitors never receive it.', ' എന്ന പാതയിലേക്ക് മാത്രം സെറ്റ് ചെയ്യുന്നു; പൊതു സന്ദർശകർക്ക് അത് ലഭിക്കുന്നില്ല.')}
+            {t(
+              ', an HttpOnly, SameSite=Strict cookie scoped to the private owner API path only; public visitors never receive it.',
+              ' എന്ന HttpOnly, SameSite=Strict കുക്കി സ്വകാര്യ ഉടമ API പാതയിലേക്ക് മാത്രം സെറ്റ് ചെയ്യുന്നു; പൊതു സന്ദർശകർക്ക് അത് ലഭിക്കുന്നില്ല.',
+            )}
           </p>
         </>
       ),

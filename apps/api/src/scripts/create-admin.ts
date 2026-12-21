@@ -4,6 +4,7 @@
 import readline from 'node:readline';
 import QRCode from 'qrcode';
 import { pool, one } from '../db.js';
+import { config } from '../config.js';
 import { encryptSecret } from '../lib/core.js';
 import {
   assertStrongPassword,
@@ -129,7 +130,7 @@ async function main() {
   );
 
   console.log('\n✓ Owner account created. Two-factor authentication is active.');
-  console.log('Sign in at /admin with your username, password and authenticator code.');
+  console.log(`Sign in at /${config.admin.path} with your username, password and authenticator code.`);
   console.log('Tip: add a passkey from Admin → Security after your first sign-in.\n');
   await pool.end();
 }

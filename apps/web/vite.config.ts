@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'node:path';
 
 const API = process.env.VITE_API_TARGET || 'http://127.0.0.1:8787';
+const ADMIN_PATH = (process.env.ADMIN_PATH || 'admin').trim().toLowerCase();
 
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, __dirname, '');
@@ -12,10 +13,13 @@ export default defineConfig(({ command, mode }) => {
       react(),
       {
         name: 'ulsavam-public-origin',
-        // Dev only: the API substitutes the placeholder at runtime when serving the
-        // built index.html, so production builds keep it intact.
+        // Dev only: the API substitutes the placeholders at runtime when serving the
+        // built index.html, so production builds keep them intact.
         transformIndexHtml(html) {
-          return command === 'serve' ? html.replace(/__PUBLIC_ORIGIN__/g, publicOrigin) : html;
+          if (command !== 'serve') return html;
+          return html
+            .replace(/__PUBLIC_ORIGIN__/g, publicOrigin)
+            .replace('<!--__ADMIN_META__-->', `<meta name="ulsavam-admin" content="${ADMIN_PATH}" />`);
         },
       },
     ],

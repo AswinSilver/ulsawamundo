@@ -18,12 +18,12 @@ import AdminAudit from './AdminAudit';
 import AdminSecurity from './AdminSecurity';
 
 const NAV = [
-  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/admin/submissions', label: 'Moderation', icon: Inbox },
-  { to: '/admin/institutions', label: 'Institutions', icon: Landmark },
-  { to: '/admin/festivals', label: 'Festivals', icon: CalendarDays },
-  { to: '/admin/audit', label: 'Audit log', icon: ScrollText },
-  { to: '/admin/security', label: 'Security', icon: ShieldCheck },
+  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/submissions', label: 'Moderation', icon: Inbox },
+  { to: '/institutions', label: 'Institutions', icon: Landmark },
+  { to: '/festivals', label: 'Festivals', icon: CalendarDays },
+  { to: '/audit', label: 'Audit log', icon: ScrollText },
+  { to: '/security', label: 'Security', icon: ShieldCheck },
 ];
 
 function useNoIndex() {
@@ -53,7 +53,7 @@ function AdminShell() {
     setCsrfToken(null);
     clear();
     setLoggingOut(false);
-    navigate('/admin', { replace: true });
+    navigate('/', { replace: true });
   };
 
   const navLinks = (mobile: boolean) =>
@@ -86,7 +86,7 @@ function AdminShell() {
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-[244px] shrink-0 flex-col bg-[linear-gradient(180deg,rgb(var(--c-admin-shell-1))_0%,rgb(var(--c-admin-shell-2))_55%,rgb(var(--c-admin-shell-3))_100%)] text-ivory-50 lg:flex">
         <div className="px-5 pb-5 pt-6">
-          <Link to="/admin" className="flex items-center gap-2.5 text-ivory-50 no-underline">
+          <Link to="/" className="flex items-center gap-2.5 text-ivory-50 no-underline">
             <LogoMark className="h-9 w-9" />
             <span>
               <span className="block font-display text-base font-semibold leading-none tracking-tight">ULSAVAM</span>
@@ -121,7 +121,7 @@ function AdminShell() {
         {/* Mobile top bar */}
         <header className="sticky top-0 z-40 border-b border-forest-900/10 bg-ivory-50/95 backdrop-blur lg:hidden">
           <div className="flex items-center justify-between gap-3 px-4 py-3">
-            <Link to="/admin" className="flex items-center gap-2 text-forest-900 no-underline">
+            <Link to="/" className="flex items-center gap-2 text-forest-900 no-underline">
               <LogoMark className="h-7 w-7" />
               <span className="font-display text-base font-semibold leading-none tracking-tight">ULSAVAM <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-gold-600">Admin</span></span>
             </Link>
@@ -205,7 +205,7 @@ export default function AdminApp() {
         <Route path="festivals/:id" element={<AdminFestivalDetail />} />
         <Route path="audit" element={<AdminAudit />} />
         <Route path="security" element={<AdminSecurity />} />
-        <Route path="*" element={<Navigate to="/admin" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
   );

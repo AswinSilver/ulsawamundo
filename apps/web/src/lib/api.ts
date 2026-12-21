@@ -50,8 +50,10 @@ async function handle<T>(res: Response): Promise<T> {
   return (await res.json()) as T;
 }
 
+import { getAdminBase } from './admin-path';
+
 const PUBLIC_BASE = '/api/v1';
-const ADMIN_BASE = '/api/admin';
+const ADMIN_BASE = getAdminBase();
 
 export function publicGet<T>(path: string, query?: Query): Promise<T> {
   return fetch(buildUrl(PUBLIC_BASE, path, query), { headers: { Accept: 'application/json' } }).then(handle<T>);

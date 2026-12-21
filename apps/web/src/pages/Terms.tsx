@@ -5,10 +5,6 @@ import { Crumbs } from '@/components/ui';
 
 const UPDATED_ISO = '2026-12-21';
 
-function Code({ children }: { children: string }) {
-  return <code className="rounded-[3px] border border-rule bg-sunk px-1.5 py-0.5 font-sans text-[13px] font-medium text-ink-800">{children}</code>;
-}
-
 export default function TermsPage() {
   const { t } = useI18n();
   const title = t('Terms of use', 'ഉപയോഗ നിബന്ധനകൾ');
@@ -154,13 +150,9 @@ export default function TermsPage() {
             )}
           </li>
           <li>
-            {t('Do not try to reach the private moderation area at ', 'സ്വകാര്യ മോഡറേഷൻ മേഖലയായ ')}
-            <Code>/admin</Code>
-            {t(' or ', ' അല്ലെങ്കിൽ ')}
-            <Code>/api/admin</Code>
             {t(
-              ' without the owner’s authorisation, probe the service for weaknesses, or bypass rate limits.',
-              ' എന്നിവ ഉടമയുടെ അനുമതിയില്ലാതെ ഉപയോഗിക്കാൻ ശ്രമിക്കരുത്; സേവനത്തിന്റെ ദൗർബല്യങ്ങൾ പരിശോധിക്കരുത്, നിരക്ക് നിയന്ത്രണം മറികടക്കരുത്.',
+              'Do not try to reach the private owner or moderation area without the owner’s authorisation, probe the service for weaknesses, or bypass rate limits.',
+              'ഉടമയുടെ അനുമതിയില്ലാതെ സ്വകാര്യ ഉടമ-മോഡറേഷൻ മേഖലയിൽ പ്രവേശിക്കാൻ ശ്രമിക്കരുത്; സേവനത്തിന്റെ ദൗർബല്യങ്ങൾ പരിശോധിക്കരുത്, നിരക്ക് നിയന്ത്രണം മറികടക്കരുത്.',
             )}
           </li>
           <li>

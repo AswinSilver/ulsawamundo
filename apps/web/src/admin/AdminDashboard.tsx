@@ -85,7 +85,7 @@ export default function AdminDashboard() {
         title="Good day. Here is the state of the atlas"
         body="Pending contributions, upcoming editions and the health of the dataset at a glance. Everything published has passed a manual review."
         actions={
-          <Link to="/admin/submissions" className="btn-primary btn-sm no-underline">
+          <Link to="/submissions" className="btn-primary btn-sm no-underline">
             <Inbox size={15} /> Open moderation queue
           </Link>
         }
@@ -93,10 +93,10 @@ export default function AdminDashboard() {
 
       {/* Metrics */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-        <Metric label="Institutions" value={t.institutions} sub={`${t.temples.toLocaleString('en-IN')} temples, ${t.churches.toLocaleString('en-IN')} churches`} icon={<Landmark size={17} />} to="/admin/institutions" />
-        <Metric label="Festivals" value={t.festivals} sub={`${t.editions.toLocaleString('en-IN')} editions on record`} icon={<CalendarDays size={17} />} to="/admin/festivals" />
-        <Metric label="Awaiting review" value={pendingCount} sub="Pending or waiting on more information" icon={<Clock size={17} />} tone={pendingCount > 0 ? 'gold' : 'plain'} to="/admin/submissions" />
-        <Metric label="Failed owner logins (24h)" value={t.failed_admin_logins_24h} sub="Throttled and logged automatically" icon={<ShieldAlert size={17} />} tone={t.failed_admin_logins_24h > 0 ? 'danger' : 'plain'} to="/admin/security" />
+        <Metric label="Institutions" value={t.institutions} sub={`${t.temples.toLocaleString('en-IN')} temples, ${t.churches.toLocaleString('en-IN')} churches`} icon={<Landmark size={17} />} to="/institutions" />
+        <Metric label="Festivals" value={t.festivals} sub={`${t.editions.toLocaleString('en-IN')} editions on record`} icon={<CalendarDays size={17} />} to="/festivals" />
+        <Metric label="Awaiting review" value={pendingCount} sub="Pending or waiting on more information" icon={<Clock size={17} />} tone={pendingCount > 0 ? 'gold' : 'plain'} to="/submissions" />
+        <Metric label="Failed owner logins (24h)" value={t.failed_admin_logins_24h} sub="Throttled and logged automatically" icon={<ShieldAlert size={17} />} tone={t.failed_admin_logins_24h > 0 ? 'danger' : 'plain'} to="/security" />
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -158,7 +158,7 @@ export default function AdminDashboard() {
                 const total = q.pending + q.needs_info;
                 return (
                   <li key={kind}>
-                    <Link to={`/admin/submissions?kind=${kind}`} className="flex items-center justify-between gap-3 rounded-xl border border-forest-900/10 bg-ivory-50 px-3.5 py-3 no-underline transition hover:border-forest-800/35 hover:bg-ivory-100">
+                    <Link to={`/submissions?kind=${kind}`} className="flex items-center justify-between gap-3 rounded-xl border border-forest-900/10 bg-ivory-50 px-3.5 py-3 no-underline transition hover:border-forest-800/35 hover:bg-ivory-100">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-bold text-forest-900">{KIND_LABELS[kind] ?? kind}</p>
                         <p className="text-xs text-ink-500">
@@ -197,7 +197,7 @@ export default function AdminDashboard() {
               <p className="eyebrow">Latest activity</p>
               <h2 className="mt-0.5 text-lg text-forest-900">Recent submissions</h2>
             </div>
-            <Link to="/admin/submissions?status=all" className="text-xs font-bold text-forest-700 no-underline hover:underline">View all</Link>
+            <Link to="/submissions?status=all" className="text-xs font-bold text-forest-700 no-underline hover:underline">View all</Link>
           </div>
           {data.recent_submissions.length === 0 ? (
             <div className="p-5"><EmptyState icon={<Inbox size={20} />} title="No submissions yet" body="Community contributions will appear here as soon as they arrive." /></div>
@@ -207,7 +207,7 @@ export default function AdminDashboard() {
                 const sm = statusMeta(s.status);
                 return (
                   <li key={s.id}>
-                    <Link to={`/admin/submissions/${s.id}`} className="flex items-center gap-3 px-5 py-3 no-underline transition hover:bg-ivory-100/70">
+                    <Link to={`/submissions/${s.id}`} className="flex items-center gap-3 px-5 py-3 no-underline transition hover:bg-ivory-100/70">
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-1.5">
                           <span className="truncate text-sm font-bold text-forest-900">{s.title}</span>
@@ -235,7 +235,7 @@ export default function AdminDashboard() {
               <p className="eyebrow">On the horizon</p>
               <h2 className="mt-0.5 text-lg text-forest-900">Upcoming published editions</h2>
             </div>
-            <Link to="/admin/festivals" className="text-xs font-bold text-forest-700 no-underline hover:underline">Festivals</Link>
+            <Link to="/festivals" className="text-xs font-bold text-forest-700 no-underline hover:underline">Festivals</Link>
           </div>
           {data.upcoming.length === 0 ? (
             <div className="p-5"><EmptyState icon={<CalendarDays size={20} />} title="No upcoming editions" body="Add editions to published festivals and they will show here." /></div>
@@ -243,7 +243,7 @@ export default function AdminDashboard() {
             <ul className="divide-y divide-forest-900/[0.07]">
               {data.upcoming.map((u) => (
                 <li key={u.edition_id}>
-                  <Link to={`/admin/festivals?q=${encodeURIComponent(u.festival_name)}`} className="flex items-center gap-3 px-5 py-3 no-underline transition hover:bg-ivory-100/70">
+                  <Link to={`/festivals?q=${encodeURIComponent(u.festival_name)}`} className="flex items-center gap-3 px-5 py-3 no-underline transition hover:bg-ivory-100/70">
                     <span className="grid w-12 shrink-0 place-items-center rounded-xl bg-forest-800 py-1.5 text-ivory-50">
                       <span className="text-xs font-bold uppercase tracking-[0.12em] text-ivory-50">{fmtDateShort(u.start_date).split(' ')[1]}</span>
                       <span className="font-display text-lg leading-none">{fmtDateShort(u.start_date).split(' ')[0]}</span>
