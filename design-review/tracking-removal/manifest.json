@@ -1,0 +1,221 @@
+{
+  "origin": "http://127.0.0.1:8787",
+  "routes": [
+    [
+      "home",
+      "/"
+    ],
+    [
+      "explore",
+      "/explore"
+    ],
+    [
+      "upcoming",
+      "/upcoming"
+    ],
+    [
+      "calendar",
+      "/calendar"
+    ],
+    [
+      "search",
+      "/search"
+    ],
+    [
+      "contribute",
+      "/contribute"
+    ],
+    [
+      "about",
+      "/about"
+    ],
+    [
+      "privacy",
+      "/privacy"
+    ],
+    [
+      "terms",
+      "/terms"
+    ],
+    [
+      "district-alappuzha",
+      "/districts/alappuzha"
+    ],
+    [
+      "taluk-1",
+      "/taluks/1"
+    ],
+    [
+      "institution-adat-shiva-temple",
+      "/institutions/adat-shiva-temple-tpl"
+    ],
+    [
+      "festival-attukal-pongala",
+      "/festivals/attukal-pongala"
+    ],
+    [
+      "not-found",
+      "/this-path-does-not-exist"
+    ]
+  ],
+  "capturedAt": "2026-12-20T13:45:02.793Z",
+  "shots": [
+    {
+      "name": "home",
+      "route": "/",
+      "width": 390,
+      "theme": "light",
+      "lang": "en",
+      "file": "home--390--light.png",
+      "title": "Kerala ulsavam and perunnal map | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 390,
+      "innerW": 390,
+      "h": 5288
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 820,
+      "theme": "light",
+      "lang": "en",
+      "file": "home--820--light.png",
+      "title": "Kerala ulsavam and perunnal map | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 820,
+      "innerW": 820,
+      "h": 4460
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 1440,
+      "theme": "light",
+      "lang": "en",
+      "file": "home--1440--light.png",
+      "title": "Kerala ulsavam and perunnal map | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "h": 3791
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 390,
+      "theme": "light",
+      "lang": "ml",
+      "file": "home--390--light--ml.png",
+      "title": "കേരളത്തിലെ ഉത്സവ-പെരുന്നാൾ മാപ്പ് | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 390,
+      "innerW": 390,
+      "h": 5550
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 820,
+      "theme": "light",
+      "lang": "ml",
+      "file": "home--820--light--ml.png",
+      "title": "കേരളത്തിലെ ഉത്സവ-പെരുന്നാൾ മാപ്പ് | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 820,
+      "innerW": 820,
+      "h": 4580
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 1440,
+      "theme": "light",
+      "lang": "ml",
+      "file": "home--1440--light--ml.png",
+      "title": "കേരളത്തിലെ ഉത്സവ-പെരുന്നാൾ മാപ്പ് | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "h": 4003
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 390,
+      "theme": "dark",
+      "lang": "en",
+      "file": "home--390--dark.png",
+      "title": "Kerala ulsavam and perunnal map | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 390,
+      "innerW": 390,
+      "h": 5288
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 820,
+      "theme": "dark",
+      "lang": "en",
+      "file": "home--820--dark.png",
+      "title": "Kerala ulsavam and perunnal map | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 820,
+      "innerW": 820,
+      "h": 4460
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 1440,
+      "theme": "dark",
+      "lang": "en",
+      "file": "home--1440--dark.png",
+      "title": "Kerala ulsavam and perunnal map | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "h": 3791
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 390,
+      "theme": "dark",
+      "lang": "ml",
+      "file": "home--390--dark--ml.png",
+      "title": "കേരളത്തിലെ ഉത്സവ-പെരുന്നാൾ മാപ്പ് | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 390,
+      "innerW": 390,
+      "h": 5550
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 820,
+      "theme": "dark",
+      "lang": "ml",
+      "file": "home--820--dark--ml.png",
+      "title": "കേരളത്തിലെ ഉത്സവ-പെരുന്നാൾ മാപ്പ് | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 820,
+      "innerW": 820,
+      "h": 4580
+    },
+    {
+      "name": "home",
+      "route": "/",
+      "width": 1440,
+      "theme": "dark",
+      "lang": "ml",
+      "file": "home--1440--dark--ml.png",
+      "title": "കേരളത്തിലെ ഉത്സവ-പെരുന്നാൾ മാപ്പ് | ULSAVAM KERALA",
+      "url": "/",
+      "scrollW": 1440,
+      "innerW": 1440,
+      "h": 4003
+    }
+  ],
+  "errors": []
+}
