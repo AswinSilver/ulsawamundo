@@ -106,15 +106,7 @@ export function Footer() {
   return (
     <footer className="border-t border-rule bg-paper">
       <div className="container-x flex flex-col gap-4 py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-        <div className="flex flex-col gap-2">
-          <Logo />
-          <p className="max-w-md text-[13px] leading-snug text-ink-600">
-            {t(
-              'Temple and church festival dates, checked by hand before publishing.',
-              'കേരളത്തിലെ ക്ഷേത്ര-പള്ളി ഉത്സവ തീയതികൾ, പരിശോധിച്ചതിന് ശേഷം പ്രസിദ്ധീകരിക്കുന്നു.',
-            )}
-          </p>
-        </div>
+        <Logo />
         <nav className="flex flex-wrap items-center gap-x-6 gap-y-2" aria-label="Footer">
           {links.map((item) => (
             <Link key={item.to} to={item.to} className={clsx(linkCls, item.className)}>
