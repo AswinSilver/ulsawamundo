@@ -1,0 +1,298 @@
+[
+  {
+    "name": "Thrissur Pooram",
+    "name_local": "തൃശ്ശൂർ പൂരം",
+    "category": "pooram",
+    "institution": {
+      "wikidata_qid": "Q3312281",
+      "osm_id": "node/9841160136"
+    },
+    "description": "The mother of all poorams, hosted at the Sree Vadakkumnathan Temple grounds in Thrissur. Two rival devaswoms, Thiruvambady and Paramekkavu, bring out caparisoned elephants, competing parasol exchanges (Kudamattam), panchavadyam and chenda melam ensembles, and a day-and-night fireworks display that draws crowds from across Kerala.",
+    "main_day_rule": "Pooram nakshatra in the Malayalam month of Medam (April–May). The date shifts each year with the lunar calendar; the festival begins with flag-hoisting (kodiyettam) seven days earlier.",
+    "programmes": [
+      {
+        "title": "Kodiyettam",
+        "description": "Flag-hoisting at both Thiruvambady and Paramekkavu temples, opening the seven-day festival."
+      },
+      {
+        "title": "Madathil Varavu",
+        "description": "Thiruvambady's ceremonial procession and panchavadyam at Naduvilal."
+      },
+      {
+        "title": "Kudamattam",
+        "description": "The famous exchange of decorated parasols by the two devaswoms at Thekkinkadu Maidan."
+      },
+      {
+        "title": "Ilanjithara Melam",
+        "description": "The grand percussion ensemble performed under the Ilanjithara tree."
+      },
+      {
+        "title": "Vedikettu",
+        "description": "Fireworks over Thekkinkadu Maidan, traditionally at dawn after the Pooram night."
+      }
+    ],
+    "last_verified_at": "2026-12-16T12:00:00Z",
+    "editions": [
+      {
+        "year": 2026,
+        "start_date": "2026-04-20",
+        "end_date": "2026-04-26",
+        "main_day": "2026-04-26",
+        "notes": "Flag-hoisting on 20 April 2026; Pooram day and grand finale on 26 April 2026.",
+        "source": "Onmanorama / ANI: Thrissur Pooram 2026 coverage (April 2026)",
+        "source_url": "https://www.onmanorama.com/",
+        "verified_at": "2026-12-16T12:00:00Z"
+      },
+      {
+        "year": 2027,
+        "start_date": "2027-04-17",
+        "end_date": "2027-04-17",
+        "main_day": "2027-04-17",
+        "notes": "Pooram day falls on Saturday 17 April 2027. The seven-day festival with kodiyettam begins a week earlier; the Kerala government has confirmed the festival will be held in April 2027.",
+        "source": "PTI / Onmanorama (9 Dec 2026); Pooram date published by panchang references following the Thiruvambady and Paramekkavu Devaswoms' announcement",
+        "source_url": "https://www.onmanorama.com/",
+        "verified_at": "2026-12-16T12:00:00Z"
+      }
+    ],
+    "slug": "thrissur-pooram"
+  },
+  {
+    "name": "Attukal Pongala",
+    "name_local": "ആറ്റുകാൽ പൊങ്കാല",
+    "category": "ulsavam",
+    "institution": {
+      "wikidata_qid": "Q4818741",
+      "osm_id": "way/749396638"
+    },
+    "description": "Attukal Pongala is the annual offering of pongala (rice cooked in jaggery and coconut in earthen pots) to Attukal Bhagavathy in Thiruvananthapuram. Recognised as one of the largest gatherings of women in the world, the temple city turns into a giant makeshift kitchen on Pongala day, with roads, courtyards and lanes lined with hearths.",
+    "main_day_rule": "Pongala is offered on the Pooram nakshatra in the Malayalam month of Kumbham (February–March), so the Gregorian date changes every year. The festival begins a few days earlier with Kappukettu and related rituals.",
+    "programmes": [
+      {
+        "title": "Pongala offering",
+        "description": "Women devotees light hearths and cook the sacred pongala offering around the temple and across the city."
+      },
+      {
+        "title": "Kudiyiruthu",
+        "description": "The ceremonial placement of the sacred pot and fire that starts the Pongala ritual."
+      },
+      {
+        "title": "Pongala Nivedyam",
+        "description": "The offering is consecrated at the temple on Pongala day."
+      }
+    ],
+    "last_verified_at": "2026-12-16T12:00:00Z",
+    "editions": [
+      {
+        "year": 2025,
+        "start_date": "2025-03-13",
+        "end_date": "2025-03-13",
+        "main_day": "2025-03-13",
+        "notes": "Pongala day held on 13 March 2025 in Thiruvananthapuram.",
+        "source": "The Hindu / Onmanorama: Attukal Pongala 2025 coverage (March 2025)",
+        "source_url": "https://www.thehindu.com/",
+        "verified_at": "2026-12-16T12:00:00Z"
+      },
+      {
+        "year": 2026,
+        "start_date": "2026-03-03",
+        "end_date": "2026-03-03",
+        "main_day": "2026-03-03",
+        "notes": "Pongala day held on Tuesday 3 March 2026.",
+        "source": "ANI / Onmanorama: Attukal Pongala 2026 coverage (March 2026)",
+        "source_url": "https://www.onmanorama.com/",
+        "verified_at": "2026-12-16T12:00:00Z"
+      },
+      {
+        "year": 2027,
+        "start_date": "2027-02-14",
+        "end_date": "2027-02-22",
+        "main_day": "2027-02-22",
+        "notes": "Festival proceedings begin on 14 February 2027; the Pongala offering is on Monday 22 February 2027. The Kerala government and Devaswom authorities confirmed the 2027 dates.",
+        "source": "Onmanorama (Jul 2026); PTI (15 Dec 2026): preparations for Attukal Pongala in February 2027",
+        "source_url": "https://www.onmanorama.com/",
+        "verified_at": "2026-12-16T12:00:00Z"
+      }
+    ],
+    "slug": "attukal-pongala"
+  },
+  {
+    "name": "Sabarimala Mandala Pooja",
+    "name_local": "ശബരിമല മണ്ഡല പൂജ",
+    "category": "ulsavam",
+    "institution": {
+      "wikidata_qid": "Q1520207",
+      "osm_id": "way/361046610"
+    },
+    "description": "Mandala Pooja marks the culmination of the 41-day Mandala vratham at Sabarimala Sree Dharma Sastha Temple. Pilgrims observe vows and climb the hill shrine through the Mandala season, which opens in mid-November; the temple closes after Mandala Pooja and reopens for the Makaravilakku season.",
+    "main_day_rule": "Mandala Pooja is observed on the 41st day after the Mandala season opens (the season traditionally begins on the first day of the Malayalam month of Vrischikam, around 16 November). The date is announced each year by the Travancore Devaswom Board.",
+    "programmes": [
+      {
+        "title": "Mandala season opens",
+        "description": "The temple opens for the 41-day Mandala vratham in mid-November."
+      },
+      {
+        "title": "Mandala Pooja",
+        "description": "Special poojas conclude the Mandala vratham; the temple is then closed until the Makaravilakku season."
+      }
+    ],
+    "last_verified_at": "2026-12-16T12:00:00Z",
+    "editions": [
+      {
+        "year": 2025,
+        "start_date": "2025-12-27",
+        "end_date": "2025-12-27",
+        "main_day": "2025-12-27",
+        "notes": "Mandala Pooja observed on Saturday 27 December 2025, closing the Mandala season.",
+        "source": "ANI: Mandala Pooja 2025 coverage (27 December 2025)",
+        "source_url": "https://www.aninews.in/",
+        "verified_at": "2026-12-16T12:00:00Z"
+      },
+      {
+        "year": 2026,
+        "start_date": "2026-12-27",
+        "end_date": "2026-12-27",
+        "main_day": "2026-12-27",
+        "notes": "Mandala season opened on 16 November 2026. Mandala Pooja is on Sunday 27 December 2026; the temple closed after the pooja. Entry was restricted on 26–27 December.",
+        "source": "The Hindu / Mathrubhumi / Hindusthan Samachar: Mandala Pooja 2026 coverage (November–December 2026)",
+        "source_url": "https://www.thehindu.com/",
+        "verified_at": "2026-12-16T12:00:00Z"
+      }
+    ],
+    "slug": "sabarimala-mandala-pooja"
+  },
+  {
+    "name": "Makaravilakku",
+    "name_local": "മകരവിളക്ക്",
+    "category": "ulsavam",
+    "institution": {
+      "wikidata_qid": "Q1520207",
+      "osm_id": "way/361046610"
+    },
+    "description": "Makaravilakku is the sacred flame seen at Ponnambalamedu on Makara Jyothi day, the climax of the Makaravilakku pilgrimage season at Sabarimala. The day also features the Thiruvabharanam procession: the sacred ornaments of Lord Ayyappa brought from Pandalam to the hill shrine.",
+    "main_day_rule": "Observed on Makara Sankranti (around 14 January) each year; the Travancore Devaswom Board announces the exact date and ritual timetable.",
+    "programmes": [
+      {
+        "title": "Thiruvabharanam procession",
+        "description": "The sacred ornaments are carried from Pandalam to Sabarimala."
+      },
+      {
+        "title": "Makaravilakku darshan",
+        "description": "Pilgrims gather at Sabarimala to witness the Makara Jyothi flame over Ponnambalamedu."
+      }
+    ],
+    "last_verified_at": "2026-12-16T12:00:00Z",
+    "editions": [
+      {
+        "year": 2026,
+        "start_date": "2026-01-14",
+        "end_date": "2026-01-14",
+        "main_day": "2026-01-14",
+        "notes": "Makaravilakku observed on Wednesday 14 January 2026 (Makar Sankranti). The 2027 date has not yet been announced; submit it when the Devaswom Board publishes the calendar.",
+        "source": "The Hindu / Onmanorama: Makaravilakku 2026 coverage (13–14 January 2026)",
+        "source_url": "https://www.thehindu.com/",
+        "verified_at": "2026-12-16T12:00:00Z"
+      }
+    ],
+    "slug": "makaravilakku"
+  },
+  {
+    "name": "Kalpathy Ratholsavam",
+    "name_local": "കൽപ്പാത്തി രഥോത്സവം",
+    "category": "ratholsavam",
+    "institution": {
+      "osm_id": "way/476002712"
+    },
+    "description": "Kalpathy Ratholsavam is the ten-day chariot festival of the Viswanatha Swamy Temple in Kalpathy, Palakkad, a Tamil Brahmin heritage village on the banks of the Kalpathy river. Decorated wooden temple cars of the four Kalpathy temples are drawn through the streets in the final three days, drawing huge crowds.",
+    "main_day_rule": "A ten-day festival held in November (Malayalam month of Thulam / Tamil month of Aippasi). The final three days (Onnam, Randam and Moonnam Theru) feature the grand chariot processions.",
+    "programmes": [
+      {
+        "title": "Chariot processions",
+        "description": "The huge decorated chariots of Sri Viswanatha Swamy and associated temples are pulled through Kalpathy's streets."
+      },
+      {
+        "title": "Vedic recitals & cultural programmes",
+        "description": "Vedic recitals, music and cultural events are held at the temple through the festival."
+      },
+      {
+        "title": "Anjaam Thirunaal",
+        "description": "The fifth day, when the deities are taken out in smaller chariots before the big cars appear."
+      }
+    ],
+    "last_verified_at": "2026-12-16T12:00:00Z",
+    "editions": [
+      {
+        "year": 2026,
+        "start_date": "2026-11-07",
+        "end_date": "2026-11-16",
+        "main_day": "2026-11-16",
+        "notes": "Ten-day festival held 7–16 November 2026. The final day, 16 November, featured the grand chariot confluence and was a local holiday in Palakkad taluk.",
+        "source": "The Hindu / Mathrubhumi: Kalpathy Ratholsavam 2026 coverage (November 2026)",
+        "source_url": "https://www.thehindu.com/",
+        "verified_at": "2026-12-16T12:00:00Z"
+      }
+    ],
+    "slug": "kalpathy-ratholsavam"
+  },
+  {
+    "name": "Manarcad Perunnal",
+    "name_local": "മണർകാട് പെരുന്നാൾ",
+    "category": "perunnal",
+    "institution": {
+      "wikidata_qid": "Q6746960",
+      "osm_id": "way/111541309"
+    },
+    "description": "Manarcad Perunnal is the annual eight-day lent and feast at St. Mary's Jacobite Syrian Cathedral, Manarcad, near Kottayam, one of the largest Christian gatherings in Kerala. Devotees observe the eight-day fast (Ettu Nombu) of the Virgin Mary, with the main feast and grand procession on the final day.",
+    "main_day_rule": "The eight-day lent begins on 1 September and concludes with the main feast on 8 September each year (the Nativity of the Virgin Mary).",
+    "programmes": [
+      {
+        "title": "Ettu Nombu (eight-day lent)",
+        "description": "The eight-day fast and special prayers begin on 1 September."
+      },
+      {
+        "title": "Main feast & Rasa",
+        "description": "The final day, 8 September, features the chief Qurbana, procession and Rasa."
+      }
+    ],
+    "last_verified_at": "2026-12-16T12:00:00Z",
+    "editions": [
+      {
+        "year": 2026,
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-08",
+        "main_day": "2026-09-08",
+        "notes": "Annual festival began on 1 September 2026 and concluded with the main feast on 8 September 2026.",
+        "source": "Onmanorama: annual festival at Manarcad Church to begin on Sept 1; Wikipedia: St. Mary's Jacobite Syrian Cathedral, Manarcad",
+        "source_url": "https://www.onmanorama.com/",
+        "verified_at": "2026-12-16T12:00:00Z"
+      }
+    ],
+    "slug": "manarcad-perunnal"
+  },
+  {
+    "name": "Oachira Parabrahma Temple Festival",
+    "name_local": "ഓച്ചിറ പരബ്രഹ്മ ക്ഷേത്രോത്സവം",
+    "slug": "oachira-parabrahma-temple-festival",
+    "category": "ulsavam",
+    "institution": {
+      "wikidata_qid": "Q7073393"
+    },
+    "description": "The annual festival traditions of the Oachira Parabrahma Temple, centred on the vast Padanilam ground near the Kollam–Alappuzha border. The temple is dedicated to the formless Para Brahman and has no covered sanctum sanctorum. Its best-known spectacle is the Kettukazhcha: gigantic bull effigies (kettukala) and decorated chariots built by the surrounding karas and pulled in procession to the temple around Irupathattam Onam. The temple also holds the Vrischikam festival in December–January and Oachirakkali, a mock martial combat in muddy water, in June.",
+    "main_day_rule": "Kettukazhcha is held around Irupathattam Onam (28 days after Thiruvonam); the Vrischikam festival falls in December–January and Oachirakkali in June. Dates are announced each year and are not copied from year to year.",
+    "programmes": [
+      {
+        "title": "Kettukazhcha",
+        "description": "Gigantic bull effigies (kettukala) and decorated temple chariots built by local karas are pulled in procession to the Oachira temple."
+      },
+      {
+        "title": "Vrischikam festival",
+        "description": "The annual temple festival held in December–January."
+      },
+      {
+        "title": "Oachirakkali",
+        "description": "A traditional mock martial-arts combat performed in muddy water during June."
+      }
+    ],
+    "last_verified_at": "2026-12-17T12:00:00Z",
+    "editions": []
+  }
+]

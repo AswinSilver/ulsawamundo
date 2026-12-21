@@ -1,0 +1,2490 @@
+[
+  {
+    "name": "home",
+    "route": "/",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "South Kerala",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "festival-marker",
+        "tag": "span",
+        "cls": "inline-block h-2 w-2 rounded-full bg-flame",
+        "text": "",
+        "fg": "",
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "flex min-h-[48px] items-center justify-center px-1 text-center text-sm",
+        "text": "Map",
+        "fg": true,
+        "bg": false
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 67
+    },
+    "small": [
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Alappuzha",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Ernakulam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Idukki",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Kollam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Kottayam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Pathanamthitta",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Thiruvananthapuram",
+        "fs": 12
+      }
+    ],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 2931
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "home",
+    "route": "/",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "South Kerala",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "festival-marker",
+        "tag": "span",
+        "cls": "inline-block h-2 w-2 rounded-full bg-flame",
+        "text": "",
+        "fg": "",
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "flex min-h-[48px] items-center justify-center px-1 text-center text-sm",
+        "text": "Map",
+        "fg": true,
+        "bg": false
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 67
+    },
+    "small": [
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Alappuzha",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Ernakulam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Idukki",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Kollam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Kottayam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Pathanamthitta",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Thiruvananthapuram",
+        "fs": 12
+      }
+    ],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 2931
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "home",
+    "route": "/",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "py-1.5 text-[15px] font-medium no-underline transition-colors font-sem",
+        "text": "Map",
+        "fg": true,
+        "bg": false
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "South Kerala",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "festival-marker",
+        "tag": "span",
+        "cls": "inline-block h-2 w-2 rounded-full bg-flame",
+        "text": "",
+        "fg": "",
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 72
+    },
+    "small": [
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Alappuzha",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Ernakulam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Idukki",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Kollam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Kottayam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Pathanamthitta",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Thiruvananthapuram",
+        "fs": 12
+      }
+    ],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2384
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "home",
+    "route": "/",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "py-1.5 text-[15px] font-medium no-underline transition-colors font-sem",
+        "text": "Map",
+        "fg": true,
+        "bg": false
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "South Kerala",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "festival-marker",
+        "tag": "span",
+        "cls": "inline-block h-2 w-2 rounded-full bg-flame",
+        "text": "",
+        "fg": "",
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 72
+    },
+    "small": [
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Alappuzha",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Ernakulam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Idukki",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label",
+        "text": "Kollam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Kottayam",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Pathanamthitta",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--tinted",
+        "text": "Thiruvananthapuram",
+        "fs": 12
+      }
+    ],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2384
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "explore",
+    "route": "/explore",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [],
+    "fonts": {
+      "Noto Sans Malayalam": 17,
+      "Source Serif 4 Variable": 118
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 3368
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "explore",
+    "route": "/explore",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [],
+    "fonts": {
+      "Noto Sans Malayalam": 17,
+      "Source Serif 4 Variable": 118
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 3368
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "explore",
+    "route": "/explore",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "py-1.5 text-[15px] font-medium no-underline transition-colors font-sem",
+        "text": "Explore",
+        "fg": true,
+        "bg": false
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 17,
+      "Source Serif 4 Variable": 113
+    },
+    "small": [
+      {
+        "tag": "button",
+        "cls": "th hover:text-ink-900",
+        "text": "District",
+        "fs": 12
+      },
+      {
+        "tag": "button",
+        "cls": "th ml-auto hover:text-ink-900",
+        "text": "Temples ↓",
+        "fs": 12
+      },
+      {
+        "tag": "button",
+        "cls": "th ml-auto hover:text-ink-900",
+        "text": "Churches",
+        "fs": 12
+      },
+      {
+        "tag": "button",
+        "cls": "th hover:text-ink-900",
+        "text": "Next festival",
+        "fs": 12
+      }
+    ],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2666
+    },
+    "th": 8,
+    "kickerClasses": 0
+  },
+  {
+    "name": "explore",
+    "route": "/explore",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "py-1.5 text-[15px] font-medium no-underline transition-colors font-sem",
+        "text": "Explore",
+        "fg": true,
+        "bg": false
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 17,
+      "Source Serif 4 Variable": 113
+    },
+    "small": [
+      {
+        "tag": "button",
+        "cls": "th hover:text-ink-900",
+        "text": "District",
+        "fs": 12
+      },
+      {
+        "tag": "button",
+        "cls": "th ml-auto hover:text-ink-900",
+        "text": "Temples ↓",
+        "fs": 12
+      },
+      {
+        "tag": "button",
+        "cls": "th ml-auto hover:text-ink-900",
+        "text": "Churches",
+        "fs": 12
+      },
+      {
+        "tag": "button",
+        "cls": "th hover:text-ink-900",
+        "text": "Next festival",
+        "fs": 12
+      }
+    ],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2666
+    },
+    "th": 8,
+    "kickerClasses": 0
+  },
+  {
+    "name": "upcoming",
+    "route": "/upcoming",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "flex min-h-[48px] items-center justify-center px-1 text-center text-sm",
+        "text": "Upcoming",
+        "fg": true,
+        "bg": false
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 60
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 2440
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "upcoming",
+    "route": "/upcoming",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "flex min-h-[48px] items-center justify-center px-1 text-center text-sm",
+        "text": "Upcoming",
+        "fg": true,
+        "bg": false
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 60
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 2440
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "upcoming",
+    "route": "/upcoming",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "py-1.5 text-[15px] font-medium no-underline transition-colors font-sem",
+        "text": "Upcoming",
+        "fg": true,
+        "bg": false
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 63
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 1511
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "upcoming",
+    "route": "/upcoming",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "py-1.5 text-[15px] font-medium no-underline transition-colors font-sem",
+        "text": "Upcoming",
+        "fg": true,
+        "bg": false
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 63
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 1511
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "calendar",
+    "route": "/calendar",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 118
+    },
+    "small": [
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Sun",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Mon",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Tue",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Wed",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Thu",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Fri",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Sat",
+        "fs": 12
+      }
+    ],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 2374
+    },
+    "th": 7,
+    "kickerClasses": 0
+  },
+  {
+    "name": "calendar",
+    "route": "/calendar",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 118
+    },
+    "small": [
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Sun",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Mon",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Tue",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Wed",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Thu",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Fri",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Sat",
+        "fs": 12
+      }
+    ],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 2374
+    },
+    "th": 7,
+    "kickerClasses": 0
+  },
+  {
+    "name": "calendar",
+    "route": "/calendar",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "py-1.5 text-[15px] font-medium no-underline transition-colors font-sem",
+        "text": "Calendar",
+        "fg": true,
+        "bg": false
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 123
+    },
+    "small": [
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Sun",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Mon",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Tue",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Wed",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Thu",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Fri",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Sat",
+        "fs": 12
+      }
+    ],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 1366
+    },
+    "th": 7,
+    "kickerClasses": 0
+  },
+  {
+    "name": "calendar",
+    "route": "/calendar",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "py-1.5 text-[15px] font-medium no-underline transition-colors font-sem",
+        "text": "Calendar",
+        "fg": true,
+        "bg": false
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 123
+    },
+    "small": [
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Sun",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Mon",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Tue",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Wed",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Thu",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Fri",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "th border-b border-r border-rule px-2 py-2",
+        "text": "Sat",
+        "fs": 12
+      }
+    ],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 1366
+    },
+    "th": 7,
+    "kickerClasses": 0
+  },
+  {
+    "name": "search",
+    "route": "/search",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 49
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 1493
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "search",
+    "route": "/search",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 49
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 1493
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "search",
+    "route": "/search",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 52
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 1000
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "search",
+    "route": "/search",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 52
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 1000
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "contribute",
+    "route": "/contribute",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "Listed",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "button",
+        "cls": "btn-primary w-full sm:w-auto",
+        "text": "Send for review",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "flex min-h-[48px] items-center justify-center px-1 text-center text-sm",
+        "text": "Add",
+        "fg": true,
+        "bg": false
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 66
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 3210
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "contribute",
+    "route": "/contribute",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "Listed",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "button",
+        "cls": "btn-primary w-full sm:w-auto",
+        "text": "Send for review",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "a",
+        "cls": "flex min-h-[48px] items-center justify-center px-1 text-center text-sm",
+        "text": "Add",
+        "fg": true,
+        "bg": false
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 66
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 3210
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "contribute",
+    "route": "/contribute",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "Listed",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "button",
+        "cls": "btn-primary w-full sm:w-auto",
+        "text": "Send for review",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 69
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2386
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "contribute",
+    "route": "/contribute",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "Listed",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "button",
+        "cls": "btn-primary w-full sm:w-auto",
+        "text": "Send for review",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 69
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2386
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "about",
+    "route": "/about",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 74
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 4529
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "about",
+    "route": "/about",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 74
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 4529
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "about",
+    "route": "/about",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 77
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 3504
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "about",
+    "route": "/about",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 77
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 3504
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "privacy",
+    "route": "/privacy",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 88
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 5505
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "privacy",
+    "route": "/privacy",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 88
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 5505
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "privacy",
+    "route": "/privacy",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 91
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 3924
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "privacy",
+    "route": "/privacy",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 91
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 3924
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "terms",
+    "route": "/terms",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 75
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 5238
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "terms",
+    "route": "/terms",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 75
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 5238
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "terms",
+    "route": "/terms",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 78
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 3884
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "terms",
+    "route": "/terms",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 78
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 3884
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "district",
+    "route": "/districts/alappuzha",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 7,
+      "Source Serif 4 Variable": 116
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 4452
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "district",
+    "route": "/districts/alappuzha",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 7,
+      "Source Serif 4 Variable": 116
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 4452
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "district",
+    "route": "/districts/alappuzha",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 7,
+      "Source Serif 4 Variable": 119
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2434
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "district",
+    "route": "/districts/alappuzha",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 7,
+      "Source Serif 4 Variable": 119
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2434
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "taluk",
+    "route": "/taluks/1",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All 360",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 6,
+      "Source Serif 4 Variable": 120
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 4901
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "taluk",
+    "route": "/taluks/1",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All 360",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 6,
+      "Source Serif 4 Variable": 120
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 4901
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "taluk",
+    "route": "/taluks/1",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All 360",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 6,
+      "Source Serif 4 Variable": 131
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2412
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "taluk",
+    "route": "/taluks/1",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "active-state",
+        "tag": "button",
+        "cls": "seg-btn seg-btn-on",
+        "text": "All 360",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 6,
+      "Source Serif 4 Variable": 131
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2412
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "institution",
+    "route": "/institutions/adat-shiva-temple-tpl",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [
+      {
+        "tag": "span",
+        "cls": "tnum rounded-[4px] border border-rule bg-surface px-3 py-1.5 text-sm text-ink-700",
+        "w": 161,
+        "bg": "rgb(251, 248, 241)"
+      }
+    ],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm mt-3 no-underline",
+        "text": "Add the first one",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Directions",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 51
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 2245
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "institution",
+    "route": "/institutions/adat-shiva-temple-tpl",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [
+      {
+        "tag": "span",
+        "cls": "tnum rounded-[4px] border border-rule bg-surface px-3 py-1.5 text-sm text-ink-700",
+        "w": 161,
+        "bg": "rgb(28, 24, 19)"
+      }
+    ],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm mt-3 no-underline",
+        "text": "Add the first one",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Directions",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 51
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 2245
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "institution",
+    "route": "/institutions/adat-shiva-temple-tpl",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [
+      {
+        "tag": "span",
+        "cls": "tnum rounded-[4px] border border-rule bg-surface px-3 py-1.5 text-sm text-ink-700",
+        "w": 161,
+        "bg": "rgb(251, 248, 241)"
+      }
+    ],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm mt-3 no-underline",
+        "text": "Add the first one",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Directions",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 54
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2050
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "institution",
+    "route": "/institutions/adat-shiva-temple-tpl",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [
+      {
+        "tag": "span",
+        "cls": "tnum rounded-[4px] border border-rule bg-surface px-3 py-1.5 text-sm text-ink-700",
+        "w": 161,
+        "bg": "rgb(28, 24, 19)"
+      }
+    ],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm mt-3 no-underline",
+        "text": "Add the first one",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Directions",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 54
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2050
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "festival",
+    "route": "/festivals/attukal-pongala",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [
+      {
+        "tag": "span",
+        "cls": "tnum rounded-[4px] border border-rule bg-surface px-3 py-1.5 text-sm text-ink-700",
+        "w": 153,
+        "bg": "rgb(251, 248, 241)"
+      }
+    ],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add or correct dates",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 4,
+      "Source Serif 4 Variable": 72
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 2870
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "festival",
+    "route": "/festivals/attukal-pongala",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [
+      {
+        "tag": "span",
+        "cls": "tnum rounded-[4px] border border-rule bg-surface px-3 py-1.5 text-sm text-ink-700",
+        "w": 153,
+        "bg": "rgb(28, 24, 19)"
+      }
+    ],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add or correct dates",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 4,
+      "Source Serif 4 Variable": 72
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 2870
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "festival",
+    "route": "/festivals/attukal-pongala",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [
+      {
+        "tag": "span",
+        "cls": "tnum rounded-[4px] border border-rule bg-surface px-3 py-1.5 text-sm text-ink-700",
+        "w": 153,
+        "bg": "rgb(251, 248, 241)"
+      }
+    ],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add or correct dates",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 4,
+      "Source Serif 4 Variable": 75
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2448
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "festival",
+    "route": "/festivals/attukal-pongala",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [
+      {
+        "tag": "span",
+        "cls": "tnum rounded-[4px] border border-rule bg-surface px-3 py-1.5 text-sm text-ink-700",
+        "w": 153,
+        "bg": "rgb(28, 24, 19)"
+      }
+    ],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm no-underline",
+        "text": "Add or correct dates",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 4,
+      "Source Serif 4 Variable": 75
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 2448
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "not-found",
+    "route": "/this-path-does-not-exist",
+    "width": 390,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Open the map",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 26
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 1289
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "not-found",
+    "route": "/this-path-does-not-exist",
+    "width": 390,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Open the map",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 26
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 390,
+      "innerW": 390,
+      "scrollH": 1289
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "not-found",
+    "route": "/this-path-does-not-exist",
+    "width": 1440,
+    "theme": "light",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Open the map",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 29
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 1000
+    },
+    "th": 0,
+    "kickerClasses": 0
+  },
+  {
+    "name": "not-found",
+    "route": "/this-path-does-not-exist",
+    "width": 1440,
+    "theme": "dark",
+    "kickers": [],
+    "cards": [],
+    "accents": [
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary btn-sm ml-1 hidden no-underline lg:inline-flex",
+        "text": "Add a festival",
+        "fg": false,
+        "bg": true
+      },
+      {
+        "kind": "primary-button",
+        "tag": "a",
+        "cls": "btn-primary no-underline",
+        "text": "Open the map",
+        "fg": false,
+        "bg": true
+      }
+    ],
+    "fonts": {
+      "Noto Sans Malayalam": 3,
+      "Source Serif 4 Variable": 29
+    },
+    "small": [],
+    "overflow": {
+      "scrollW": 1440,
+      "innerW": 1440,
+      "scrollH": 1000
+    },
+    "th": 0,
+    "kickerClasses": 0
+  }
+]

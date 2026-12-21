@@ -1,0 +1,820 @@
+@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource/noto-sans-malayalam/400.css';
+@import '@fontsource/noto-sans-malayalam/600.css';
+@import '@fontsource/noto-sans-malayalam/700.css';
+@import 'leaflet/dist/leaflet.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   ULSAVAM KERALA design tokens
+   The public site is a printed temple notice board and Malayalam panchangam:
+   paper, ink, one flame accent, hairlines. Tokens are "r g b" triples so
+   Tailwind opacity modifiers work. The private admin keeps the legacy values
+   from :root; .pub carries the redesigned palette in both themes.
+--------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* Semantic tokens (admin defaults, overridden inside .pub) */
+    --c-paper: 245 240 228;
+    --c-surface: 251 248 241;
+    --c-sunk: 239 232 217;
+    --c-rule: 222 212 193;
+    --c-flame: 169 58 26;
+    --c-flame-hover: 140 47 20;
+    --c-flame-ink: 251 248 241;
+    --c-error: 143 29 44;
+    --c-error-bg: 247 227 229;
+    --c-ink-950: 13 25 20;
+
+    /* Legacy surfaces: paper, raised, sunk */
+    --c-night-950: 245 240 228;
+    --c-night-900: 251 248 241;
+    --c-night-850: 239 232 217;
+    --c-night-800: 232 224 207;
+    --c-night-700: 222 212 193;
+    --c-ivory-50: 251 248 241;
+    --c-ivory-100: 239 232 217;
+    --c-ivory-200: 234 226 210;
+    --c-ivory-300: 223 213 194;
+    --c-ivory-400: 209 196 172;
+
+    /* Legacy ink hierarchy */
+    --c-ink-900: 18 35 29;
+    --c-ink-800: 30 50 42;
+    --c-ink-700: 47 70 61;
+    --c-ink-600: 64 89 79;
+    --c-ink-500: 78 104 93;
+    --c-ink-400: 86 108 97;
+
+    /* Legacy accent names resolve to flame / ink inside .pub */
+    --c-forest-950: 13 25 20;
+    --c-forest-900: 18 35 29;
+    --c-forest-800: 169 58 26;
+    --c-forest-700: 140 47 20;
+    --c-forest-600: 179 60 27;
+    --c-forest-500: 179 60 27;
+    --c-forest-400: 194 84 47;
+    --c-forest-300: 217 124 91;
+    --c-forest-200: 240 203 187;
+    --c-forest-100: 247 227 216;
+    --c-gold-700: 169 58 26;
+    --c-gold-600: 169 58 26;
+    --c-gold-500: 179 60 27;
+    --c-gold-400: 240 183 152;
+    --c-gold-300: 244 196 170;
+    --c-gold-100: 247 227 216;
+    --c-acid: 169 58 26;
+    --c-acid-ink: 251 248 241;
+    --c-ember: 169 58 26;
+
+    /* Error red is reserved for errors */
+    --c-terracotta-700: 143 29 44;
+    --c-terracotta-600: 168 35 54;
+    --c-terracotta-500: 184 46 64;
+    --c-terracotta-100: 247 227 229;
+
+    /* Neutral informational tone */
+    --c-indigo-700: 47 70 61;
+    --c-indigo-600: 64 89 79;
+    --c-indigo-500: 86 108 97;
+    --c-indigo-100: 239 232 217;
+
+    /* Public aliases */
+    --c-bone: 18 35 29;
+    --c-line: 18 35 29;
+    --c-mist-400: 78 104 93;
+    --c-mist-500: 64 89 79;
+    --c-mist-600: 47 70 61;
+
+    /* Fixed dark-scrim tokens used over photography in both themes */
+    --c-scrim: 8 15 12;
+    --c-onphoto: 245 240 228;
+    --c-onphoto-accent: 255 154 120;
+
+    /* Map pin tokens (worked against OSM tiles) */
+    --c-pin-bg: 47 70 61;
+    --c-pin-ink: 251 248 241;
+    --c-pin-border: 251 248 241;
+
+    /* WebGL scene tokens (admin defaults) */
+    --scene-bg: 245 240 228;
+    --scene-ambient: 255 255 255;
+    --scene-hemi-sky: 255 252 245;
+    --scene-hemi-ground: 216 205 184;
+    --scene-key: 255 246 232;
+    --scene-rim: 255 186 158;
+    --scene-rest-top: 64 89 79;
+    --scene-rest-side: 47 70 61;
+    --scene-rest-edge: 18 35 29;
+    --scene-fest-top: 179 60 27;
+    --scene-fest-side: 140 47 20;
+    --scene-fest-edge: 94 29 11;
+    --scene-taluk-edge: 18 35 29;
+    --scene-ember: 169 58 26;
+    --scene-ember-glow: 194 84 47;
+    --c-map-fest-label: 251 248 241;
+
+    /* Admin shell: dark forest gradient behind the sign-in panel and sidebar */
+    --c-admin-shell-1: 13 25 20;
+    --c-admin-shell-2: 20 40 33;
+    --c-admin-shell-3: 30 56 46;
+
+    /* Elevation: popovers and modals only */
+    --shadow-pop: 0 12px 32px -16px rgb(18 35 29 / 0.32), 0 2px 6px rgb(18 35 29 / 0.08);
+    /* Legacy alias kept so old admin utilities compile */
+    --shadow-card: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: rgb(var(--c-night-950));
+  }
+  body {
+    @apply font-sans antialiased;
+    margin: 0;
+    background-color: rgb(var(--c-night-950));
+    color: rgb(var(--c-ink-900));
+  }
+  ::selection {
+    background: rgb(var(--c-flame) / 0.22);
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    font-optical-sizing: auto;
+  }
+  a {
+    @apply underline-offset-4;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-flame));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Public palette: printed notice board on paper (light) and lamp-lit night (dark).
+   AA ratios documented in design-review/CONTRAST.md.
+--------------------------------------------------------------------------- */
+.pub {
+  color-scheme: light;
+  font-size: 17px;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  color: rgb(var(--c-ink-900));
+  background-color: rgb(var(--c-paper));
+
+  --c-paper: 244 239 227;
+  --c-surface: 251 248 241;
+  --c-sunk: 233 226 209;
+  --c-rule: 213 204 185;
+  --c-flame: 168 55 24;
+  --c-flame-hover: 142 44 18;
+  --c-flame-ink: 255 248 238;
+  --c-error: 161 38 52;
+  --c-error-bg: 247 227 225;
+
+  --c-ink-950: 20 17 13;
+  --c-ink-900: 26 23 18;
+  --c-ink-800: 45 39 31;
+  --c-ink-700: 59 52 41;
+  --c-ink-600: 85 76 62;
+  --c-ink-500: 104 94 79;
+  --c-ink-400: 122 111 94;
+
+  /* Legacy aliases follow the new palette so no public class can leak old colours. */
+  --c-night-950: var(--c-paper);
+  --c-night-900: var(--c-surface);
+  --c-night-850: var(--c-sunk);
+  --c-night-800: var(--c-sunk);
+  --c-night-700: var(--c-rule);
+  --c-ivory-50: var(--c-surface);
+  --c-ivory-100: var(--c-sunk);
+  --c-ivory-200: var(--c-sunk);
+  --c-ivory-300: var(--c-rule);
+  --c-ivory-400: var(--c-rule);
+  --c-bone: var(--c-ink-900);
+  --c-line: var(--c-ink-900);
+  --c-mist-400: var(--c-ink-400);
+  --c-mist-500: var(--c-ink-500);
+  --c-mist-600: var(--c-ink-600);
+  --c-forest-950: 26 21 15;
+  --c-forest-900: var(--c-ink-900);
+  --c-forest-800: var(--c-flame);
+  --c-forest-700: var(--c-flame-hover);
+  --c-forest-600: var(--c-flame);
+  --c-forest-500: var(--c-flame);
+  --c-forest-400: var(--c-ink-500);
+  --c-forest-300: var(--c-ink-500);
+  --c-forest-200: var(--c-rule);
+  --c-forest-100: var(--c-sunk);
+  --c-gold-700: var(--c-ink-700);
+  --c-gold-600: var(--c-ink-600);
+  --c-gold-500: var(--c-ink-600);
+  --c-gold-400: var(--c-ink-500);
+  --c-gold-300: var(--c-rule);
+  --c-gold-100: var(--c-sunk);
+  --c-acid: var(--c-flame);
+  --c-acid-ink: var(--c-flame-ink);
+  --c-ember: var(--c-flame);
+  --c-terracotta-700: var(--c-error);
+  --c-terracotta-600: var(--c-error);
+  --c-terracotta-500: var(--c-error);
+  --c-terracotta-100: var(--c-error-bg);
+  --c-indigo-700: var(--c-ink-700);
+  --c-indigo-600: var(--c-ink-600);
+  --c-indigo-500: var(--c-ink-500);
+  --c-indigo-100: var(--c-sunk);
+
+  --c-pin-bg: 26 23 18;
+  --c-pin-ink: 251 248 241;
+  --c-pin-border: 251 248 241;
+
+  /* Muted neutral districts; districts with listings take a darker ink tint. */
+  --scene-bg: 244 239 227;
+  --scene-ambient: 255 252 246;
+  --scene-hemi-sky: 255 252 244;
+  --scene-hemi-ground: 214 205 186;
+  --scene-key: 255 246 230;
+  --scene-rim: 226 218 203;
+  --scene-rest-top: 226 218 201;
+  --scene-rest-side: 207 198 180;
+  --scene-rest-edge: 154 144 126;
+  --scene-fest-top: 87 80 63;
+  --scene-fest-side: 59 53 43;
+  --scene-fest-edge: 26 23 18;
+  --scene-taluk-edge: 26 23 18;
+  --scene-ember: 168 55 24;
+  --scene-ember-glow: 214 92 52;
+  --c-map-fest-label: 251 248 241;
+  --c-map-fest-halo: 59 53 43;
+}
+
+html[data-theme='dark'] {
+  background-color: rgb(20 17 13);
+}
+
+html[data-theme='dark'] .pub {
+  color-scheme: dark;
+  --c-paper: 20 17 13;
+  --c-surface: 28 24 19;
+  --c-sunk: 39 34 27;
+  --c-rule: 59 52 42;
+  --c-flame: 255 138 92;
+  --c-flame-hover: 255 159 121;
+  --c-flame-ink: 30 18 11;
+  --c-error: 255 157 168;
+  --c-error-bg: 58 31 34;
+
+  --c-ink-950: 13 11 8;
+  --c-ink-900: 242 235 220;
+  --c-ink-800: 224 216 202;
+  --c-ink-700: 218 209 190;
+  --c-ink-600: 195 184 163;
+  --c-ink-500: 169 158 136;
+  --c-ink-400: 147 136 115;
+
+  --c-night-950: var(--c-paper);
+  --c-night-900: var(--c-surface);
+  --c-night-850: var(--c-sunk);
+  --c-night-800: var(--c-sunk);
+  --c-night-700: var(--c-rule);
+  --c-ivory-50: var(--c-surface);
+  --c-ivory-100: var(--c-sunk);
+  --c-ivory-200: var(--c-sunk);
+  --c-ivory-300: var(--c-rule);
+  --c-ivory-400: var(--c-rule);
+  --c-bone: var(--c-ink-900);
+  --c-line: var(--c-ink-900);
+  --c-mist-400: var(--c-ink-400);
+  --c-mist-500: var(--c-ink-500);
+  --c-mist-600: var(--c-ink-600);
+  --c-forest-950: 10 8 6;
+  --c-forest-900: var(--c-ink-900);
+  --c-forest-800: var(--c-flame);
+  --c-forest-700: var(--c-flame-hover);
+  --c-forest-600: var(--c-flame);
+  --c-forest-500: var(--c-flame);
+  --c-forest-400: var(--c-ink-500);
+  --c-forest-300: var(--c-ink-500);
+  --c-forest-200: var(--c-rule);
+  --c-forest-100: var(--c-sunk);
+  --c-gold-700: var(--c-ink-700);
+  --c-gold-600: var(--c-ink-600);
+  --c-gold-500: var(--c-ink-600);
+  --c-gold-400: var(--c-ink-500);
+  --c-gold-300: var(--c-rule);
+  --c-gold-100: var(--c-sunk);
+  --c-acid: var(--c-flame);
+  --c-acid-ink: var(--c-flame-ink);
+  --c-ember: var(--c-flame);
+  --c-terracotta-700: var(--c-error);
+  --c-terracotta-600: var(--c-error);
+  --c-terracotta-500: var(--c-error);
+  --c-terracotta-100: var(--c-error-bg);
+  --c-indigo-700: var(--c-ink-700);
+  --c-indigo-600: var(--c-ink-600);
+  --c-indigo-500: var(--c-ink-500);
+  --c-indigo-100: var(--c-sunk);
+
+  --c-pin-bg: 242 235 220;
+  --c-pin-ink: 20 17 13;
+  --c-pin-border: 20 17 13;
+
+  --scene-bg: 20 17 13;
+  --scene-ambient: 214 208 196;
+  --scene-hemi-sky: 224 218 204;
+  --scene-hemi-ground: 20 17 13;
+  --scene-key: 255 240 220;
+  --scene-rim: 140 130 112;
+  --scene-rest-top: 44 39 32;
+  --scene-rest-side: 31 27 22;
+  --scene-rest-edge: 98 89 74;
+  --scene-fest-top: 107 97 80;
+  --scene-fest-side: 74 66 54;
+  --scene-fest-edge: 217 208 189;
+  --scene-taluk-edge: 217 208 189;
+  --scene-ember: 255 138 92;
+  --scene-ember-glow: 255 170 130;
+  --c-map-fest-label: 242 235 220;
+  --c-map-fest-halo: 39 34 27;
+}
+
+html[data-theme='dark'] .pub .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.78) contrast(0.9) saturate(0.55);
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .ml {
+    @apply font-ml;
+  }
+
+  /* The one signature motif: a thin double stripe (kasavu). */
+  .kasavu {
+    height: 6px;
+    border-top: 2px solid rgb(var(--c-ink-900));
+    border-bottom: 1px solid rgb(var(--c-ink-900));
+  }
+  .kasavu-short {
+    width: 56px;
+    height: 5px;
+    border-top: 2px solid rgb(var(--c-ink-900));
+    border-bottom: 1px solid rgb(var(--c-ink-900));
+  }
+
+  /* Type helpers. Table column headers are the only 12px uppercase text. */
+  .th {
+    @apply whitespace-nowrap text-left align-bottom font-sans text-[12px] font-semibold uppercase leading-[1.4] tracking-[0.08em] text-ink-500;
+  }
+  .td {
+    @apply align-top text-[15px] leading-[1.5] text-ink-700;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .hairline {
+    border-top: 1px solid rgb(var(--c-rule));
+  }
+  .hairline-b {
+    border-bottom: 1px solid rgb(var(--c-rule));
+  }
+
+  /* Buttons: 4px radius, flat, no transforms. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[4px] px-5 py-2.5 text-sm font-semibold leading-tight transition-colors duration-150 no-underline disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-flame text-flame-ink hover:bg-flame-hover;
+  }
+  .btn-outline {
+    @apply btn border border-ink-900/40 bg-transparent text-ink-900 hover:border-ink-900 hover:bg-sunk/60;
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-sunk/70 hover:text-ink-900;
+  }
+  .btn-sm {
+    @apply px-3.5 py-2 text-xs;
+  }
+  .btn-danger {
+    @apply btn border border-error/40 bg-error-bg text-error hover:border-error;
+  }
+
+  /* Segmented control (filters): active segment is an allowed accent use. */
+  .seg {
+    @apply inline-flex rounded-[4px] border border-rule bg-surface p-0.5;
+  }
+  .seg-btn {
+    @apply rounded-[2px] px-3 py-1.5 text-sm font-semibold leading-tight text-ink-600 transition-colors hover:text-ink-900;
+  }
+  .seg-btn-on {
+    @apply bg-flame text-flame-ink hover:text-flame-ink;
+  }
+
+  /* Chips: text only, square, no icons. */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-[4px] border border-rule bg-transparent px-2.5 py-1 text-xs font-semibold text-ink-700 transition-colors;
+  }
+  .chip-active {
+    @apply border-flame bg-flame text-flame-ink;
+  }
+
+  /* Form controls: 4px radius, hairline border, no native browser chrome on selects. */
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-800;
+  }
+  .input {
+    @apply w-full rounded-[4px] border border-rule bg-surface px-3 py-2.5 text-base leading-normal text-ink-900 transition-colors placeholder:text-ink-400 focus:border-ink-900 focus:outline-none;
+  }
+  .input-error {
+    @apply border-error focus:border-error;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-error focus:border-error;
+  }
+  .field-error {
+    @apply mt-1.5 block text-sm font-medium text-error;
+  }
+  .field-hint {
+    @apply mt-1.5 block text-sm leading-snug text-ink-500;
+  }
+
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    position: fixed;
+    width: auto;
+    height: auto;
+    padding: 0.625rem 1rem;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    @apply left-3 top-3 z-[3000] rounded-[4px] bg-flame text-sm font-semibold text-flame-ink no-underline;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-[4px] bg-ink-900/[0.07];
+  }
+  .link-quiet {
+    @apply text-ink-900 underline decoration-rule underline-offset-4 hover:decoration-ink-900;
+  }
+
+  /* Legacy micro-label, kept for the private admin panel only. Public pages
+     use plain sentence-case headings and no kickers. */
+  .kicker {
+    @apply font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-gold-600;
+  }
+
+  /* Admin-only card keeps its legacy shape; public pages do not use .card. */
+  .card {
+    @apply rounded-[4px] border border-rule bg-surface;
+  }
+  .card-hover {
+    @apply transition-colors duration-150 hover:border-ink-500;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Leaflet custom markers & popups
+--------------------------------------------------------------------------- */
+.ul-marker {
+  background: transparent;
+  border: 0;
+}
+.ul-marker-pin {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid rgb(var(--c-pin-border));
+  background: rgb(var(--c-pin-bg));
+  color: rgb(var(--c-pin-ink));
+  transition: transform 0.15s ease;
+}
+.ul-marker-pin svg {
+  transform: rotate(45deg);
+  width: 15px;
+  height: 15px;
+}
+.ul-marker-pin.active {
+  background: rgb(var(--c-flame));
+  color: rgb(var(--c-flame-ink));
+  border-color: rgb(var(--c-map-fest-label));
+}
+.ul-cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgb(var(--c-surface));
+  color: rgb(var(--c-ink-900));
+  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  border: 1.5px solid rgb(var(--c-ink-900));
+}
+.ul-cluster span {
+  font-size: 13px;
+  line-height: 1;
+}
+.ul-fest-icon {
+  background: transparent;
+  border: 0;
+}
+.ul-fest-pin {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin: 4px auto 0;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: rgb(var(--c-flame));
+  border: 2px solid rgb(var(--c-surface));
+  transition: transform 0.15s ease;
+}
+.ul-fest-pin:hover {
+  transform: rotate(45deg) scale(1.15);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 4px;
+  background: rgb(var(--c-surface));
+  color: rgb(var(--c-ink-900));
+  box-shadow: var(--shadow-pop);
+  border: 1px solid rgb(var(--c-rule));
+}
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-size: 14px;
+  color: rgb(var(--c-ink-900));
+  line-height: 1.5;
+}
+.leaflet-popup-tip {
+  background: rgb(var(--c-surface));
+  box-shadow: none;
+}
+.leaflet-container {
+  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  background: rgb(var(--c-sunk));
+}
+.leaflet-container a {
+  color: rgb(var(--c-ink-900));
+}
+.leaflet-control-zoom {
+  border: 1px solid rgb(var(--c-rule)) !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+.leaflet-control-zoom a {
+  color: rgb(var(--c-ink-900)) !important;
+  background: rgb(var(--c-surface)) !important;
+  border-color: rgb(var(--c-rule)) !important;
+  border-radius: 0 !important;
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+}
+.leaflet-bar a:hover {
+  background: rgb(var(--c-sunk)) !important;
+}
+.leaflet-control-attribution {
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  background: rgb(var(--c-surface) / 0.92) !important;
+  color: rgb(var(--c-ink-600)) !important;
+  font-family: 'Source Serif 4 Variable', 'Noto Sans Malayalam', Georgia, serif;
+}
+.leaflet-control-attribution a {
+  color: rgb(var(--c-ink-700)) !important;
+}
+
+/* Popup body built by PlacesMap and FestivalMap */
+.ul-pop {
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+}
+.ul-pop-badge {
+  margin-bottom: 3px;
+  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(var(--c-ink-500));
+}
+.ul-pop-title {
+  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: rgb(var(--c-ink-900));
+}
+.ul-pop-date {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(var(--c-ink-800));
+}
+.ul-pop-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  color: rgb(var(--c-ink-600));
+}
+.ul-pop-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(var(--c-ink-900));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   3D Kerala map (KeralaMap3D): plain labels, popover tooltip, controls
+--------------------------------------------------------------------------- */
+.kmap-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: rgb(var(--c-ink-900));
+  text-shadow: 0 0 3px rgb(var(--c-paper)), 0 0 6px rgb(var(--c-paper));
+  transition: opacity 0.15s ease;
+}
+.kmap-label--dim {
+  opacity: 0.72;
+}
+.kmap-label--tinted {
+  color: rgb(var(--c-map-fest-label));
+  text-shadow: 0 0 3px rgb(var(--c-map-fest-halo)), 0 0 6px rgb(var(--c-map-fest-halo));
+}
+.kmap-label--taluk {
+  font-weight: 700;
+}
+.kmap-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, left, top;
+  transform: translate(14px, calc(-100% - 10px));
+  transition: opacity 0.12s ease;
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-rule));
+  border-radius: 4px;
+  box-shadow: var(--shadow-pop);
+  padding: 8px 11px;
+  min-width: 150px;
+  max-width: 250px;
+}
+.kmap-tip--left {
+  transform: translate(calc(-100% - 14px), calc(-100% - 10px));
+}
+.kmap-tip-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.kmap-tip-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgb(var(--c-ink-900));
+}
+.kmap-tip strong {
+  display: block;
+  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: rgb(var(--c-ink-900));
+}
+.kmap-tip span {
+  display: block;
+  margin-top: 2px;
+  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgb(var(--c-ink-600));
+  white-space: normal;
+}
+.kmap-status {
+  position: absolute;
+  bottom: 62px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Source Serif 4 Variable', 'Source Serif 4', 'Noto Sans Malayalam', Georgia, serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(var(--c-ink-600));
+}
+.kmap-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--c-ink-500));
+}
+.kmap-ctrl {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: rgb(var(--c-ink-900));
+  background: rgb(var(--c-surface));
+  transition: background 0.15s ease;
+}
+.kmap-ctrl:hover {
+  background: rgb(var(--c-sunk));
+}
+@media (min-width: 1024px) {
+  .kmap-status {
+    bottom: 14px;
+  }
+}
+.kmap-ctrl:focus-visible {
+  outline: 2px solid rgb(var(--c-ink-900));
+  outline-offset: -2px;
+}
+
+/* Public bottom navigation safe area */
+.pub-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Calendar grid: hairlines, paper, no pills */
+.cal-day {
+  @apply relative flex min-h-[78px] min-w-0 flex-col gap-1 overflow-hidden border-b border-r border-rule p-1 text-left transition-colors hover:bg-surface sm:min-h-[118px] sm:p-2;
+  background-color: rgb(var(--c-paper));
+}
+.cal-day-out {
+  background-color: rgb(var(--c-sunk) / 0.45);
+  color: rgb(var(--c-ink-400));
+}
+.cal-day-sel {
+  background-color: rgb(var(--c-sunk));
+  box-shadow: inset 0 0 0 1px rgb(var(--c-ink-900));
+}
+.cal-event {
+  @apply text-[13px] font-semibold leading-[1.3] text-ink-900;
+}
+
+/* hide number input spinners */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* subtle scrollbars inside the public site */
+.pub ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.pub ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pub ::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-ink-900) / 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.pub ::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-ink-900) / 0.4);
+  background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
