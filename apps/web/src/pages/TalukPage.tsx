@@ -8,8 +8,33 @@ import { breadcrumbJsonLd, usePageMeta } from '@/lib/meta';
 import { useI18n } from '@/lib/i18n';
 import type { InstitutionListItem, TalukDetail } from '@/lib/types';
 import { Crumbs, EmptyState, ErrorBlock, LoadingBlock } from '@/components/ui';
-import { ClusteredPlacesMap } from '@/components/PlacesMap';
+import { ClusteredPlacesMap, type MapPlace } from '@/components/PlacesMap';
 import { InstitutionCard } from '@/components/cards';
+
+const NO_PLACES: MapPlace[] = [];
+
+/** Leaflet-order box [[south, west], [north, east]] around a taluk geometry. */
+function geometryBounds(geometry: GeoJSON.Polygon | GeoJSON.MultiPolygon): [[number, number], [number, number]] | null {
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+  let minLng = Infinity;
+  let maxLng = -Infinity;
+  const visit = (coords: unknown): void => {
+    if (!Array.isArray(coords)) return;
+    if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
+      const [lng, lat] = coords as [number, number];
+      if (lng < minLng) minLng = lng;
+      if (lng > maxLng) maxLng = lng;
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+      return;
+    }
+    for (const c of coords) visit(c);
+  };
+  visit(geometry.coordinates);
+  if (!Number.isFinite(minLat)) return null;
+  return [[minLat, minLng], [maxLat, maxLng]];
+}
 
 export default function TalukPage() {
   const { t: tr, lang } = useI18n();
@@ -91,6 +116,8 @@ export default function TalukPage() {
     [filtered, limit, taluk.data],
   );
 
+  const talukBounds = useMemo(() => (td ? geometryBounds(td.taluk.geometry) : null), [td]);
+
   if (taluk.error) {
     return (
       <div className="container-x py-10">
@@ -152,8 +179,8 @@ export default function TalukPage() {
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
             <div className="overflow-hidden bg-sunk">
               <ClusteredPlacesMap
-                places={[]}
-                boundary={td.taluk.geometry}
+                places={NO_PLACES}
+                frame={talukBounds}
                 ariaLabel={tr(`Map of ${tp.name} taluk`, `${tp.name} താലൂക്കിന്റെ മാപ്പ്`)}
                 height="clamp(380px, 56vh, 520px)"
                 center={tp.centroid ? [tp.centroid[1], tp.centroid[0]] : undefined}
@@ -220,7 +247,7 @@ export default function TalukPage() {
               {mapPlaces.length ? (
                 <ClusteredPlacesMap
                   places={mapPlaces}
-                  boundary={td.taluk.geometry}
+                  frame={talukBounds}
                   ariaLabel={tr(`Map of ${tp.name} taluk`, `${tp.name} താലൂക്കിന്റെ മാപ്പ്`)}
                   height="clamp(380px, 56vh, 520px)"
                   center={tp.centroid ? [tp.centroid[1], tp.centroid[0]] : undefined}
