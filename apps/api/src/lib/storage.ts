@@ -185,9 +185,8 @@ export async function processImage(input: Buffer): Promise<ProcessedImage> {
   return { full, medium, thumb, width: outW, height: outH };
 }
 
-export type PhotoScope =
-  | { kind: 'institution'; id: string }
-  | { kind: 'festival'; id: string };
+/** Public photos attach to festivals only. */
+export type PhotoScope = { kind: 'festival'; id: string };
 
 export interface StoredImageKeys {
   storageKey: string;
@@ -215,7 +214,7 @@ export async function storeStagedImage(submissionId: string, photoId: string, im
 
 /** Copy a staged image into the public media namespace, deleting the staged copy afterwards. */
 export async function promoteStagedImage(staged: { stagingKey: string; mediumKey: string; thumbKey: string }, scope: PhotoScope): Promise<{ storageKey: string; mediumKey: string; thumbKey: string }> {
-  const prefix = scope.kind === 'institution' ? `institutions/${scope.id}` : `festivals/${scope.id}`;
+  const prefix = `festivals/${scope.id}`;
   const unique = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   const target = variantKeys(`${prefix}/${unique}`);
   // staging keys are ".../full.webp", ".../medium.webp", ".../thumb.webp"
@@ -228,7 +227,7 @@ export async function promoteStagedImage(staged: { stagingKey: string; mediumKey
 
 /** Store an admin-uploaded image directly into public media. */
 export async function storePublicImage(img: ProcessedImage, scope: PhotoScope): Promise<StoredImageKeys> {
-  const prefix = scope.kind === 'institution' ? `institutions/${scope.id}` : `festivals/${scope.id}`;
+  const prefix = `festivals/${scope.id}`;
   const unique = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   const target = variantKeys(`${prefix}/${unique}`);
   await Promise.all([

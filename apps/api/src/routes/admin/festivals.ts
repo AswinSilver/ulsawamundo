@@ -4,7 +4,7 @@ import { one, query } from '../../db.js';
 import { HttpError, clampInt, cleanLine, cleanText, safeHttpUrl, todayISO, isoDate } from '../../lib/core.js';
 import { CATEGORIES } from '../../lib/schemas.js';
 import { ALLOWED_MIME, MAX_UPLOAD_BYTES, deleteKeys, processImage, publicMediaUrl, storePublicImage } from '../../lib/storage.js';
-import { photoJson } from '../public/institutions.js';
+import { photoJson } from '../../lib/photos.js';
 import { writeAudit } from '../../lib/admin-auth.js';
 import { readMultipart } from './util.js';
 

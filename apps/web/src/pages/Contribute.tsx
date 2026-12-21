@@ -117,8 +117,8 @@ function PhotoPicker({
         className="mt-2 text-sm leading-relaxed text-ink-500"
       >
         {t(
-          'JPEG, PNG or WebP, up to 8 MB. One photo per submission, re-encoded, stripped of location data and reviewed before it appears.',
-          'JPEG, PNG അല്ലെങ്കിൽ WebP, പരമാവധി 8 MB. സമർപ്പണത്തിന് ഒരു ഫോട്ടോ മാത്രം; ഫോട്ടോ വീണ്ടും എൻകോഡ് ചെയ്ത്, ലൊക്കേഷൻ വിവരങ്ങൾ നീക്കി, പരിശോധിച്ച ശേഷം മാത്രം പ്രദർശിപ്പിക്കുന്നു.',
+          'JPEG, PNG or WebP, up to 8 MB. One photo per submission, shown on the festival page after review, re-encoded and stripped of location data.',
+          'JPEG, PNG അല്ലെങ്കിൽ WebP, പരമാവധി 8 MB. സമർപ്പണത്തിന് ഒരു ഫോട്ടോ മാത്രം; പരിശോധനയ്ക്ക് ശേഷം ഉത്സവ പേജിൽ മാത്രം പ്രദർശിപ്പിക്കുന്നു. വീണ്ടും എൻകോഡ് ചെയ്ത് ലൊക്കേഷൻ വിവരങ്ങൾ നീക്കുന്നു.',
         )}
       </div>
       {(localError || error) && (
@@ -857,7 +857,7 @@ export default function ContributePage() {
 
           {/* Photo and source */}
           <fieldset className="mt-8 border-t border-rule pt-7">
-            <legend className="float-left w-full font-display text-[20px] font-semibold leading-snug text-ink-900">{t('Photo and source', 'ഫോട്ടോയും സ്രോതസ്സും')}</legend>
+            <legend className="float-left w-full font-display text-[20px] font-semibold leading-snug text-ink-900">{t('Festival photo and source', 'ഉത്സവ ഫോട്ടോയും സ്രോതസ്സും')}</legend>
             <div className="clear-both grid gap-4 pt-4">
               <PhotoPicker files={photos} onChange={(next) => { setPhotos(next); clearError('photos'); }} error={errors.photos} disabled={submitting} />
               <Field

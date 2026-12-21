@@ -210,12 +210,10 @@ export const adminSubmissionRoutes: FastifyPluginAsync = async (fastify) => {
     let key = variant === 'thumb' ? photo.thumb_key : variant === 'medium' ? photo.medium_key : photo.staging_key;
     let obj = await getObjectBuffer(key);
     if (!obj && photo.status === 'approved') {
-      // The staged copy was removed on promotion; look up the published copy via the submission result.
-      const sub = await one<any>(`SELECT kind, result_institution_id, result_festival_id FROM community_submissions WHERE id = $1`, [id]);
-      if (sub) {
-        const row = sub.kind === 'festival' || sub.result_festival_id
-          ? await one<any>(`SELECT storage_key, medium_key, thumb_key FROM festival_photos WHERE festival_id = ANY($1::uuid[]) OR edition_id IN (SELECT id FROM festival_editions WHERE festival_id = $2) ORDER BY created_at DESC LIMIT 1`, [[sub.result_festival_id].filter(Boolean), sub.result_festival_id])
-          : await one<any>(`SELECT storage_key, medium_key, thumb_key FROM institution_photos WHERE institution_id = $1 ORDER BY created_at DESC LIMIT 1`, [sub.result_institution_id]);
+      // The staged copy was removed on promotion; look up the published festival copy via the submission result.
+      const sub = await one<any>(`SELECT kind, result_festival_id FROM community_submissions WHERE id = $1`, [id]);
+      if (sub?.result_festival_id) {
+        const row = await one<any>(`SELECT storage_key, medium_key, thumb_key FROM festival_photos WHERE festival_id = $1 ORDER BY created_at DESC LIMIT 1`, [sub.result_festival_id]);
         if (row) {
           key = variant === 'thumb' ? row.thumb_key : variant === 'medium' ? row.medium_key : row.storage_key;
           obj = await getObjectBuffer(key);

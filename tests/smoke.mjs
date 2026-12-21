@@ -74,7 +74,9 @@ async function main() {
   const instSlug = r.json.items[0].slug;
 
   r = await req('GET', `/api/v1/institutions/${instSlug}`);
-  check('institution detail', r.status === 200 && r.json?.slug === instSlug && Array.isArray(r.json?.photos) && Array.isArray(r.json?.festivals), Object.keys(r.json ?? {}));
+  check('institution detail has festivals and no photo fields', r.status === 200 && r.json?.slug === instSlug && Array.isArray(r.json?.festivals) && !('photos' in (r.json ?? {})) && !('photo_count' in (r.json ?? {})), Object.keys(r.json ?? {}));
+  r = await req('GET', `/api/v1/institutions?district=thrissur&limit=3`);
+  check('institutions list has no photo fields', r.status === 200 && r.json.items.every((i) => !('primary_photo' in i) && !('photo_count' in i)), Object.keys(r.json?.items?.[0] ?? {}));
 
   r = await req('GET', '/api/v1/festivals?when=upcoming&limit=10');
   check('festivals upcoming', r.status === 200 && r.json.items.length >= 1, { total: r.json?.total });
@@ -180,7 +182,9 @@ async function main() {
   check('admin institutions list', r.status === 200 && r.json?.total > 14000 && r.json.items.length === 2, r.json?.total);
   const someInstId = r.json.items[0].id;
   r = await req('GET', `/api/admin/institutions/${someInstId}`, { cookie });
-  check('admin institution detail', r.status === 200 && r.json?.institution?.id === someInstId && Array.isArray(r.json.photos) && Array.isArray(r.json.festivals));
+  check('admin institution detail has no photos section', r.status === 200 && r.json?.institution?.id === someInstId && !('photos' in (r.json ?? {})) && Array.isArray(r.json.festivals));
+  r = await req('POST', `/api/admin/institutions/${someInstId}/photos`, { cookie, csrf });
+  check('admin institution photo upload route removed -> 404', r.status === 404, r.status);
   r = await req('GET', '/api/admin/festivals', { cookie });
   check('admin festivals list', r.status === 200 && r.json?.total === 7, r.json?.total);
   const pooramId = r.json.items.find((f) => f.slug === 'thrissur-pooram')?.id;
@@ -217,7 +221,7 @@ async function main() {
   fd.set('kind', 'institution'); fd.set('payload', JSON.stringify(payload));
   fd.append('photos', new Blob([img], { type: 'image/jpeg' }), 'test-view.jpg');
   r = await req('POST', '/api/v1/submissions', { form: fd });
-  check('institution submission â†’ 201 pending w/ photo', r.status === 201 && r.json?.status === 'pending' && r.json.reference_code === undefined && r.json.photo_count === 1, r.json);
+  check('institution submission -> 201 pending, photo ignored', r.status === 201 && r.json?.status === 'pending' && r.json.reference_code === undefined && r.json.photo_count === 0, r.json);
   check('duplicate advisory reports nearby institutions', Boolean(r.json.duplicate_warning) && r.json.duplicate_warning.score > 0.6 && r.json.duplicate_warning.matches.length > 0, r.json.duplicate_warning);
 
   r = await req('POST', '/api/v1/captcha');
@@ -230,37 +234,27 @@ async function main() {
 
   r = await req('GET', '/api/admin/submissions?status=pending', { cookie });
   const queued = r.json.items.find((s) => s.kind === 'institution' && s.title === 'E2E Test Temple');
-  check('queued in admin pending list', Boolean(queued) && queued.photo_count === 1 && /^ULK-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(queued.reference_code), queued);
+  check('queued in admin pending list without photo', Boolean(queued) && queued.photo_count === 0 && /^ULK-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(queued.reference_code), queued);
   r = await req('GET', `/api/admin/submissions/${queued.id}`, { cookie });
-  check('submission detail + staged photo URLs', r.status === 200 && r.json?.photos?.length === 1 && r.json.photos[0].status === 'pending' && r.json.photos[0].medium.includes('/api/admin/submissions/'), r.json?.photos?.[0]);
-  const subPhoto = r.json.photos[0];
-
-  // staged photo: requires admin cookie
-  let res = await fetch(BASE + subPhoto.thumb);
-  check('staged photo blocked without cookie', res.status === 401 || res.status === 404, res.status);
-  res = await fetch(BASE + subPhoto.medium, { headers: { Cookie: cookie } });
-  check('staged photo preview with cookie', res.status === 200 && (res.headers.get('content-type') ?? '').includes('image/webp'), res.status);
+  check('institution submission detail has no photos', r.status === 200 && Array.isArray(r.json?.photos) && r.json.photos.length === 0, r.json?.photos);
 
   // needs_info requires note
   r = await req('POST', `/api/admin/submissions/${queued.id}/review`, { cookie, csrf, body: { action: 'needs_info', note: '' } });
-  check('needs_info without note â†’ 422', r.status === 422 && Boolean(r.json?.error?.details?.note), r.json);
+  check('needs_info without note -> 422', r.status === 422 && Boolean(r.json?.error?.details?.note), r.json);
 
   // approve
   r = await req('POST', `/api/admin/submissions/${queued.id}/review`, { cookie, csrf, body: { action: 'approve', note: 'Looks good (smoke test).' } });
-  check('approve â†’ 200 + result + photo published', r.status === 200 && r.json?.status === 'approved' && r.json.result?.institution_id && r.json.result?.institution_slug && r.json.photos_published === 1, r.json);
+  check('approve institution -> 200 + result, no photos published', r.status === 200 && r.json?.status === 'approved' && r.json.result?.institution_id && r.json.result?.institution_slug && r.json.photos_published === 0, r.json);
   const newInstId = r.json.result.institution_id;
   const newInstSlug = r.json.result.institution_slug;
 
   r = await req('POST', `/api/admin/submissions/${queued.id}/review`, { cookie, csrf, body: { action: 'approve' } });
-  check('re-approve â†’ 409 already_reviewed', r.status === 409 && r.json?.error?.code === 'already_reviewed', r.json);
+  check('re-approve -> 409 already_reviewed', r.status === 409 && r.json?.error?.code === 'already_reviewed', r.json);
 
   r = await req('GET', '/api/v1/search?q=E2E%20Test%20Temple');
   check('approved institution now public', r.status === 200 && r.json.institutions.some((i) => i.slug === newInstSlug), r.json?.institutions?.slice(0, 1));
   r = await req('GET', `/api/v1/institutions/${newInstSlug}`);
-  check('public institution has approved photo + taluk derived', r.status === 200 && r.json.photos?.length === 1 && Boolean(r.json.taluk?.id), { photos: r.json?.photos?.length, taluk: r.json?.taluk });
-  const photoUrl = r.json.photos[0]?.thumb;
-  res = await fetch(BASE + photoUrl);
-  check('promoted public photo reachable', res.status === 200 && (res.headers.get('content-type') ?? '').includes('image/webp'), { status: res.status, photoUrl });
+  check('public institution has no photos + taluk derived', r.status === 200 && !('photos' in (r.json ?? {})) && r.json.taluk !== undefined && Boolean(r.json.taluk?.id), { keys: Object.keys(r.json ?? {}), taluk: r.json?.taluk });
 
   // festival submission + festival update + correction flows (API-level)
   console.log('\n[festival submission + update + correction]');
@@ -273,16 +267,29 @@ async function main() {
     programmes: [{ date: '2027-02-10', time: '6:00 pm', title: 'Flag hoisting', description: '' }],
     source_note: 'automated smoke test',
   }));
+  fd.append('photos', new Blob([img], { type: 'image/jpeg' }), 'test-ulsavam.jpg');
   r = await req('POST', '/api/v1/submissions', { form: fd });
-  check('festival submission â†’ 201', r.status === 201 && r.json?.kind === 'festival' && r.json.reference_code === undefined, r.json);
+  check('festival submission with photo -> 201', r.status === 201 && r.json?.kind === 'festival' && r.json.reference_code === undefined && r.json.photo_count === 1, r.json);
   r = await req('GET', `/api/admin/submissions?status=pending&kind=festival`, { cookie });
   const fq = r.json.items.find((s) => s.kind === 'festival' && s.title === 'E2E Test Utsavam');
+  check('festival queued in admin pending list with photo', Boolean(fq) && fq.photo_count === 1, fq);
   r = await req('GET', `/api/admin/submissions/${fq.id}`, { cookie });
-  check('festival submission detail has institution + dates', r.status === 200 && r.json.current?.institution?.id === newInstId && r.json.submission.payload.start_date === '2027-02-10', r.json?.current);
+  check('festival submission detail has institution + dates + staged photo', r.status === 200 && r.json.current?.institution?.id === newInstId && r.json.submission.payload.start_date === '2027-02-10' && r.json.photos?.length === 1 && r.json.photos[0].status === 'pending' && r.json.photos[0].medium.includes('/api/admin/submissions/'), { current: r.json?.current, photos: r.json?.photos });
+  const subPhoto = r.json.photos[0];
+  // staged photo: requires admin cookie
+  let res = await fetch(BASE + subPhoto.thumb);
+  check('staged photo blocked without cookie', res.status === 401 || res.status === 404, res.status);
+  res = await fetch(BASE + subPhoto.medium, { headers: { Cookie: cookie } });
+  check('staged photo preview with cookie', res.status === 200 && (res.headers.get('content-type') ?? '').includes('image/webp'), res.status);
   r = await req('POST', `/api/admin/submissions/${fq.id}/review`, { cookie, csrf, body: { action: 'approve' } });
-  check('festival approve â†’ festival + edition created', r.status === 200 && r.json.result?.festival_id && r.json.result?.edition_id && r.json.result?.edition_year === 2027, r.json);
+  check('festival approve -> festival + edition created + photo published', r.status === 200 && r.json.result?.festival_id && r.json.result?.edition_id && r.json.result?.edition_year === 2027 && r.json.photos_published === 1, r.json);
   const newFestId = r.json.result.festival_id;
   const newFestSlug = r.json.result.festival_slug;
+  r = await req('GET', `/api/v1/festivals/${newFestSlug}`);
+  const publishedPhotoUrl = r.json?.photos?.[0]?.thumb;
+  check('public festival shows approved photo', r.status === 200 && r.json.photos?.length === 1 && typeof publishedPhotoUrl === 'string', { photos: r.json?.photos?.length });
+  res = await fetch(BASE + publishedPhotoUrl);
+  check('promoted festival photo reachable', res.status === 200 && (res.headers.get('content-type') ?? '').includes('image/webp'), { status: res.status, publishedPhotoUrl });
 
   // festival update (add 2028 edition)
   fd = new FormData();
@@ -373,8 +380,8 @@ async function main() {
   const ids = subIds.rows.map((x) => x.id);
   if (ids.length) await db.query(`DELETE FROM community_submissions WHERE id = ANY($1::uuid[])`, [ids]);
   await db.query(`DELETE FROM institutions WHERE id = $1`, [newInstId]);
-  // remove promoted media for this test institution
-  const mediaDir = path.join('apps/api/storage/media', 'community', 'institutions', newInstId);
+  // remove promoted media for the test festival
+  const mediaDir = path.join('apps/api/storage/media', 'festivals', newFestId);
   fs.rmSync(mediaDir, { recursive: true, force: true });
   const stagingDir = path.join('apps/api/storage/staging');
   for (const d of ids) fs.rmSync(path.join(stagingDir, d), { recursive: true, force: true });

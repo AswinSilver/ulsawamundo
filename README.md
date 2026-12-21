@@ -15,16 +15,16 @@ The map is the landing page. There are no accounts, no editorial sections and no
 | Map (home) | `/` (also `/map`) | 3D district map of Kerala with pins for upcoming editions; South Kerala / North Kerala switch (South default, seven districts each); district popups; a compact upcoming list (name, date, place) with search |
 | District page | `/districts/:slug` | Focused 3D map of the district's taluks and taluk links; temples, churches and festivals are listed on the taluk pages |
 | Taluk page | `/taluks/:id` | Map and list of the taluk's places with a published ulsavam or perunnal |
-| Institution page | `/institutions/:slug` | Name (incl. Malayalam), type, place, photo gallery with attribution, map, and its festivals with next dates |
+| Institution page | `/institutions/:slug` | Name (incl. Malayalam), type, place, map, and its festivals with next dates (no photos: photos are shown on festival pages only) |
 | Festival page | `/festivals/:slug` | Dates by year (no descriptions), next date, main day, place, map, photos and sources |
 | Upcoming | `/upcoming` | Chronological feed grouped by month, with optional date/tradition/district filters |
 | Calendar | `/calendar` | Month-by-month view of upcoming dates |
 | Search | `/search` | Full-text search over festivals and institutions (`noindex`) |
-| Contribute | `/contribute` | No-account form to add an ulsavam or perunnal: name, date, place (search a listed temple or church, or choose Not listed yet to add a new one with a map pin) and one optional photo; queued for hand review |
+| Contribute | `/contribute` | No-account form to add an ulsavam or perunnal: name, date, place (search a listed temple or church, or choose Not listed yet to add a new one with a map pin) and one optional festival photo; queued for hand review |
 | Privacy notice | `/privacy` | Bilingual (English/Malayalam) notice of what the site stores, the cookies and local storage it uses, and how to ask for a correction or removal |
 | Terms of use | `/terms` | Bilingual terms for using the site and contributing dates, text and photos |
 | About | `/about` | How the dataset is built, its sources and its limits |
-| Private owner panel | `/admin/*` | Moderation queue, institutions, festivals, editions, photos, audit log, security settings. Never linked from the public site, excluded from search engines |
+| Private owner panel | `/admin/*` | Moderation queue, institutions, festivals, editions, festival photos, audit log, security settings. Never linked from the public site, excluded from search engines |
 
 `/explore` offers an alternative browse view. The old 3D route `/map3d` redirects to `/`. Search and 404 pages are kept out of search engines (`noindex, nofollow`).
 
@@ -41,7 +41,7 @@ The map is the landing page. There are no accounts, no editorial sections and no
 
 * 14 districts, 61 taluks, **14,864 institutions** (9,187 temples, 5,677 churches; 978 with Wikidata links) built from an OpenStreetMap places-of-worship extract merged with Wikidata.
 * 7 curated festivals and 10 verified editions (see `data/seed/festivals.curated.json`): Thrissur Pooram, Attukal Pongala, Sabarimala Mandala Pooja, Makaravilakku, Kalpathy Ratholsavam, Manarcad Perunnal and Oachira Parabrahma Temple Festival, each with the source that verified its dates. Where dates have not been announced (e.g. Makaravilakku 2027, Oachira), no edition exists yet and the page says so instead of guessing.
-* 121 institution photos and 16 festival photos published from Wikimedia Commons, stored with author, licence and source URL, re-encoded to WebP (full / medium / thumb).
+* 16 festival photos published from Wikimedia Commons, stored with author, licence and source URL, re-encoded to WebP (full / medium / thumb). Temples and churches carry no photos; images appear on festival pages and festival cards only.
 
 ---
 
@@ -51,7 +51,7 @@ The map is the landing page. There are no accounts, no editorial sections and no
 ulsavam-kerala/
 ├─ apps/
 │  ├─ api/                     Fastify + TypeScript REST API (also serves the built web app)
-│  │  ├─ migrations/001_init.sql
+│  │  ├─ migrations/001_init.sql, 002_drop_institution_photos.sql
 │  │  ├─ src/config.ts         env loading & validation
 │  │  ├─ src/app.ts            helmet/CSP, rate limit, sitemap.xml, robots.txt, static assets/media, SPA fallback, error envelope
 │  │  ├─ src/routes/public/    geo, institutions, festivals, discovery, search, meta, submissions
@@ -69,7 +69,7 @@ ulsavam-kerala/
 ├─ data/
 │  ├─ raw/                     source extracts (geo, OSM worship places, Wikidata, Wikipedia extracts)
 │  ├─ seed/festivals.curated.json   verified festivals & editions with sources
-│  ├─ seed/photos.json         photo manifest (institution & festival images, licences, keys)
+│  ├─ seed/photos.json         photo manifest (festival images, licences, keys)
 │  └─ scripts/                 data collection / photo import scripts used to build the seed
 ├─ scripts/db.mjs              portable local PostgreSQL 16 + PostGIS runtime manager
 ├─ tests/smoke.mjs             end-to-end API smoke test (100 checks)
@@ -150,11 +150,11 @@ The owner panel is at `/admin`. There is no default account and no public regist
 | `data/raw/wikidata/institutions.json` | Wikidata (QLever) | 1,027 entries with official names, coordinates, descriptions, websites, Wikidata QIDs; merged with OSM |
 | `data/raw/wiki_extracts.json` | Wikipedia / Wikimedia Commons | Descriptions and attribution metadata |
 | `data/seed/festivals.curated.json` | Hand-curated from published news sources | Each edition lists a `source_url`; no date is entered without a source |
-| `data/seed/photos.json` | Wikimedia Commons | 142 file entries (126 institution, 16 festival); every file is re-encoded by `sharp` to WebP full/medium/thumb and stripped of metadata |
+| `data/seed/photos.json` | Wikimedia Commons | 16 file entries (festival photos only); every file is re-encoded by `sharp` to WebP full/medium/thumb and stripped of metadata |
 
-Images are optimised at upload/import into three WebP variants (`full`, `medium`, `thumb`); only keys are stored in the database, binaries live in object storage (or `apps/api/storage` locally). Public URLs are served from `MEDIA_BASE_URL` (`/media` by default). Submission uploads go to a private `staging/` area and only move to the public prefix when an admin approves them.
+Images are optimised at upload/import into three WebP variants (`full`, `medium`, `thumb`); only keys are stored in the database, binaries live in object storage (or `apps/api/storage` locally). Public URLs are served from `MEDIA_BASE_URL` (`/media` by default). Photos belong to festivals only; there is no institution photo table. Uploads sent with a festival submission go to a private `staging/` area and only move to the public prefix when an admin approves them.
 
-Photo manifest format (`data/seed/photos.json`): `{ items: [ { kind: 'institution' | 'festival', wikidata_qid | festival_slug, storage_key, medium_key, thumb_key, width, height, caption, attribution, license, source_url } ] }`.
+Photo manifest format (`data/seed/photos.json`): `{ items: [ { kind: 'festival', festival_slug, storage_key, medium_key, thumb_key, width, height, caption, attribution, license, source_url } ] }`.
 
 > Some curated festivals (e.g. Attukal Pongala, Thrissur Pooram) could not be matched to a freely licensed image on Commons at import time, and their pages show an honest "no photograph yet" state instead of a placeholder.
 
@@ -169,11 +169,11 @@ Base URL: `/api`. Health check: `GET /api/health`. Errors use one envelope: `{ "
 | Area | Endpoints |
 | --- | --- |
 | Geography | `GET /geo/districts` (GeoJSON + per-district counts & next edition), `GET /geo/districts/:slug` (district, taluks, upcoming, institutions, points), `GET /geo/taluks/:id`, `GET /geo/divisions` |
-| Institutions | `GET /institutions` (filters: district, taluk, type, q, has_festivals, sort, pagination), `GET /institutions/:slug` (photos, festivals, upcoming/past editions, nearby, map link) |
+| Institutions | `GET /institutions` (filters: district, taluk, type, q, has_festivals, sort, pagination), `GET /institutions/:slug` (festivals, upcoming/past editions, nearby, map link; no photos) |
 | Festivals | `GET /festivals` (when=today/upcoming, district, taluk, category, from/to, pagination), `GET /festivals/calendar?from&to`, `GET /festivals/:slug` (editions grouped, photos, siblings) |
 | Discovery | `GET /discovery/overview` (totals, today/week/month windows, categories, upcoming, monthly counts), `GET /discovery/upcoming` |
 | Search & meta | `GET /search?q=`, `GET /meta` (categories, institution types, correction fields, upload limits) |
-| Contributions | `POST /submissions` (multipart: `kind`, `payload`, optional single `photos` file) → `201 { status: "pending", kind, photo_count, duplicate_warning, message }` |
+| Contributions | `POST /submissions` (multipart: `kind`, `payload`, optional single `photos` file for festival submissions) → `201 { status: "pending", kind, photo_count, duplicate_warning, message }` |
 
 All submissions are stored in separate pending tables (`community_submissions`, `submission_photos`) and never appear publicly until approved.
 
@@ -181,15 +181,15 @@ All submissions are stored in separate pending tables (`community_submissions`, 
 
 * Auth: `GET status`, `POST login/password`, `POST login/totp`, `POST login/webauthn/options`, `POST login/webauthn/verify`, `POST logout`, `GET me`
 * Second factors: `POST auth/2fa/setup|enable|disable`, `POST auth/password`, `GET auth/passkeys`, `POST auth/passkeys/options|verify`, `DELETE auth/passkeys/:id`
-* Moderation: `GET submissions` (status/kind/search/page), `GET submissions/:id` (payload, current record, staged photos, duplicate matches), `POST submissions/:id/review` (`approve` | `needs_info` | `reject`; approve supports per-photo decisions, edits via `overrides`, and merging a duplicate into an existing institution), staged photo preview `GET submissions/:id/photos/:photoId/:variant`
-* Dataset: `GET dashboard`, `GET/POST/PATCH institutions`, `GET/POST/PATCH festivals`, editions CRUD, photo upload/delete/reorder/set-primary, `GET audit`, `GET security/overview` and session revocation
+* Moderation: `GET submissions` (status/kind/search/page), `GET submissions/:id` (payload, current record, staged photos, duplicate matches), `POST submissions/:id/review` (`approve` | `needs_info` | `reject`; approve supports per-photo decisions for festival submissions, edits via `overrides`, and merging a duplicate into an existing institution), staged photo preview `GET submissions/:id/photos/:photoId/:variant`
+* Dataset: `GET dashboard`, `GET/POST/PATCH institutions`, `GET/POST/PATCH festivals`, editions CRUD, festival photo upload/delete/reorder/set-primary, `GET audit`, `GET security/overview` and session revocation
 
 ### Moderation workflow
 
 1. Visitor submits a form (validated with Zod, route and per-IP rate limits, image validation & re-encoding, duplicate scoring against existing records). It is queued for hand review.
 2. Submission sits as `pending`. A duplicate warning is advisory and shown to the moderator; it never blocks or auto-publishes.
 3. Owner reviews the record in `/admin` — details, source note, duplicate list, photos — and chooses **Approve & publish**, **Needs more info** (note required), or **Reject** (note kept in the moderation record). Approval is the only code path that creates or changes public data, and it runs in a transaction; rejected/needs-info submissions never touch public tables.
-4. Approving an institution derives its taluk from the pin if missing, publishes selected photos, and records an audit-log entry. Corrections and date updates are applied field-by-field with previous values kept for review.
+4. Approving an institution derives its taluk from the pin if missing and records an audit-log entry. Photos are published only for festival submissions (a file uploaded with a new-institution submission is ignored). Corrections and date updates are applied field-by-field with previous values kept for review.
 
 ---
 
@@ -198,10 +198,10 @@ All submissions are stored in separate pending tables (`community_submissions`, 
 * **Per-page head:** `apps/web/src/lib/meta.ts` exposes `usePageMeta({ title, description, path, image, type, noindex, jsonLd })`, used by every public page. It upserts the title, description, canonical link, robots, Open Graph and Twitter tags, and one `application/ld+json` graph. Default pages use `index, follow, max-image-preview:large, max-snippet:-1`; search and 404 pages use `noindex, nofollow` and carry no canonical.
 * **Structured data:** WebSite + SearchAction on the home page; AdministrativeArea + BreadcrumbList on district and taluk pages; HinduTemple or Church with address, geo coordinates and breadcrumbs on institution pages; Festival with the real upcoming edition (only when one exists) and PlaceOfWorship location on festival pages; WebPage + BreadcrumbList on Privacy and Terms.
 * **Crawlable shell:** `apps/web/index.html` carries default tags with absolute URLs written as `__PUBLIC_ORIGIN__`. Vite replaces it while serving in dev; in production the API fills it per request from `PUBLIC_ORIGIN`, so crawlers that do not run JavaScript still see absolute canonical and Open Graph URLs. Unknown paths return the SPA shell with a real `404` status; `/admin` is served `no-store` with `X-Robots-Tag: noindex, nofollow, noarchive`.
-* **`GET /sitemap.xml`:** generated from the live database (static pages, districts, taluks, published festivals, and published institutions that have a published festival or photo), cached one hour in memory with ETag + `304` revalidation and absolute `PUBLIC_ORIGIN` URLs. Institutions without a festival or photo are left out of the sitemap to keep it focused.
+* **`GET /sitemap.xml`:** generated from the live database (static pages, districts, taluks, published festivals, and published institutions that have a published festival), cached one hour in memory with ETag + `304` revalidation and absolute `PUBLIC_ORIGIN` URLs. Institutions without a published festival are left out of the sitemap to keep it focused.
 * **`GET /robots.txt`:** generated by the API from `PUBLIC_ORIGIN` (allows public pages, disallows `/admin`, `/admin/` and `/api/`, and points at the sitemap). A static `apps/web/public/robots.txt` covers Vite dev.
 * **Brand assets:** `og-image.png` (1200×630 card drawn from the real district geometry with pins for the busiest districts), `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.svg` and `site.webmanifest` in `apps/web/public`.
-* **Legal pages:** bilingual `/privacy` and `/terms` describe what the site actually does: local storage keys (`ulsavam-theme`, `ulsavam-lang`), the owner-only `ulsavam_admin` cookie scoped to `/api/admin`, no analytics and no third-party scripts, submission fields (name and contact if given, salted IP hash, user agent, source note and payload), rate-limit records, photo re-encoding to WebP with EXIF/GPS stripped and originals not kept, photos staged until approved, OpenStreetMap tile requests on map pages, Google Maps opened only on click, and the `/contribute` route for corrections or removal. Both are linked from the footer and from the Contribute consent line.
+* **Legal pages:** bilingual `/privacy` and `/terms` describe what the site actually does: local storage keys (`ulsavam-theme`, `ulsavam-lang`), the owner-only `ulsavam_admin` cookie scoped to `/api/admin`, no analytics and no third-party scripts, submission fields (name and contact if given, salted IP hash, user agent, source note and payload), rate-limit records, festival photo re-encoding to WebP with EXIF/GPS stripped and originals not kept, festival photos staged until approved and shown on festival pages only, OpenStreetMap tile requests on map pages, Google Maps opened only on click, and the `/contribute` route for corrections or removal. Both are linked from the footer and from the Contribute consent line.
 
 ---
 
@@ -216,7 +216,7 @@ All submissions are stored in separate pending tables (`community_submissions`, 
 * **Network gate:** optionally set `ADMIN_ALLOWED_CIDRS` (e.g. `10.8.0.0/24` for a VPN) so `/api/admin/*` and `/admin` only respond to those client addresses. It is an extra layer on top of authentication, never a replacement. Configure `TRUST_PROXY` correctly (default `loopback` in production) so client IPs cannot be spoofed via `X-Forwarded-For`.
 * **Headers & caching:** Helmet with a strict CSP (`script-src 'self'`, `frame-ancestors 'none'`), `Permissions-Policy` disabling camera/microphone/location, `Cache-Control: no-store`, `X-Robots-Tag: noindex`, `Referrer-Policy: no-referrer` on admin responses. The SPA HTML for `/admin` is served with `no-store` + `noindex` and respects the network gate. `GET /robots.txt` disallows `/admin`, `/admin/` and `/api/`; search and 404 routes set `noindex, nofollow`. Root static assets are served with `Cache-Control: no-cache`; hashed `/assets/*` and `/media/*` are immutable for 30 days. Admin media previews only accept safe storage keys (never `staging/` or traversal paths).
 * **Production guards:** in production the server refuses to start with dev secrets (`IP_HASH_SALT`, `APP_ENCRYPTION_KEY`), the development owner password or TOTP secret, non-HTTPS origins, insecure cookies, `TRUST_PROXY=true`, or malformed `ADMIN_ALLOWED_CIDRS`. Password/TOTP/passkey changes revoke every other session.
-* **Audit log:** every sign-in, failed attempt, moderation decision, dataset edit, photo change and security change is appended with actor and timestamp.
+* **Audit log:** every sign-in, failed attempt, moderation decision, dataset edit, festival photo change and security change is appended with actor and timestamp.
 * **Contributor privacy:** submitter contact details are never shown publicly; IPs are stored only as an HMAC hash (`IP_HASH_SALT`).
 
 ---
@@ -265,7 +265,7 @@ npm run test:smoke       # end-to-end API smoke test (100 checks)
 
 `tests/smoke.mjs` runs against a live API (`API_BASE`, default `http://127.0.0.1:8787`) and the database (`DATABASE_URL`). It drives the real owner account (`SMOKE_ADMIN_USER`, `SMOKE_ADMIN_PASSWORD`, `SMOKE_TOTP_SECRET`; defaults match the local dev owner created for this repository), so it resets that owner's lockout/replay state before signing in, expects a freshly seeded dataset (14,864 institutions, 7 curated festivals with 10 editions), and cleans up its temporary `E2E Test…` records. It leaves audit-log entries. Do not run it against production data.
 
-The smoke test covers: public endpoints and 404s, district/taluk GeoJSON and next-edition linkage, institution & festival detail shapes, calendar and search, media serving; `/robots.txt`, `/sitemap.xml` (content, ETag `304`), `/privacy` and `/terms` shells, unknown SPA paths returning `404`, and unknown API routes returning the JSON error envelope; admin auth (unauth 401, wrong password, bad/replayed TOTP, cookie flags, `no-store`, CSRF rejection, replay protection, logout revocation); admin reads; full contribution → moderation → publication flow for institutions, festivals, date updates and corrections including duplicate advisories, staged-photo preview protection, and `needs_info` and `reject` transitions; and cleanup.
+The smoke test covers: public endpoints and 404s, district/taluk GeoJSON and next-edition linkage, institution & festival detail shapes and the absence of institution photo fields, calendar and search, media serving; `/robots.txt`, `/sitemap.xml` (content, ETag `304`), `/privacy` and `/terms` shells, unknown SPA paths returning `404`, and unknown API routes returning the JSON error envelope; admin auth (unauth 401, wrong password, bad/replayed TOTP, cookie flags, `no-store`, CSRF rejection, replay protection, logout revocation); admin reads including the removed institution photo upload route; full contribution → moderation → publication flow for institutions, festivals, date updates and corrections including duplicate advisories, an ignored photo on a new-institution submission, a published festival photo with staged-photo preview protection, and `needs_info` and `reject` transitions; and cleanup.
 
 ---
 
@@ -273,5 +273,5 @@ The smoke test covers: public endpoints and 404s, district/taluk GeoJSON and nex
 
 * Coordinates come from OpenStreetMap/Wikidata as recorded; no geocoding or invented coordinates are used anywhere. One seeded institution has no taluk because its pin falls outside the supplied taluk polygons; it is kept visible at district level rather than guessed.
 * Only dates that could be sourced are present. Festivals whose next-year dates are unannounced show an honest "Dates awaited" state on their pages rather than extrapolated dates.
-* Photos are only attached where a Wikimedia Commons file with a clear licence was found. Attribution, licence and source link are shown in the gallery viewer.
+* Photos belong to festivals only, and only where a freely licensed image was found (16 seeded festival photos). Attribution, licence and source link are shown in the gallery viewer. Temples and churches do not show photos anywhere on the site.
 * The 3D map on the home and district pages is drawn from the Census district and taluk geometry stored in the database and makes no external requests. Leaflet maps on taluk, institution and festival pages use © OpenStreetMap contributors tiles (configurable via `VITE_TILE_URL`). Boundaries © Census of India (via the `data/raw/geo` assets). Festival date sources are listed per edition.

@@ -14,7 +14,7 @@ export interface ReviewInput {
   action: 'approve' | 'reject' | 'needs_info';
   note?: string;
   photos?: PhotoDecision[];
-  /** For duplicate institution submissions: attach photos to an existing institution instead of creating a new one. */
+  /** For duplicate institution submissions: apply the contribution to an existing institution instead of creating a new one. */
   merge_into_institution_id?: string;
   /** Optional admin-corrected values applied instead of the submitted payload. */
   overrides?: Record<string, unknown>;
@@ -53,20 +53,12 @@ function pickStrings(payload: Record<string, any>, overrides: Record<string, unk
   return out;
 }
 
-async function insertPhoto(client: Client, table: 'institution_photos' | 'festival_photos', scopeId: string, keyPrefix: string, keys: { storageKey: string; mediumKey: string; thumbKey: string }, photo: any, opts: { caption?: string | null; editionId?: string | null } = {}): Promise<void> {
-  if (table === 'institution_photos') {
-    await client.query(
-      `INSERT INTO institution_photos (institution_id, storage_key, thumb_key, medium_key, width, height, caption, attribution, license, source_url, is_primary)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NULL, NULL, $9)`,
-      [scopeId, keys.storageKey, keys.thumbKey, keys.mediumKey, photo.width ?? null, photo.height ?? null, opts.caption ?? null, 'ULSAVAM Kerala community contribution', photo.is_primary ?? false],
-    );
-  } else {
-    await client.query(
-      `INSERT INTO festival_photos (festival_id, edition_id, storage_key, thumb_key, medium_key, width, height, caption, attribution, license, source_url)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NULL, NULL)`,
-      [scopeId, opts.editionId ?? null, keys.storageKey, keys.thumbKey, keys.mediumKey, photo.width ?? null, photo.height ?? null, opts.caption ?? null, 'ULSAVAM Kerala community contribution'],
-    );
-  }
+async function insertFestivalPhoto(client: Client, festivalId: string, keys: { storageKey: string; mediumKey: string; thumbKey: string }, photo: any, opts: { caption?: string | null; editionId?: string | null } = {}): Promise<void> {
+  await client.query(
+    `INSERT INTO festival_photos (festival_id, edition_id, storage_key, thumb_key, medium_key, width, height, caption, attribution, license, source_url)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NULL, NULL)`,
+    [festivalId, opts.editionId ?? null, keys.storageKey, keys.thumbKey, keys.mediumKey, photo.width ?? null, photo.height ?? null, opts.caption ?? null, 'ULSAVAM Kerala community contribution'],
+  );
 }
 
 async function publishPhotos(
@@ -80,11 +72,16 @@ async function publishPhotos(
   const rejected: string[] = [];
   let published = 0;
 
-  // For institutions, find out whether a primary photo already exists.
-  let hasPrimary = true;
-  if (scope.kind === 'institution') {
-    const p = await one<any>(`SELECT 1 AS x FROM institution_photos WHERE institution_id = $1 AND is_primary = true AND status = 'published' LIMIT 1`, [scope.id], client);
-    hasPrimary = Boolean(p);
+  // Photos are published for festivals only. Anything attached to an institution
+  // submission or an institution correction is rejected and its staged file cleaned up.
+  if (scope.kind !== 'festival') {
+    for (const photo of photos) {
+      if (photo.status === 'pending') {
+        await client.query(`UPDATE submission_photos SET status = 'rejected' WHERE id = $1`, [photo.id]);
+        rejected.push(photo.id);
+      }
+    }
+    return { published, rejected };
   }
 
   for (const photo of photos) {
@@ -98,16 +95,12 @@ async function publishPhotos(
     }
     const keys = await promoteStagedImage(
       { stagingKey: photo.staging_key, mediumKey: photo.medium_key, thumbKey: photo.thumb_key },
-      { kind: scope.kind, id: scope.id },
+      { kind: 'festival', id: scope.id },
     );
-    await insertPhoto(client, scope.kind === 'institution' ? 'institution_photos' : 'festival_photos', scope.id, '', keys, photo, {
-      editionId: scope.kind === 'festival' ? scope.editionId ?? null : null,
+    await insertFestivalPhoto(client, scope.id, keys, photo, {
+      editionId: scope.editionId ?? null,
       caption: null,
     });
-    if (scope.kind === 'institution' && !hasPrimary) {
-      await client.query(`UPDATE institution_photos SET is_primary = true WHERE institution_id = $1 AND storage_key = $2`, [scope.id, keys.storageKey]);
-      hasPrimary = true;
-    }
     await client.query(`UPDATE submission_photos SET status = 'approved' WHERE id = $1`, [photo.id]);
     published++;
   }
@@ -424,10 +417,9 @@ export async function reviewSubmission(submissionId: string, adminId: string, in
       }
     }
 
-    // ---- Photos ----
+    // ---- Photos (festival scope only) ----
     let published = 0;
     if (scope) {
-      // Only attach photos on corrections when the submission actually carried them.
       const out = await publishPhotos(client, submissionId, scope, input.photos);
       published = out.published;
     } else {

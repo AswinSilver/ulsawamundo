@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ApiError, publicGet } from '@/lib/api';
 import { useAsync } from '@/lib/hooks';
-import { absoluteUrl, breadcrumbJsonLd, usePageMeta } from '@/lib/meta';
+import { breadcrumbJsonLd, usePageMeta } from '@/lib/meta';
 import { copyText, countdownLabel, fmtDateShort, fmtRange, googleMapsDirectionsUrl, googleMapsPlaceUrl, mapsCopyText } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import type { InstitutionDetail } from '@/lib/types';
 import { Crumbs, ErrorBlock, LoadingBlock } from '@/components/ui';
-import { PhotoGallery } from '@/components/PhotoGallery';
 import { SinglePointMap } from '@/components/PlacesMap';
 
 export default function InstitutionPage() {
@@ -17,7 +16,6 @@ export default function InstitutionPage() {
   const [copied, setCopied] = useState(false);
   const d = inst.data;
   const origin = window.location.origin;
-  const photo = d?.photos[0] ?? null;
   const placeEn = d ? `${d.district.name}${d.taluk ? `, ${d.taluk.name} taluk` : ''}` : '';
   const placeMl = d ? `${d.taluk ? `${d.taluk.name} താലൂക്ക്, ` : ''}${d.district.name_ml ?? d.district.name} ജില്ല` : '';
   const festivalNames = d ? d.festivals.slice(0, 3).map((f) => f.name) : [];
@@ -28,17 +26,15 @@ export default function InstitutionPage() {
     description: d
       ? festivalNames.length > 0
         ? t(
-            `${d.name}, a ${d.type} in ${placeEn}, Kerala: dates for ${festivalNames.join(', ')} and a map with photos.`,
-            `${d.name}, ${placeMl}യിലെ ${kindMl}: ${festivalNames.join(', ')} എന്നിവയുടെ തീയതികൾ, മാപ്പ്, ഫോട്ടോകൾ.`,
+            `${d.name}, a ${d.type} in ${placeEn}, Kerala: dates for ${festivalNames.join(', ')} and a map.`,
+            `${d.name}, ${placeMl}യിലെ ${kindMl}: ${festivalNames.join(', ')} എന്നിവയുടെ തീയതികൾ, മാപ്പ്.`,
           )
         : t(
-            `${d.name}, a ${d.type} in ${placeEn}, Kerala: location on the map and photos.`,
-            `${d.name}, ${placeMl}യിലെ ${kindMl}: മാപ്പിലെ സ്ഥാനവും ഫോട്ടോകളും.`,
+            `${d.name}, a ${d.type} in ${placeEn}, Kerala: location on the map.`,
+            `${d.name}, ${placeMl}യിലെ ${kindMl}: മാപ്പിലെ സ്ഥാനം.`,
           )
       : undefined,
     path: `/institutions/${slug}`,
-    image: photo?.medium ?? null,
-    imageAlt: photo ? `${photo.caption || d?.name || 'Place of worship'} (photo: ${photo.attribution || 'contributor'})` : undefined,
     type: d ? 'place' : 'website',
     noindex: notFound,
     jsonLd: d
@@ -49,7 +45,6 @@ export default function InstitutionPage() {
               name: d.name,
               ...(d.name_local ? { alternateName: d.name_local } : {}),
               url: `${origin}/institutions/${d.slug}`,
-              ...(photo ? { image: absoluteUrl(photo.medium, origin) } : {}),
               address: {
                 '@type': 'PostalAddress',
                 ...(d.address ? { streetAddress: d.address } : {}),
@@ -182,10 +177,6 @@ export default function InstitutionPage() {
           </section>
 
           <section className="mt-10">
-            <PhotoGallery photos={d.photos} title={d.name} fallbackLabel={t('No photograph yet', 'ഇതുവരെ ഫോട്ടോയില്ല')} />
-          </section>
-
-          <section className="mt-12">
             <h2 className="border-b border-ink-900/25 pb-2 font-display text-[28px] font-semibold leading-tight text-ink-900">
               {t('Place', 'സ്ഥലം')}
             </h2>

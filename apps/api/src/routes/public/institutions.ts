@@ -1,22 +1,6 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { query, one } from '../../db.js';
 import { HttpError, clampInt, isoDate, todayISO, parseBoolean } from '../../lib/core.js';
-import { publicMediaUrl } from '../../lib/storage.js';
-
-export function photoJson(row: any, prefix = '') {
-  return {
-    id: row.id,
-    caption: row.caption,
-    attribution: row.attribution,
-    license: row.license,
-    source_url: row.source_url,
-    width: row.width,
-    height: row.height,
-    thumb: publicMediaUrl(row[`${prefix}thumb_key`]),
-    medium: publicMediaUrl(row[`${prefix}medium_key`]),
-    full: publicMediaUrl(row[`${prefix}storage_key`]),
-  };
-}
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -51,18 +35,11 @@ export const institutionRoutes: FastifyPluginAsync = async (fastify) => {
              t.id AS taluk_id, t.slug AS taluk_slug, t.name AS taluk_name,
              ST_Y(i.location::geometry) AS latitude, ST_X(i.location::geometry) AS longitude,
              (SELECT count(*) FROM festivals f WHERE f.institution_id = i.id AND f.status = 'published')::int AS festival_count,
-             (SELECT count(*) FROM institution_photos ip WHERE ip.institution_id = i.id AND ip.status = 'published')::int AS photo_count,
-             p.id AS p_id, p.caption AS p_caption, p.attribution AS p_attribution, p.license AS p_license, p.source_url AS p_source_url,
-             p.width AS p_width, p.height AS p_height, p.storage_key AS p_storage_key, p.medium_key AS p_medium_key, p.thumb_key AS p_thumb_key,
              ne.edition AS next_edition,
              COUNT(*) OVER()::int AS total_count
       FROM institutions i
       JOIN districts d ON d.id = i.district_id
       LEFT JOIN taluks t ON t.id = i.taluk_id
-      LEFT JOIN LATERAL (
-        SELECT ip.* FROM institution_photos ip WHERE ip.institution_id = i.id AND ip.status = 'published'
-        ORDER BY ip.is_primary DESC, ip.created_at ASC LIMIT 1
-      ) p ON true
       LEFT JOIN LATERAL (
         SELECT jsonb_build_object('id', fe.id, 'year', fe.year, 'start_date', fe.start_date, 'end_date', fe.end_date, 'main_day', fe.main_day,
                'festival_id', f.id, 'festival_slug', f.slug, 'festival_name', f.name, 'category', f.category) AS edition
@@ -93,15 +70,7 @@ export const institutionRoutes: FastifyPluginAsync = async (fastify) => {
         latitude: Number(r.latitude),
         longitude: Number(r.longitude),
         festival_count: r.festival_count,
-        photo_count: r.photo_count,
         verified_at: r.verified_at,
-        primary_photo: r.p_id
-          ? {
-              id: r.p_id, caption: r.p_caption, attribution: r.p_attribution, license: r.p_license, source_url: r.p_source_url,
-              width: r.p_width, height: r.p_height,
-              thumb: publicMediaUrl(r.p_thumb_key), medium: publicMediaUrl(r.p_medium_key), full: publicMediaUrl(r.p_storage_key),
-            }
-          : null,
         next_edition: r.next_edition ?? null,
       })),
     };
@@ -121,8 +90,7 @@ export const institutionRoutes: FastifyPluginAsync = async (fastify) => {
     );
     if (!inst) throw new HttpError(404, 'Institution not found', 'not_found');
 
-    const [photos, festivals, nearby, photoCount, updates] = await Promise.all([
-      query(`SELECT * FROM institution_photos WHERE institution_id = $1 AND status = 'published' ORDER BY is_primary DESC, created_at ASC`, [inst.id]),
+    const [festivals, nearby, updates] = await Promise.all([
       query(
         `SELECT f.id, f.slug, f.name, f.name_local, f.category, f.description, f.main_day_rule, f.programmes, f.last_verified_at,
                 ne.edition AS next_edition, pe.edition AS last_edition
@@ -142,14 +110,12 @@ export const institutionRoutes: FastifyPluginAsync = async (fastify) => {
       query(
         `SELECT i.id, i.slug, i.name, i.type, d.slug AS district_slug, d.name AS district_name,
                 ST_Y(i.location::geometry) AS latitude, ST_X(i.location::geometry) AS longitude,
-                ROUND((ST_Distance(i.location, $2::geography) / 1000.0)::numeric, 1)::float AS distance_km,
-                (SELECT ip.thumb_key FROM institution_photos ip WHERE ip.institution_id = i.id AND ip.status = 'published' ORDER BY ip.is_primary DESC, ip.created_at ASC LIMIT 1) AS thumb_key
+                ROUND((ST_Distance(i.location, $2::geography) / 1000.0)::numeric, 1)::float AS distance_km
          FROM institutions i JOIN districts d ON d.id = i.district_id
          WHERE i.id <> $1 AND i.status = 'published' AND ST_DWithin(i.location, $2::geography, 12000)
          ORDER BY i.location <-> $2::geography LIMIT 6`,
         [inst.id, `SRID=4326;POINT(${inst.longitude} ${inst.latitude})`],
       ),
-      one(`SELECT count(*)::int AS n FROM festivals WHERE institution_id = $1 AND status = 'published'`, [inst.id]),
       query(
         `SELECT s.kind, s.payload, s.reviewed_at, s.created_at
          FROM community_submissions s
@@ -210,8 +176,6 @@ export const institutionRoutes: FastifyPluginAsync = async (fastify) => {
       verified_at: inst.verified_at,
       created_at: inst.created_at,
       updated_at: inst.updated_at,
-      photo_count: photos.length,
-      photos: photos.map((p: any) => photoJson(p)),
       festivals: festivalCards,
       upcoming_editions: upcoming.map((f: any) => ({
         ...f.next_edition,
@@ -225,9 +189,8 @@ export const institutionRoutes: FastifyPluginAsync = async (fastify) => {
         id: n.id, slug: n.slug, name: n.name, type: n.type,
         district_slug: n.district_slug, district_name: n.district_name,
         latitude: Number(n.latitude), longitude: Number(n.longitude), distance_km: Number(n.distance_km),
-        thumb: n.thumb_key ? publicMediaUrl(n.thumb_key) : null,
       })),
-      festival_count: photoCount?.n ?? festivalCards.length,
+      festival_count: festivalCards.length,
       community_updates: communityUpdates,
     };
   });

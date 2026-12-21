@@ -18,7 +18,6 @@ export const dashboardRoutes: FastifyPluginAsync = async (fastify) => {
           (SELECT count(*)::int FROM festival_editions fe JOIN festivals f ON f.id = fe.festival_id AND f.status = 'published' WHERE fe.end_date >= $1) AS upcoming_editions,
           (SELECT count(*)::int FROM districts) AS districts,
           (SELECT count(*)::int FROM taluks) AS taluks,
-          (SELECT count(*)::int FROM institution_photos) AS institution_photos,
           (SELECT count(*)::int FROM festival_photos) AS festival_photos`, [today]),
       one<any>(`
         SELECT count(*)::int AS total,

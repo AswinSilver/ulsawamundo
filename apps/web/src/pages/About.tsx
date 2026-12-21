@@ -167,8 +167,8 @@ export default function AboutPage() {
           <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-ink-600">
             <p>
               {t(
-                'Map boundaries: Census of India. Place records: © OpenStreetMap contributors (ODbL) and Wikidata (CC0), with photographs under their own licences, shown beside each photo.',
-                'മാപ്പ് അതിർത്തികൾ: സെൻസസ് ഓഫ് ഇന്ത്യ. സ്ഥലവിവരങ്ങൾ: © OpenStreetMap സംഭാവകർ (ODbL), Wikidata (CC0); ഫോട്ടോകൾ അവയുടെ സ്വന്തം ലൈസൻസുകളിൽ, ഓരോ ഫോട്ടോയ്ക്കരികിലും രേഖപ്പെടുത്തിയിരിക്കുന്നു.',
+                'Map boundaries: Census of India. Place records: © OpenStreetMap contributors (ODbL) and Wikidata (CC0). Festival photographs are used under their own licences, shown beside each photo.',
+                'മാപ്പ് അതിർത്തികൾ: സെൻസസ് ഓഫ് ഇന്ത്യ. സ്ഥലവിവരങ്ങൾ: © OpenStreetMap സംഭാവകർ (ODbL), Wikidata (CC0). ഉത്സവ ഫോട്ടോകൾ അവയുടെ സ്വന്തം ലൈസൻസുകളിൽ, ഓരോ ഫോട്ടോയ്ക്കരികിലും രേഖപ്പെടുത്തിയിരിക്കുന്നു.',
               )}
             </p>
             <p>
@@ -184,8 +184,8 @@ export default function AboutPage() {
           <h2 className="font-display text-[20px] font-semibold leading-snug text-ink-900">{t('Moderation and privacy', 'മോഡറേഷനും സ്വകാര്യതയും')}</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
             {t(
-              'Contributions store your name and contact only for moderator follow-up; contact details are never shown publicly. Uploaded photos are re-encoded without hidden metadata and only published after review.',
-              'സംഭാവനകളിൽ നിങ്ങളുടെ പേരും ബന്ധപ്പെടാനുള്ള വിവരവും സൂക്ഷിക്കുന്നത് മോഡറേറ്ററുടെ അന്വേഷണത്തിന് മാത്രമാണ്; ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ ഒരിക്കലും പരസ്യമായി കാണിക്കില്ല. അപ്‌ലോഡ് ചെയ്ത ഫോട്ടോകൾ മറഞ്ഞ മെറ്റാഡാറ്റ ഒഴിവാക്കി വീണ്ടും എൻകോഡ് ചെയ്ത ശേഷം, പരിശോധനയ്ക്ക് ശേഷം മാത്രം പ്രസിദ്ധീകരിക്കുന്നു.',
+              'Contributions store your name and contact only for moderator follow-up; contact details are never shown publicly. Photos sent with a festival contribution are re-encoded without hidden metadata, published only after review, and shown on festival pages only.',
+              'സംഭാവനകളിൽ നിങ്ങളുടെ പേരും ബന്ധപ്പെടാനുള്ള വിവരവും സൂക്ഷിക്കുന്നത് മോഡറേറ്ററുടെ അന്വേഷണത്തിന് മാത്രമാണ്; ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ ഒരിക്കലും പരസ്യമായി കാണിക്കില്ല. ഉത്സവ സംഭാവനയ്ക്കൊപ്പം അയയ്ക്കുന്ന ഫോട്ടോകൾ മറഞ്ഞ മെറ്റാഡാറ്റ ഒഴിവാക്കി വീണ്ടും എൻകോഡ് ചെയ്ത ശേഷം, പരിശോധനയ്ക്ക് ശേഷം ഉത്സവ പേജുകളിൽ മാത്രം പ്രസിദ്ധീകരിക്കുന്നു.',
             )}
           </p>
         </section>

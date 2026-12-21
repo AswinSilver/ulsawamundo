@@ -1,7 +1,6 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { query, one } from '../../db.js';
 import { HttpError, todayISO } from '../../lib/core.js';
-import { publicMediaUrl } from '../../lib/storage.js';
 
 const NEXT_EDITION_SQL = `
   SELECT jsonb_build_object(
@@ -190,8 +189,6 @@ export const geoRoutes: FastifyPluginAsync = async (fastify) => {
       `SELECT i.id, i.slug, i.name, i.name_local, i.type, i.denomination, i.address,
               ST_Y(i.location::geometry) AS latitude, ST_X(i.location::geometry) AS longitude,
               (SELECT count(*) FROM festivals f WHERE f.institution_id = i.id AND f.status = 'published') AS festival_count,
-              (SELECT ip.thumb_key FROM institution_photos ip WHERE ip.institution_id = i.id AND ip.status = 'published'
-                ORDER BY ip.is_primary DESC, ip.created_at ASC LIMIT 1) AS primary_thumb_key,
               ne.next_edition
        FROM institutions i
        LEFT JOIN LATERAL (
@@ -222,7 +219,6 @@ export const geoRoutes: FastifyPluginAsync = async (fastify) => {
         latitude: Number(r.latitude),
         longitude: Number(r.longitude),
         festival_count: Number(r.festival_count),
-        primary_photo: r.primary_thumb_key ? { thumb: publicMediaUrl(r.primary_thumb_key), medium: publicMediaUrl(r.primary_thumb_key.replace('thumb.webp', 'medium.webp')) } : null,
         next_edition: r.next_edition ?? null,
       })),
     };

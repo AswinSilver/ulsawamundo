@@ -98,8 +98,8 @@ export default function PrivacyPage() {
           <li>
             <strong className="font-semibold text-ink-900">{t('What you type. ', 'നിങ്ങൾ നൽകുന്ന വിവരങ്ങൾ. ')}</strong>
             {t(
-              'The proposed ulsavam or perunnal details (name, category, dates, district, place name, optional coordinates, a photo and a source note) and, if you choose to fill them in, your name and contact (email or phone). Your name and contact are used only if a moderator needs to follow up and are never shown on public pages. Approved entries publish only the festival details and the approved photo.',
-              'നിർദ്ദേശിക്കുന്ന ഉത്സവത്തിന്റെയോ പെരുന്നാളിന്റെയോ വിവരങ്ങൾ (പേര്, തരം, തീയതികൾ, ജില്ല, സ്ഥലനാമം, ഐച്ഛിക കോർഡിനേറ്റുകൾ, ഒരു ഫോട്ടോ, സ്രോതസ്സ് കുറിപ്പ്), നിങ്ങൾ നൽകാൻ തീരുമാനിക്കുന്നെങ്കിൽ പേരും ബന്ധപ്പെടാനുള്ള വിവരവും (ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ). മോഡറേറ്റർക്ക് ബന്ധപ്പെടേണ്ടിവന്നാൽ മാത്രമാണ് പേരും ബന്ധപ്പെടാനുള്ള വിവരവും ഉപയോഗിക്കുന്നത്; അവ പൊതു പേജുകളിൽ ഒരിക്കലും കാണിക്കുന്നില്ല. അംഗീകരിക്കപ്പെട്ട എൻട്രികളിൽ ഉത്സവ വിവരങ്ങളും അംഗീകരിച്ച ഫോട്ടോയും മാത്രം പ്രസിദ്ധീകരിക്കുന്നു.',
+              'The proposed ulsavam or perunnal details (name, category, dates, district, place name, optional coordinates, an optional festival photo and a source note) and, if you choose to fill them in, your name and contact (email or phone). Your name and contact are used only if a moderator needs to follow up and are never shown on public pages. Approved entries publish only the festival details and, for a festival, the approved photo on its festival page. Temple and church pages do not show photos.',
+              'നിർദ്ദേശിക്കുന്ന ഉത്സവത്തിന്റെയോ പെരുന്നാളിന്റെയോ വിവരങ്ങൾ (പേര്, തരം, തീയതികൾ, ജില്ല, സ്ഥലനാമം, ഐച്ഛിക കോർഡിനേറ്റുകൾ, ഐച്ഛിക ഉത്സവ ഫോട്ടോ, സ്രോതസ്സ് കുറിപ്പ്), നിങ്ങൾ നൽകാൻ തീരുമാനിക്കുന്നെങ്കിൽ പേരും ബന്ധപ്പെടാനുള്ള വിവരവും (ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ). മോഡറേറ്റർക്ക് ബന്ധപ്പെടേണ്ടിവന്നാൽ മാത്രമാണ് പേരും ബന്ധപ്പെടാനുള്ള വിവരവും ഉപയോഗിക്കുന്നത്; അവ പൊതു പേജുകളിൽ ഒരിക്കലും കാണിക്കുന്നില്ല. അംഗീകരിക്കപ്പെട്ട എൻട്രികളിൽ ഉത്സവ വിവരങ്ങളും ഉത്സവത്തിന് അംഗീകരിച്ച ഫോട്ടോ അതിന്റെ ഉത്സവ പേജിലും മാത്രം പ്രസിദ്ധീകരിക്കുന്നു. ക്ഷേത്ര-പള്ളി പേജുകളിൽ ഫോട്ടോ കാണിക്കുന്നില്ല.',
             )}
           </li>
           <li>
@@ -126,8 +126,8 @@ export default function PrivacyPage() {
         <>
           <p>
             {t(
-              'Each submission can carry one photo, JPEG, PNG or WebP, up to 8 MB. The file is validated and re-encoded to WebP in three sizes. EXIF and other hidden metadata, including GPS coordinates, is dropped; the photo is rotated upright first. The original file is not kept.',
-              'ഓരോ സമർപ്പണത്തിനും ഒരു ഫോട്ടോ മാത്രം നൽകാം; JPEG, PNG അല്ലെങ്കിൽ WebP, പരമാവധി 8 MB. ഫയൽ പരിശോധിച്ച് മൂന്ന് വലുപ്പങ്ങളിൽ WebP ആയി വീണ്ടും എൻകോഡ് ചെയ്യുന്നു. GPS കോർഡിനേറ്റുകൾ ഉൾപ്പെടെയുള്ള EXIF-ഉം മറഞ്ഞ മറ്റ് മെറ്റാഡാറ്റയും ഒഴിവാക്കുന്നു; ആദ്യം ഫോട്ടോ നേരെ തിരിക്കുന്നു. യഥാർത്ഥ ഫയൽ സൂക്ഷിക്കുന്നില്ല.',
+              'A festival submission can carry one optional photo, JPEG, PNG or WebP, up to 8 MB. Photos are shown on festival pages only; temple and church pages do not display photos. The file is validated and re-encoded to WebP in three sizes. EXIF and other hidden metadata, including GPS coordinates, is dropped; the photo is rotated upright first. The original file is not kept.',
+              'ഒരു ഉത്സവ സമർപ്പണത്തിന് ഐച്ഛികമായി ഒരു ഫോട്ടോ മാത്രം നൽകാം; JPEG, PNG അല്ലെങ്കിൽ WebP, പരമാവധി 8 MB. ഫോട്ടോകൾ ഉത്സവ പേജുകളിൽ മാത്രം കാണിക്കുന്നു; ക്ഷേത്ര-പള്ളി പേജുകളിൽ ഫോട്ടോ പ്രദർശിപ്പിക്കുന്നില്ല. ഫയൽ പരിശോധിച്ച് മൂന്ന് വലുപ്പങ്ങളിൽ WebP ആയി വീണ്ടും എൻകോഡ് ചെയ്യുന്നു. GPS കോർഡിനേറ്റുകൾ ഉൾപ്പെടെയുള്ള EXIF-ഉം മറഞ്ഞ മറ്റ് മെറ്റാഡാറ്റയും ഒഴിവാക്കുന്നു; ആദ്യം ഫോട്ടോ നേരെ തിരിക്കുന്നു. യഥാർത്ഥ ഫയൽ സൂക്ഷിക്കുന്നില്ല.',
             )}
           </p>
           <p>

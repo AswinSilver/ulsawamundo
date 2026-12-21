@@ -8,7 +8,7 @@ import type { FestivalCardItem, InstitutionListItem, OverviewUpcomingItem } from
 export function FestivalCard({ item }: { item: FestivalCardItem; compact?: boolean }) {
   const { t, lang } = useI18n();
   const ed = item.edition;
-  const photo = item.photo?.medium ?? item.institution.thumb ?? null;
+  const photo = item.photo?.medium ?? null;
   return (
     <Link to={`/festivals/${item.slug}`} className="group flex flex-col no-underline">
       <div className="aspect-[16/10] overflow-hidden bg-sunk">
@@ -97,14 +97,8 @@ export function UpcomingRow({ item, last }: { item: OverviewUpcomingItem; last?:
 /** Plain hairline list item for a temple or church. */
 export function InstitutionCard({ item }: { item: InstitutionListItem }) {
   const { t, lang } = useI18n();
-  const thumb = item.primary_photo?.medium ?? null;
   return (
     <Link to={`/institutions/${item.slug}`} className="group flex gap-4 border-b border-rule py-4 no-underline">
-      {thumb && (
-        <span className="hidden h-[68px] w-[96px] shrink-0 overflow-hidden bg-sunk sm:block">
-          <img src={thumb} alt="" loading="lazy" className="h-full w-full object-cover" />
-        </span>
-      )}
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
           <span className="text-[17px] font-semibold leading-snug text-ink-900 group-hover:underline group-hover:decoration-rule group-hover:underline-offset-4">

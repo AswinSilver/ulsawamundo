@@ -14,7 +14,7 @@ interface DashboardData {
   totals: {
     institutions: number; temples: number; churches: number; hidden_institutions: number;
     festivals: number; editions: number; upcoming_editions: number; districts: number; taluks: number;
-    institution_photos: number; festival_photos: number; pending_submissions: number; failed_admin_logins_24h: number;
+    festival_photos: number; pending_submissions: number; failed_admin_logins_24h: number;
   };
   submissions: { total: number; pending: number; approved: number; rejected: number; needs_info: number; approved_30d: number };
   queue: { kind: string; status: string; n: number }[];
@@ -99,10 +99,9 @@ export default function AdminDashboard() {
         <Metric label="Failed owner logins (24h)" value={t.failed_admin_logins_24h} sub="Throttled and logged automatically" icon={<ShieldAlert size={17} />} tone={t.failed_admin_logins_24h > 0 ? 'danger' : 'plain'} to="/admin/security" />
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Metric label="Upcoming editions" value={t.upcoming_editions} tone="gold" />
         <Metric label="Approved (30 days)" value={data.submissions.approved_30d} />
-        <Metric label="Institution photos" value={t.institution_photos} icon={<Images size={16} />} />
         <Metric label="Festival photos" value={t.festival_photos} icon={<Images size={16} />} />
       </div>
 

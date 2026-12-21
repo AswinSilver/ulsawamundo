@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Images, Landmark, Plus, Search } from 'lucide-react';
+import { Landmark, Plus, Search } from 'lucide-react';
 import clsx from 'clsx';
 import { aGet, errorMessage } from './api';
 import { useAsync, useDebounced } from '@/lib/hooks';
@@ -15,7 +15,7 @@ interface AdminInstitutionItem {
   address: string | null; status: string; source: string; wikidata_qid: string | null; osm_id: string | null;
   verified_at: string | null; created_at: string;
   district: { id: number; slug: string; name: string }; taluk: { id: number; name: string } | null;
-  latitude: number; longitude: number; festival_count: number; photo_count: number; thumb: string | null; next_start: string | null;
+  latitude: number; longitude: number; festival_count: number; next_start: string | null;
 }
 
 const LIMIT = 30;
@@ -71,7 +71,7 @@ export default function AdminInstitutions() {
       <AdminHeader
         kicker="Dataset management"
         title="Institutions"
-        body="Every temple and church in the atlas, including hidden and archived records. Open a record to edit details, reassign district or taluk, and manage photos."
+        body="Every temple and church in the atlas, including hidden and archived records. Open a record to edit details and reassign district or taluk."
         actions={<Link to="/admin/institutions/new" className="btn-primary btn-sm no-underline"><Plus size={15} /> New institution</Link>}
       />
 
@@ -132,8 +132,8 @@ export default function AdminInstitutions() {
             {data.items.map((i) => (
               <li key={i.id}>
                 <Link to={`/admin/institutions/${i.id}`} className="flex items-center gap-3.5 px-4 py-3 no-underline transition hover:bg-ivory-100/70 sm:px-5">
-                  <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-forest-900/10 bg-ivory-200">
-                    {i.thumb ? <img src={i.thumb} alt="" className="h-full w-full object-cover" loading="lazy" /> : <span className="grid h-full w-full place-items-center text-ink-400"><Landmark size={18} /></span>}
+                  <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-forest-900/10 bg-ivory-200 text-ink-400">
+                    <Landmark size={18} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -144,7 +144,6 @@ export default function AdminInstitutions() {
                     <span className="mt-0.5 block truncate text-xs text-ink-500">
                       {i.taluk ? `${i.taluk.name}, ` : ''}{i.district.name}, {i.source}
                       {i.festival_count > 0 ? `, ${i.festival_count} festival${i.festival_count === 1 ? '' : 's'}` : ', no festivals yet'}
-                      {i.photo_count > 0 ? `, ${i.photo_count} photo${i.photo_count === 1 ? '' : 's'}` : ''}
                     </span>
                   </span>
                   <span className="hidden shrink-0 text-right sm:block">
@@ -166,9 +165,6 @@ export default function AdminInstitutions() {
 
       {data && (
         <Pager total={data.total} limit={LIMIT} offset={offset} onChange={(next) => { patch({ offset: next > 0 ? String(next) : null }, true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
-      )}
-      {data && data.items.length > 0 && data.items.some((i) => i.photo_count > 0) && (
-        <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-500"><Images size={12} /> Photos shown are the primary published images from the media library.</p>
       )}
     </div>
   );

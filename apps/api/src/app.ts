@@ -77,15 +77,11 @@ async function buildSitemapXml(): Promise<string> {
               GREATEST(
                 i.updated_at,
                 COALESCE(i.verified_at, i.updated_at),
-                COALESCE((SELECT max(ip.created_at) FROM institution_photos ip WHERE ip.institution_id = i.id AND ip.status = 'published'), i.updated_at),
                 COALESCE((SELECT max(f.updated_at) FROM festivals f WHERE f.institution_id = i.id AND f.status = 'published'), i.updated_at)
               ) AS lastmod
        FROM institutions i
        WHERE i.status = 'published'
-         AND (
-           EXISTS (SELECT 1 FROM festivals f WHERE f.institution_id = i.id AND f.status = 'published')
-           OR EXISTS (SELECT 1 FROM institution_photos ip WHERE ip.institution_id = i.id AND ip.status = 'published')
-         )
+         AND EXISTS (SELECT 1 FROM festivals f WHERE f.institution_id = i.id AND f.status = 'published')
        ORDER BY i.slug`,
     ),
   ]);

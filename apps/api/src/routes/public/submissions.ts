@@ -174,6 +174,8 @@ export const submissionRoutes: FastifyPluginAsync = async (fastify) => {
       // Kind-specific validation & duplicate detection
       // ---------------------------------------------------------------------
       if (kind === 'institution') {
+        // Photos are shown for festivals only; any file sent with a new-place submission is ignored.
+        extraPhotoPolicy = 'ignore';
         const p = parsePayload(institutionSubmissionSchema, rawPayload);
         const website = p.website ? safeHttpUrl(p.website) : null;
         if (p.website && !website) throw new HttpError(422, 'Website must be a valid http(s) link.', 'validation_error', { website: 'Enter a valid http(s) address (https://…)' });

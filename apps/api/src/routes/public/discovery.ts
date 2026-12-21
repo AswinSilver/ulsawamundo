@@ -32,15 +32,13 @@ export const discoveryRoutes: FastifyPluginAsync = async (fastify) => {
                f.id AS festival_id, f.slug AS festival_slug, f.name AS festival_name, f.category,
                i.id AS institution_id, i.slug AS institution_slug, i.name AS institution_name, i.type AS institution_type,
                d.slug AS district_slug, d.name AS district_name, t.name AS taluk_name,
-               fp.thumb_key AS photo_thumb, fp.medium_key AS photo_medium, fp.storage_key AS photo_full,
-               ip.thumb_key AS inst_thumb
+               fp.thumb_key AS photo_thumb, fp.medium_key AS photo_medium, fp.storage_key AS photo_full
         FROM festival_editions fe
         JOIN festivals f ON f.id = fe.festival_id AND f.status = 'published'
         JOIN institutions i ON i.id = f.institution_id AND i.status = 'published'
         JOIN districts d ON d.id = i.district_id
         LEFT JOIN taluks t ON t.id = i.taluk_id
         LEFT JOIN LATERAL (SELECT * FROM festival_photos fp WHERE fp.festival_id = f.id AND fp.status = 'published' ORDER BY fp.created_at ASC LIMIT 1) fp ON true
-        LEFT JOIN LATERAL (SELECT * FROM institution_photos ip2 WHERE ip2.institution_id = i.id AND ip2.status = 'published' ORDER BY ip2.is_primary DESC, ip2.created_at ASC LIMIT 1) ip ON true
         WHERE fe.end_date >= $1
         ORDER BY fe.start_date ASC, fe.end_date ASC LIMIT 6`, [today]),
       // Next 6 calendar months of celebration volume (by start date)
@@ -71,8 +69,7 @@ export const discoveryRoutes: FastifyPluginAsync = async (fastify) => {
         festival_id: r.festival_id, festival_slug: r.festival_slug, festival_name: r.festival_name, category: r.category,
         institution_id: r.institution_id, institution_slug: r.institution_slug, institution_name: r.institution_name, institution_type: r.institution_type,
         district_slug: r.district_slug, district_name: r.district_name, taluk_name: r.taluk_name,
-        photo: r.photo_medium ? { thumb: publicMediaUrl(r.photo_thumb), medium: publicMediaUrl(r.photo_medium), full: publicMediaUrl(r.photo_full) }
-          : r.inst_thumb ? { thumb: publicMediaUrl(r.inst_thumb), medium: publicMediaUrl(r.inst_thumb.replace('thumb.webp', 'medium.webp')), full: publicMediaUrl(r.inst_thumb.replace('thumb.webp', 'full.webp')) } : null,
+        photo: r.photo_medium ? { thumb: publicMediaUrl(r.photo_thumb), medium: publicMediaUrl(r.photo_medium), full: publicMediaUrl(r.photo_full) } : null,
       })),
       monthly,
     };
@@ -111,7 +108,6 @@ export const discoveryRoutes: FastifyPluginAsync = async (fastify) => {
               d.slug AS district_slug, d.name AS district_name, t.slug AS taluk_slug, t.name AS taluk_name,
               ST_Y(i.location::geometry) AS latitude, ST_X(i.location::geometry) AS longitude,
               fp.thumb_key AS photo_thumb, fp.medium_key AS photo_medium, fp.storage_key AS photo_full, fp.attribution AS photo_attribution, fp.license AS photo_license,
-              ip.thumb_key AS inst_thumb,
               COUNT(*) OVER()::int AS total_count
        FROM festival_editions fe
        JOIN festivals f ON f.id = fe.festival_id AND f.status = 'published'
@@ -119,7 +115,6 @@ export const discoveryRoutes: FastifyPluginAsync = async (fastify) => {
        JOIN districts d ON d.id = i.district_id
        LEFT JOIN taluks t ON t.id = i.taluk_id
        LEFT JOIN LATERAL (SELECT * FROM festival_photos fp WHERE fp.festival_id = f.id AND fp.status = 'published' ORDER BY fp.created_at ASC LIMIT 1) fp ON true
-       LEFT JOIN LATERAL (SELECT * FROM institution_photos ip2 WHERE ip2.institution_id = i.id AND ip2.status = 'published' ORDER BY ip2.is_primary DESC, ip2.created_at ASC LIMIT 1) ip ON true
        WHERE ${where.join(' AND ')}
        ORDER BY fe.start_date ASC, fe.end_date ASC, f.name ASC
        LIMIT ${limit} OFFSET ${offset}`,
@@ -139,8 +134,7 @@ export const discoveryRoutes: FastifyPluginAsync = async (fastify) => {
         institution_id: r.institution_id, institution_slug: r.institution_slug, institution_name: r.institution_name, institution_type: r.institution_type,
         district_slug: r.district_slug, district_name: r.district_name, taluk_slug: r.taluk_slug, taluk_name: r.taluk_name,
         latitude: Number(r.latitude), longitude: Number(r.longitude),
-        photo: r.photo_medium ? { thumb: publicMediaUrl(r.photo_thumb), medium: publicMediaUrl(r.photo_medium), full: publicMediaUrl(r.photo_full), attribution: r.photo_attribution, license: r.photo_license }
-          : r.inst_thumb ? { thumb: publicMediaUrl(r.inst_thumb), medium: publicMediaUrl(r.inst_thumb.replace('thumb.webp', 'medium.webp')), full: publicMediaUrl(r.inst_thumb.replace('thumb.webp', 'full.webp')) } : null,
+        photo: r.photo_medium ? { thumb: publicMediaUrl(r.photo_thumb), medium: publicMediaUrl(r.photo_medium), full: publicMediaUrl(r.photo_full), attribution: r.photo_attribution, license: r.photo_license } : null,
       })),
     };
   });

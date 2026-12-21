@@ -339,25 +339,6 @@ async function seedInstitutions() {
   console.log('  per district:', byDistrict.map((r) => `${r.name} ${r.n}`).join(', '));
 }
 
-async function seedPhotos() {
-  const manifestPath = path.join(DATA, 'seed/photos.json');
-  if (!fs.existsSync(manifestPath)) { console.log('Photos: no manifest yet (data/seed/photos.json) — skipping'); return; }
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as { items: any[] };
-  let n = 0;
-  for (const p of manifest.items) {
-    const inst = await query<{ id: string }>(`SELECT id FROM institutions WHERE wikidata_qid = $1`, [p.wikidata_qid]);
-    if (!inst.length) continue;
-    await query(`DELETE FROM institution_photos WHERE institution_id = $1 AND storage_key = $2`, [inst[0]!.id, p.storage_key]);
-    await query(
-      `INSERT INTO institution_photos (institution_id, storage_key, thumb_key, medium_key, width, height, caption, attribution, license, source_url, is_primary)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
-      [inst[0]!.id, p.storage_key, p.thumb_key, p.medium_key, p.width ?? null, p.height ?? null, p.caption ?? null, p.attribution, p.license ?? null, p.source_url ?? null, p.is_primary !== false],
-    );
-    n++;
-  }
-  console.log(`Photos: attached ${n} seeded photos`);
-}
-
 async function seedFestivals() {
   const file = path.join(DATA, 'seed/festivals.curated.json');
   if (!fs.existsSync(file)) { console.log('Festivals: no curated file — skipping'); return; }
@@ -420,7 +401,6 @@ async function main() {
   console.log('Seeding ULSAVAM KERALA…');
   await seedGeography();
   await seedInstitutions();
-  await seedPhotos();
   await seedFestivals();
   await seedFestivalPhotos();
   await pool.end();

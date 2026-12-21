@@ -165,7 +165,6 @@ export interface TalukInstitution {
   latitude: number;
   longitude: number;
   festival_count: number;
-  primary_photo: { thumb: string; medium: string } | null;
   next_edition: (NextEdition & { festival_id: string; festival_slug: string; festival_name: string; category: Category }) | null;
 }
 
@@ -238,9 +237,7 @@ export interface InstitutionListItem {
   latitude: number;
   longitude: number;
   festival_count: number;
-  photo_count: number;
   verified_at: string | null;
-  primary_photo: Photo | null;
   next_edition: (NextEdition & { festival_slug: string; festival_name: string; category: Category }) | null;
 }
 
@@ -267,8 +264,6 @@ export interface InstitutionDetail {
   verified_at: string | null;
   created_at: string;
   updated_at: string;
-  photo_count: number;
-  photos: Photo[];
   festivals: {
     id: string;
     slug: string;
@@ -293,7 +288,6 @@ export interface InstitutionDetail {
     latitude: number;
     longitude: number;
     distance_km: number;
-    thumb: string | null;
   }[];
   festival_count: number;
   community_updates: { kind: string; summary: string; published_at: string }[];
@@ -321,7 +315,6 @@ export interface FestivalCardItem {
     taluk: { id: number; slug: string; name: string } | null;
     latitude: number;
     longitude: number;
-    thumb: string | null;
   };
   photo: Photo | null;
 }
@@ -350,7 +343,6 @@ export interface FestivalDetail {
     taluk: { slug: string; name: string } | null;
     latitude: number;
     longitude: number;
-    thumb: string | null;
   };
   upcoming_editions: Edition[];
   past_editions: Edition[];

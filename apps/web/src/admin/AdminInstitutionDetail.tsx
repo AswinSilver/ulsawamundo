@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Archive, ExternalLink, ImagePlus, MapPin, Save, Star, Trash2, X } from 'lucide-react';
+import { ArrowLeft, Archive, ExternalLink, MapPin, Save } from 'lucide-react';
 import clsx from 'clsx';
-import { aGet, aPostForm, aSend, errorDetails, errorMessage } from './api';
+import { aGet, aSend, errorDetails, errorMessage } from './api';
 import { publicGet } from '@/lib/api';
 import { useAsync } from '@/lib/hooks';
 import { fmtDateShort, fmtDateTime } from '@/lib/format';
@@ -11,11 +11,6 @@ import { CategoryBadge, EmptyState, ErrorBlock, FormError, LoadingBlock, Notice,
 import { PinPickerMap } from '@/components/PlacesMap';
 import { AField, AdminHeader, EntityStatusPill } from './shared';
 
-interface AdminPhoto {
-  id?: string; caption: string | null; attribution: string | null; license: string | null; source_url: string | null;
-  width: number | null; height: number | null; thumb: string; medium: string; full: string;
-  is_primary?: boolean; status?: string; created_at?: string;
-}
 interface InstitutionDetail {
   institution: {
     id: string; slug: string; name: string; name_local: string | null; type: 'temple' | 'church'; denomination: string | null;
@@ -23,7 +18,6 @@ interface InstitutionDetail {
     address: string | null; latitude: number; longitude: number; description: string | null; history: string | null; website: string | null; phone: string | null;
     source: string; source_url: string | null; osm_id: string | null; wikidata_qid: string | null; status: string; verified_at: string | null; created_at: string; updated_at: string;
   };
-  photos: AdminPhoto[];
   festivals: { id: string; slug: string; name: string; category: string; status: string; edition_count: number; next_start: string | null }[];
 }
 
@@ -106,7 +100,7 @@ export default function AdminInstitutionDetail() {
 
   const archive = async () => {
     if (!id) return;
-    if (!window.confirm('Archive this institution? It will disappear from the public atlas and admin lists (the record and its photos are kept and can be restored by changing its status to published).')) return;
+    if (!window.confirm('Archive this institution? It will disappear from the public atlas and admin lists (the record is kept and can be restored by changing its status to published).')) return;
     setArchiving(true); setFormError(null); setNotice(null);
     try {
       await aSend('DELETE', `/institutions/${id}`);
@@ -224,11 +218,6 @@ export default function AdminInstitutionDetail() {
             </div>
           </section>
 
-          {/* Photos (edit mode only) */}
-          {!isNew && inst && (
-            <InstitutionPhotos institutionId={inst.id} photos={detail.data?.photos ?? []} onChanged={detail.reload} />
-          )}
-
           {/* Festivals */}
           {!isNew && inst && (
             <section className="card p-5">
@@ -289,7 +278,7 @@ export default function AdminInstitutionDetail() {
           {!isNew && inst && inst.status !== 'archived' && (
             <section className="card border-terracotta-500/25 p-5">
               <h2 className="flex items-center gap-1.5 text-base text-forest-900"><Archive size={15} className="text-terracotta-600" /> Danger zone</h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-600">Archiving withdraws the record from the public atlas. The row and photos are kept so it can be restored by setting status back to published.</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-600">Archiving withdraws the record from the public atlas. The row is kept so it can be restored by setting status back to published.</p>
               <button type="button" onClick={archive} disabled={archiving} className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-terracotta-500/40 bg-ivory-50/70 px-3 py-2.5 text-xs font-bold text-terracotta-700 transition hover:bg-terracotta-100 disabled:opacity-60">
                 {archiving ? <Spinner /> : <Archive size={15} />} Archive institution
               </button>
@@ -309,140 +298,6 @@ export default function AdminInstitutionDetail() {
           )}
         </aside>
       </form>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Photos manager
-// ---------------------------------------------------------------------------
-function InstitutionPhotos({ institutionId, photos, onChanged }: { institutionId: string; photos: AdminPhoto[]; onChanged: () => void }) {
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [files, setFiles] = useState<File[]>([]);
-  const [caption, setCaption] = useState('');
-  const [attribution, setAttribution] = useState('');
-  const [license, setLicense] = useState('');
-  const [isPrimary, setIsPrimary] = useState(photos.length === 0);
-  const [busy, setBusy] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  const upload = async () => {
-    if (!files.length) { setError('Choose at least one JPEG, PNG or WebP image (max 8 MB each).'); return; }
-    setBusy('upload'); setError(null);
-    try {
-      const fd = new FormData();
-      for (const f of files) fd.append('photos', f, f.name);
-      fd.set('caption', caption); fd.set('attribution', attribution); fd.set('license', license);
-      if (isPrimary) fd.set('is_primary', 'true');
-      await aPostForm(`/institutions/${institutionId}/photos`, fd);
-      setFiles([]); setCaption(''); setAttribution(''); setLicense(''); setIsPrimary(false);
-      if (fileRef.current) fileRef.current.value = '';
-      onChanged();
-    } catch (err) { setError(errorMessage(err)); }
-    finally { setBusy(null); }
-  };
-
-  const patchPhoto = async (photoId: string, body: Record<string, unknown>, key: string) => {
-    setBusy(key); setError(null);
-    try { await aSend('PATCH', `/institution-photos/${photoId}`, body); onChanged(); }
-    catch (err) { setError(errorMessage(err)); }
-    finally { setBusy(null); }
-  };
-
-  const removePhoto = async (photo: AdminPhoto) => {
-    if (!photo.id) return;
-    if (!window.confirm('Delete this photo permanently? Its stored files are removed too. This cannot be undone.')) return;
-    setBusy(`del-${photo.id}`); setError(null);
-    try { await aSend('DELETE', `/institution-photos/${photo.id}`); onChanged(); }
-    catch (err) { setError(errorMessage(err)); }
-    finally { setBusy(null); }
-  };
-
-  return (
-    <section className="card p-5">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="flex items-center gap-2 text-lg text-forest-900"><ImagePlus size={17} className="text-gold-600" /> Photos ({photos.length})</h2>
-      </div>
-      {error && <div className="mb-3"><FormError message={error} /></div>}
-
-      {/* Upload */}
-      <div className="rounded-2xl border border-forest-900/10 bg-ivory-100/50 p-4">
-        <p className="text-xs font-bold text-forest-900">Upload photos</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-ink-500">JPEG, PNG or WebP, up to 6 files and 8 MB each. Images are re-encoded to WebP with thumbnails and metadata stripped; they appear publicly immediately.</p>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          <AField label="Caption" optional><input value={caption} onChange={(e) => setCaption(e.target.value)} className="input !py-2 !text-xs" maxLength={200} /></AField>
-          <AField label="Attribution"><input value={attribution} onChange={(e) => setAttribution(e.target.value)} className="input !py-2 !text-xs" maxLength={200} placeholder="ULSAVAM KERALA" /></AField>
-          <AField label="Licence" optional><input value={license} onChange={(e) => setLicense(e.target.value)} className="input !py-2 !text-xs" maxLength={80} placeholder="e.g. CC BY-SA 4.0" /></AField>
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(e) => setFiles(Array.from(e.target.files ?? []))} className="block w-full max-w-xs text-xs text-ink-600 file:mr-2 file:rounded-lg file:border-0 file:bg-forest-800 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ivory-50" />
-          <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700">
-            <input type="checkbox" checked={isPrimary} onChange={(e) => setIsPrimary(e.target.checked)} className="h-4 w-4 accent-forest-700" /> Make the first photo primary
-          </label>
-          <button type="button" onClick={upload} disabled={busy !== null} className="btn-primary btn-sm ml-auto">
-            {busy === 'upload' ? <Spinner /> : <ImagePlus size={15} />} {busy === 'upload' ? 'Uploading…' : `Upload${files.length ? ` ${files.length}` : ''}`}
-          </button>
-        </div>
-      </div>
-
-      {/* Existing */}
-      {photos.length === 0 ? (
-        <p className="mt-4 text-xs text-ink-500">No photos yet.</p>
-      ) : (
-        <div className="mt-4 space-y-3">
-          {photos.map((p) => <PhotoRow key={p.id} photo={p} busy={busy} onPatch={patchPhoto} onDelete={() => removePhoto(p)} />)}
-        </div>
-      )}
-    </section>
-  );
-}
-
-function PhotoRow({ photo, busy, onPatch, onDelete }: { photo: AdminPhoto; busy: string | null; onPatch: (id: string, body: Record<string, unknown>, key: string) => void; onDelete: () => void }) {
-  const id = photo.id ?? '';
-  const [caption, setCaption] = useState(photo.caption ?? '');
-  const [attribution, setAttribution] = useState(photo.attribution ?? '');
-  const [license, setLicense] = useState(photo.license ?? '');
-  useEffect(() => { setCaption(photo.caption ?? ''); setAttribution(photo.attribution ?? ''); setLicense(photo.license ?? ''); }, [photo.caption, photo.attribution, photo.license]);
-  const dirty = caption !== (photo.caption ?? '') || attribution !== (photo.attribution ?? '') || license !== (photo.license ?? '');
-  const hidden = photo.status === 'hidden';
-
-  return (
-    <div className={clsx('rounded-2xl border p-3', hidden ? 'border-gold-500/35 bg-gold-100/25' : 'border-forest-900/10 bg-ivory-50/70')}>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <a href={photo.full} target="_blank" rel="noreferrer" className="block h-[120px] w-full shrink-0 overflow-hidden rounded-xl bg-ivory-200 sm:w-[170px]" title="Open full size">
-          <img src={photo.medium} alt={photo.caption ?? ''} className="h-full w-full object-cover" loading="lazy" />
-        </a>
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {photo.is_primary && <span className="inline-flex items-center gap-1 rounded-full border border-gold-500/35 bg-gold-100 px-2 py-0.5 text-xs font-bold text-gold-700"><Star size={10} /> Primary</span>}
-            {hidden ? <span className="rounded-full border border-gold-500/35 bg-gold-100 px-2 py-0.5 text-xs font-bold text-gold-700">Hidden</span> : <span className="rounded-full border border-forest-500/25 bg-forest-100 px-2 py-0.5 text-xs font-bold text-forest-700">Published</span>}
-            <span className="font-sans text-xs text-ink-400">{photo.width ?? '?'}×{photo.height ?? '?'}{photo.created_at ? `, ${new Date(photo.created_at).toLocaleDateString('en-IN')}` : ''}</span>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-3">
-            <input value={caption} onChange={(e) => setCaption(e.target.value)} className="input !py-1.5 !text-xs" placeholder="Caption" maxLength={200} aria-label="Photo caption" />
-            <input value={attribution} onChange={(e) => setAttribution(e.target.value)} className="input !py-1.5 !text-xs" placeholder="Attribution" maxLength={200} aria-label="Photo attribution" />
-            <input value={license} onChange={(e) => setLicense(e.target.value)} className="input !py-1.5 !text-xs" placeholder="Licence" maxLength={80} aria-label="Photo licence" />
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {dirty && (
-              <button type="button" disabled={busy !== null} onClick={() => onPatch(id, { caption: caption || null, attribution: attribution || 'ULSAVAM KERALA', license: license || null }, `save-${id}`)} className="btn-primary btn-sm">
-                {busy === `save-${id}` ? <Spinner /> : <Save size={13} />} Save details
-              </button>
-            )}
-            {!photo.is_primary && (
-              <button type="button" disabled={busy !== null} onClick={() => onPatch(id, { is_primary: true }, `primary-${id}`)} className="btn-outline btn-sm">
-                {busy === `primary-${id}` ? <Spinner /> : <Star size={13} />} Make primary
-              </button>
-            )}
-            <button type="button" disabled={busy !== null} onClick={() => onPatch(id, { status: hidden ? 'published' : 'hidden' }, `hide-${id}`)} className="btn-outline btn-sm">
-              {busy === `hide-${id}` ? <Spinner /> : hidden ? <X size={13} /> : <X size={13} />} {hidden ? 'Show publicly' : 'Hide'}
-            </button>
-            <button type="button" disabled={busy !== null} onClick={onDelete} className="btn-sm ml-auto inline-flex items-center gap-1.5 rounded-xl border border-terracotta-500/35 bg-ivory-50/70 px-3 py-1.5 font-bold text-terracotta-700 transition hover:bg-terracotta-100">
-              {busy === `del-${id}` ? <Spinner /> : <Trash2 size={13} />} Delete
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

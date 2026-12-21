@@ -402,7 +402,9 @@ export default function AdminSubmissionDetail() {
             </p>
             {reviewResult.status === 'approved' && (
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span className="text-xs">Photos published: <strong>{reviewResult.photos_published ?? 0}</strong></span>
+                {reviewResult.result?.festival_id && (
+                  <span className="text-xs">Photos published: <strong>{reviewResult.photos_published ?? 0}</strong></span>
+                )}
                 {reviewResult.result?.institution_id && (
                   <Link to={`/admin/institutions/${reviewResult.result.institution_id}`} className="btn-primary btn-sm no-underline">Open institution <ArrowUpRight size={13} /></Link>
                 )}
@@ -445,7 +447,8 @@ export default function AdminSubmissionDetail() {
             )}
           </section>
 
-          {/* Photos */}
+          {/* Photos (festival submissions only) */}
+          {(kind === 'festival' || kind === 'festival_update' || data.photos.length > 0) && (
           <section className="card p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-lg text-forest-900"><ShieldAlert size={17} className="text-gold-600" /> Photos ({data.photos.length})</h2>
@@ -494,11 +497,12 @@ export default function AdminSubmissionDetail() {
                   })}
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-ink-500">
-                  Photos are re-encoded to WebP with EXIF/location metadata stripped. Declined photos are deleted with the submission; published photos appear on the institution or festival page with a community-contribution credit.
+                  Photos are re-encoded to WebP with EXIF/location metadata stripped. Declined photos are deleted with the submission; published photos appear on the festival page with a community-contribution credit.
                 </p>
               </>
             )}
           </section>
+          )}
         </div>
 
         {/* Right: decision column */}
@@ -533,7 +537,7 @@ export default function AdminSubmissionDetail() {
                 {kind === 'institution' && data.duplicate_matches.filter((m) => m.kind === 'institution').length > 0 && (
                   <div className="rounded-xl border border-gold-500/30 bg-gold-100/40 p-3.5">
                     <p className="flex items-center gap-1.5 text-xs font-bold text-gold-700"><Copy size={14} /> Looks like an existing institution?</p>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-600">Instead of creating a duplicate, approve the submission to merge its photos into an existing record (its name and details are left untouched).</p>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-600">Instead of creating a duplicate, approve the submission to merge it into an existing record (its name and details are left untouched).</p>
                     <select value={mergeInto} onChange={(e) => setMergeInto(e.target.value)} className="input mt-2.5 !py-2 !text-xs">
                       <option value="">No, create a new institution</option>
                       {data.duplicate_matches.filter((m) => m.kind === 'institution').map((m) => (
@@ -579,7 +583,7 @@ export default function AdminSubmissionDetail() {
                 )}
 
                 {isMerging && (
-                  <Notice tone="gold">Approving will not create a new institution. The photos you keep are attached to the chosen existing record instead.</Notice>
+                  <Notice tone="gold">Approving will not create a new institution. The existing record is kept as it is.</Notice>
                 )}
 
                 <AField label="Note (shown to the contributor on the status page)" error={undefined}>
@@ -663,7 +667,7 @@ export default function AdminSubmissionDetail() {
               <p className="mt-3 text-xs leading-relaxed text-ink-500">If the festival already exists, reject this submission and add the year&apos;s edition to the existing festival instead (or ask the contributor to send a date update).</p>
             )}
             {kind === 'institution' && data.duplicate_matches.length > 0 && (
-              <p className="mt-3 text-xs leading-relaxed text-ink-500">If it is truly the same place, choose “Merge into…” above before approving so photos are attached to the existing record.</p>
+              <p className="mt-3 text-xs leading-relaxed text-ink-500">If it is truly the same place, choose “Merge into…” above before approving so the submission is applied to the existing record.</p>
             )}
           </section>
 

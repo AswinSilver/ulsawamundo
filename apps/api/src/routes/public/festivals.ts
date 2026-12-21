@@ -1,9 +1,8 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { query, one } from '../../db.js';
 import { HttpError, addDaysISO, clampInt, isoDate, todayISO } from '../../lib/core.js';
-import { publicMediaUrl } from '../../lib/storage.js';
 import { CATEGORIES } from '../../lib/schemas.js';
-import { photoJson } from './institutions.js';
+import { photoJson } from '../../lib/photos.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -96,7 +95,6 @@ export const festivalRoutes: FastifyPluginAsync = async (fastify) => {
              (SELECT count(*) FROM festival_editions fe2 WHERE fe2.festival_id = f.id)::int AS edition_count,
              p.id AS p_id, p.caption AS p_caption, p.attribution AS p_attribution, p.license AS p_license, p.source_url AS p_source_url,
              p.width AS p_width, p.height AS p_height, p.storage_key AS p_storage_key, p.medium_key AS p_medium_key, p.thumb_key AS p_thumb_key,
-             ip.thumb_key AS inst_thumb_key,
              COUNT(*) OVER()::int AS total_count
       FROM festivals f
       JOIN institutions i ON i.id = f.institution_id
@@ -112,9 +110,6 @@ export const festivalRoutes: FastifyPluginAsync = async (fastify) => {
       LEFT JOIN LATERAL (
         SELECT fp.* FROM festival_photos fp WHERE fp.festival_id = f.id AND fp.status = 'published' ORDER BY fp.created_at ASC LIMIT 1
       ) p ON true
-      LEFT JOIN LATERAL (
-        SELECT ip.thumb_key FROM institution_photos ip WHERE ip.institution_id = i.id AND ip.status = 'published' ORDER BY ip.is_primary DESC, ip.created_at ASC LIMIT 1
-      ) ip ON true
       WHERE ${where.join(' AND ')}
       ORDER BY e.fe_start_date ASC, f.name ASC
       LIMIT ${limit} OFFSET ${offset}`;
@@ -142,7 +137,6 @@ export const festivalRoutes: FastifyPluginAsync = async (fastify) => {
           district: { id: r.district_id, slug: r.district_slug, name: r.district_name },
           taluk: r.taluk_id ? { id: r.taluk_id, slug: r.taluk_slug, name: r.taluk_name } : null,
           latitude: Number(r.latitude), longitude: Number(r.longitude),
-          thumb: r.inst_thumb_key ? publicMediaUrl(r.inst_thumb_key) : null,
         },
         photo: r.p_id ? photoJson(r, 'p_') : null,
       })),
@@ -225,8 +219,7 @@ export const festivalRoutes: FastifyPluginAsync = async (fastify) => {
       `SELECT f.*, i.id AS institution_id, i.slug AS institution_slug, i.name AS institution_name, i.name_local AS institution_name_local,
               i.type AS institution_type, i.denomination, i.address AS institution_address, i.slug AS institution_slug,
               d.slug AS district_slug, d.name AS district_name, t.slug AS taluk_slug, t.name AS taluk_name,
-              ST_Y(i.location::geometry) AS latitude, ST_X(i.location::geometry) AS longitude,
-              (SELECT ip.thumb_key FROM institution_photos ip WHERE ip.institution_id = i.id AND ip.status = 'published' ORDER BY ip.is_primary DESC, ip.created_at ASC LIMIT 1) AS inst_thumb_key
+              ST_Y(i.location::geometry) AS latitude, ST_X(i.location::geometry) AS longitude
        FROM festivals f
        JOIN institutions i ON i.id = f.institution_id AND i.status = 'published'
        JOIN districts d ON d.id = i.district_id
@@ -262,7 +255,6 @@ export const festivalRoutes: FastifyPluginAsync = async (fastify) => {
         type: f.institution_type, denomination: f.denomination, address: f.institution_address,
         district: { slug: f.district_slug, name: f.district_name }, taluk: f.taluk_id ? { slug: f.taluk_slug, name: f.taluk_name } : null,
         latitude: Number(f.latitude), longitude: Number(f.longitude),
-        thumb: f.inst_thumb_key ? publicMediaUrl(f.inst_thumb_key) : null,
       },
       upcoming_editions: upcoming,
       past_editions: past,

@@ -3,7 +3,7 @@ import { breadcrumbJsonLd, usePageMeta } from '@/lib/meta';
 import { useI18n } from '@/lib/i18n';
 import { Crumbs } from '@/components/ui';
 
-const UPDATED_ISO = '2026-12-20';
+const UPDATED_ISO = '2026-12-21';
 
 function Code({ children }: { children: string }) {
   return <code className="rounded-[3px] border border-rule bg-sunk px-1.5 py-0.5 font-sans text-[13px] font-medium text-ink-800">{children}</code>;
@@ -119,8 +119,8 @@ export default function TermsPage() {
         <>
           <p>
             {t(
-              'You keep ownership of your photos. By sending a photo you grant ULSAVAM KERALA a non-exclusive, worldwide, royalty-free licence to host, resize, crop, re-encode and display it on this site beside the entry it documents.',
-              'ഫോട്ടോകളുടെ ഉടമസ്ഥാവകാശം നിങ്ങൾക്ക് തന്നെ നിലനിൽക്കും. ഫോട്ടോ അയയ്ക്കുന്നതിലൂടെ, അത് രേഖപ്പെടുത്തുന്ന എൻട്രിയ്ക്കരികിൽ ഈ സൈറ്റിൽ സൂക്ഷിക്കാനും വലുപ്പം മാറ്റാനും ക്രോപ്പ് ചെയ്യാനും വീണ്ടും എൻകോഡ് ചെയ്യാനും പ്രദർശിപ്പിക്കാനും ആവശ്യമായ, ആഗോളവ്യാപകമായ, റോയൽറ്റി ഇല്ലാത്ത, എല്ലാവർക്കുമുള്ളതല്ലാത്ത ലൈസൻസ് ULSAVAM KERALA-യ്ക്ക് നൽകുന്നു.',
+              'You keep ownership of your photos. By sending a photo with a festival contribution you grant ULSAVAM KERALA a non-exclusive, worldwide, royalty-free licence to host, resize, crop, re-encode and display it on this site on the festival page it documents. Photos are published on festival pages only; temple and church pages do not show photos.',
+              'ഫോട്ടോകളുടെ ഉടമസ്ഥാവകാശം നിങ്ങൾക്ക് തന്നെ നിലനിൽക്കും. ഉത്സവ സംഭാവനയ്ക്കൊപ്പം ഫോട്ടോ അയയ്ക്കുന്നതിലൂടെ, അത് രേഖപ്പെടുത്തുന്ന ഉത്സവത്തിന്റെ പേജിൽ ഈ സൈറ്റിൽ സൂക്ഷിക്കാനും വലുപ്പം മാറ്റാനും ക്രോപ്പ് ചെയ്യാനും വീണ്ടും എൻകോഡ് ചെയ്യാനും പ്രദർശിപ്പിക്കാനും ആവശ്യമായ, ആഗോളവ്യാപകമായ, റോയൽറ്റി ഇല്ലാത്ത, എല്ലാവർക്കുമുള്ളതല്ലാത്ത ലൈസൻസ് ULSAVAM KERALA-യ്ക്ക് നൽകുന്നു. ഫോട്ടോകൾ ഉത്സവ പേജുകളിൽ മാത്രം പ്രസിദ്ധീകരിക്കുന്നു; ക്ഷേത്ര-പള്ളി പേജുകളിൽ ഫോട്ടോ കാണിക്കുന്നില്ല.',
             )}
           </p>
           <p>
@@ -249,7 +249,7 @@ export default function TermsPage() {
             'ULSAVAM KERALA ഒരു സ്വതന്ത്ര, വാണിജ്യേതര സമൂഹ റഫറൻസാണ്. സൈറ്റ് കാണുന്നതിലൂടെയോ സംഭാവന അയയ്ക്കുന്നതിലൂടെയോ നിങ്ങൾ ഈ നിബന്ധനകളും സ്വകാര്യതാ നോട്ടീസും അംഗീകരിക്കുന്നു.',
           )}
         </p>
-        <p className="tnum mt-4 text-sm text-ink-500">{t('Last updated: 20 December 2026', 'അവസാനം പുതുക്കിയത്: 2026 ഡിസംബർ 20')}</p>
+        <p className="tnum mt-4 text-sm text-ink-500">{t('Last updated: 21 December 2026', 'അവസാനം പുതുക്കിയത്: 2026 ഡിസംബർ 21')}</p>
       </div>
 
       <div className="mt-10 max-w-[65ch]">

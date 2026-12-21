@@ -2,10 +2,7 @@ import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import { one, query } from '../../db.js';
 import { HttpError, clampInt, cleanLine, cleanText, normalizePhone, safeHttpUrl, slugify, todayISO } from '../../lib/core.js';
-import { ALLOWED_MIME, MAX_UPLOAD_BYTES, deleteKeys, processImage, publicMediaUrl, storePublicImage } from '../../lib/storage.js';
-import { photoJson } from '../public/institutions.js';
 import { writeAudit } from '../../lib/admin-auth.js';
-import { readMultipart } from './util.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -94,8 +91,6 @@ export const adminInstitutionRoutes: FastifyPluginAsync = async (fastify) => {
                 i.verified_at, i.created_at, d.id AS district_id, d.slug AS district_slug, d.name AS district_name,
                 t.id AS taluk_id, t.name AS taluk_name, ST_Y(i.location::geometry) AS latitude, ST_X(i.location::geometry) AS longitude,
                 (SELECT count(*)::int FROM festivals f WHERE f.institution_id = i.id) AS festival_count,
-                (SELECT count(*)::int FROM institution_photos ip WHERE ip.institution_id = i.id) AS photo_count,
-                (SELECT ip.thumb_key FROM institution_photos ip WHERE ip.institution_id = i.id ORDER BY is_primary DESC, created_at ASC LIMIT 1) AS thumb_key,
                 (SELECT min(fe.start_date) FROM festivals f JOIN festival_editions fe ON fe.festival_id = f.id WHERE f.institution_id = i.id AND f.status = 'published' AND fe.end_date >= $${todayIdx}) AS next_start
          FROM institutions i JOIN districts d ON d.id = i.district_id LEFT JOIN taluks t ON t.id = i.taluk_id
          ${whereSql}
@@ -113,8 +108,7 @@ export const adminInstitutionRoutes: FastifyPluginAsync = async (fastify) => {
         district: { id: r.district_id, slug: r.district_slug, name: r.district_name },
         taluk: r.taluk_id ? { id: r.taluk_id, name: r.taluk_name } : null,
         latitude: Number(r.latitude), longitude: Number(r.longitude),
-        festival_count: r.festival_count, photo_count: r.photo_count,
-        thumb: r.thumb_key ? publicMediaUrl(r.thumb_key) : null,
+        festival_count: r.festival_count,
         next_start: r.next_start ?? null,
       })),
     };
@@ -163,14 +157,11 @@ export const adminInstitutionRoutes: FastifyPluginAsync = async (fastify) => {
               ST_Y(i.location::geometry) AS latitude, ST_X(i.location::geometry) AS longitude
        FROM institutions i JOIN districts d ON d.id = i.district_id LEFT JOIN taluks t ON t.id = i.taluk_id WHERE i.id = $1`, [id]);
     if (!i) throw new HttpError(404, 'Institution not found.', 'not_found');
-    const [photos, festivals] = await Promise.all([
-      query<any>(`SELECT * FROM institution_photos WHERE institution_id = $1 ORDER BY is_primary DESC, created_at ASC`, [id]),
-      query<any>(
-        `SELECT f.id, f.slug, f.name, f.category, f.status,
-                (SELECT count(*)::int FROM festival_editions fe WHERE fe.festival_id = f.id) AS edition_count,
-                (SELECT min(fe.start_date) FROM festival_editions fe WHERE fe.festival_id = f.id AND fe.end_date >= CURRENT_DATE) AS next_start
-         FROM festivals f WHERE f.institution_id = $1 ORDER BY f.name`, [id]),
-    ]);
+    const festivals = await query<any>(
+      `SELECT f.id, f.slug, f.name, f.category, f.status,
+              (SELECT count(*)::int FROM festival_editions fe WHERE fe.festival_id = f.id) AS edition_count,
+              (SELECT min(fe.start_date) FROM festival_editions fe WHERE fe.festival_id = f.id AND fe.end_date >= CURRENT_DATE) AS next_start
+       FROM festivals f WHERE f.institution_id = $1 ORDER BY f.name`, [id]);
     return {
       institution: {
         id: i.id, slug: i.slug, name: i.name, name_local: i.name_local, type: i.type, denomination: i.denomination,
@@ -181,7 +172,6 @@ export const adminInstitutionRoutes: FastifyPluginAsync = async (fastify) => {
         source: i.source, source_url: i.source_url, osm_id: i.osm_id, wikidata_qid: i.wikidata_qid,
         status: i.status, verified_at: i.verified_at, created_at: i.created_at, updated_at: i.updated_at,
       },
-      photos: photos.map((p: any) => ({ ...photoJson(p), is_primary: p.is_primary, status: p.status, created_at: p.created_at })),
       festivals,
     };
   });
@@ -273,89 +263,6 @@ export const adminInstitutionRoutes: FastifyPluginAsync = async (fastify) => {
     const row = await one<any>(`UPDATE institutions SET status = 'archived', updated_at = now() WHERE id = $1 RETURNING id, name`, [id]);
     if (!row) throw new HttpError(404, 'Institution not found.', 'not_found');
     await writeAudit(req, ctx.admin.id, 'institution.archived', 'institution', id, { name: row.name });
-    return { ok: true };
-  });
-
-  // ---- Photos ----
-  fastify.post('/institutions/:id/photos', async (req, reply) => {
-    const ctx = req.adminCtx!;
-    const { id } = req.params as { id: string };
-    if (!UUID_RE.test(id)) throw new HttpError(404, 'Institution not found.', 'not_found');
-    const inst = await one<any>(`SELECT id, name FROM institutions WHERE id = $1`, [id]);
-    if (!inst) throw new HttpError(404, 'Institution not found.', 'not_found');
-    const { fields, files } = await readMultipart(req);
-    if (!files.length) throw new HttpError(422, 'Choose at least one image to upload.', 'validation_error');
-    const caption = cleanLine(fields.caption ?? '', 200) || null;
-    const attribution = cleanLine(fields.attribution ?? '', 200) || 'ULSAVAM KERALA';
-    const license = cleanLine(fields.license ?? '', 80) || null;
-    const sourceUrl = fields.source_url ? safeHttpUrl(fields.source_url) : null;
-    if (fields.source_url && !sourceUrl) throw new HttpError(422, 'Source link must be a valid http(s) URL.', 'validation_error');
-    const makePrimary = fields.is_primary === 'true';
-    const created: any[] = [];
-    for (let i = 0; i < files.length; i++) {
-      const f = files[i]!;
-      if (!ALLOWED_MIME.includes(f.mimetype)) throw new HttpError(400, 'Photos must be JPEG, PNG or WebP images.', 'invalid_image_type');
-      if (f.buffer.length > MAX_UPLOAD_BYTES) throw new HttpError(413, 'An image exceeds the 8 MB limit.', 'file_too_large');
-      const img = await processImage(f.buffer);
-      const keys = await storePublicImage(img, { kind: 'institution', id });
-      const isPrimary = makePrimary && i === 0;
-      if (isPrimary) await query(`UPDATE institution_photos SET is_primary = false WHERE institution_id = $1`, [id]);
-      const row = await one<any>(
-        `INSERT INTO institution_photos (institution_id, storage_key, thumb_key, medium_key, width, height, caption, attribution, license, source_url, is_primary)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *`,
-        [id, keys.storageKey, keys.thumbKey, keys.mediumKey, img.width, img.height, caption, attribution, license, sourceUrl, isPrimary],
-      );
-      created.push(row);
-    }
-    await writeAudit(req, ctx.admin.id, 'institution.photos_uploaded', 'institution', id, { count: created.length });
-    reply.code(201);
-    return { ok: true, photos: created.map((r) => ({ ...photoJson(r), is_primary: r.is_primary, status: r.status, created_at: r.created_at })) };
-  });
-
-  fastify.patch('/institution-photos/:photoId', async (req) => {
-    const ctx = req.adminCtx!;
-    const { photoId } = req.params as { photoId: string };
-    if (!UUID_RE.test(photoId)) throw new HttpError(404, 'Photo not found.', 'not_found');
-    const photo = await one<any>(`SELECT * FROM institution_photos WHERE id = $1`, [photoId]);
-    if (!photo) throw new HttpError(404, 'Photo not found.', 'not_found');
-    const parsed = z.object({
-      caption: z.string().max(200).nullable().optional(),
-      attribution: z.string().max(200).optional(),
-      license: z.string().max(80).nullable().optional(),
-      is_primary: z.boolean().optional(),
-      status: z.enum(['published', 'hidden']).optional(),
-    }).safeParse(req.body ?? {});
-    if (!parsed.success) throw new HttpError(422, 'Check the photo details.', 'validation_error');
-    const p = parsed.data;
-    if (p.is_primary === true) await query(`UPDATE institution_photos SET is_primary = false WHERE institution_id = $1`, [photo.institution_id]);
-    const sets: string[] = [];
-    const params: unknown[] = [photoId];
-    const set = (c: string, v: unknown) => { params.push(v); sets.push(`${c} = $${params.length}`); };
-    if (p.caption !== undefined) set('caption', cleanLine(p.caption ?? '', 200) || null);
-    if (p.attribution !== undefined) set('attribution', cleanLine(p.attribution, 200) || 'ULSAVAM KERALA');
-    if (p.license !== undefined) set('license', cleanLine(p.license ?? '', 80) || null);
-    if (p.is_primary !== undefined) {
-      set('is_primary', p.is_primary);
-      if (p.is_primary === false && photo.is_primary) throw new HttpError(422, 'Choose another photo as the primary image instead of unsetting this one.', 'validation_error');
-    }
-    if (p.status !== undefined) set('status', p.status);
-    if (sets.length) await query(`UPDATE institution_photos SET ${sets.join(', ')} WHERE id = $1`, params);
-    await writeAudit(req, ctx.admin.id, 'institution.photo_updated', 'institution_photo', photoId, { fields: Object.keys(p) });
-    return { ok: true };
-  });
-
-  fastify.delete('/institution-photos/:photoId', async (req) => {
-    const ctx = req.adminCtx!;
-    const { photoId } = req.params as { photoId: string };
-    if (!UUID_RE.test(photoId)) throw new HttpError(404, 'Photo not found.', 'not_found');
-    const photo = await one<any>(`DELETE FROM institution_photos WHERE id = $1 RETURNING *`, [photoId]);
-    if (!photo) throw new HttpError(404, 'Photo not found.', 'not_found');
-    await deleteKeys([photo.storage_key, photo.medium_key, photo.thumb_key]);
-    if (photo.is_primary) {
-      const next = await one<any>(`SELECT id FROM institution_photos WHERE institution_id = $1 ORDER BY created_at ASC LIMIT 1`, [photo.institution_id]);
-      if (next) await query(`UPDATE institution_photos SET is_primary = true WHERE id = $1`, [next.id]);
-    }
-    await writeAudit(req, ctx.admin.id, 'institution.photo_deleted', 'institution_photo', photoId, { institution_id: photo.institution_id });
     return { ok: true };
   });
 };
