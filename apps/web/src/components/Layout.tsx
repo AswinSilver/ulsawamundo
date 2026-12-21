@@ -92,43 +92,37 @@ export function Header() {
 export function Footer() {
   const { t } = useI18n();
   const linkCls = 'text-sm text-ink-600 no-underline transition-colors hover:text-ink-900 hover:underline';
+  const links = [
+    { to: '/', label: t('District map', 'ജില്ലാ മാപ്പ്') },
+    { to: '/upcoming', label: t('Upcoming', 'വരാനിരിക്കുന്നവ') },
+    { to: '/explore', label: t('Districts', 'ജില്ലകൾ') },
+    { to: '/calendar', label: t('Calendar', 'കലണ്ടർ') },
+    { to: '/contribute', label: t('Add a festival', 'ഉത്സവം ചേർക്കുക') },
+    { to: '/about', label: t('About the project', 'പ്രോജക്ടിനെക്കുറിച്ച്') },
+    { to: '/search', label: t('Search', 'തിരയുക') },
+  ];
   return (
     <footer className="border-t border-rule bg-paper">
-      <div className="container-x grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-10">
-        <div className="max-w-xs">
-          <Logo />
-          <p className="mt-3 text-sm leading-relaxed text-ink-600">
+      <div className="container-x flex flex-col gap-4 py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+        <div className="flex items-start gap-3 lg:items-center">
+          <Logo compact />
+          <p className="min-w-0 text-[13px] leading-snug text-ink-600">
             {t(
               'Community festival dates from Kerala’s temples and churches. Every entry is read by a person before it goes live.',
               'കേരളത്തിലെ ക്ഷേത്രങ്ങളുടെയും പള്ളികളുടെയും ഉത്സവ തീയതികൾ സമൂഹം പങ്കിടുന്നു. പ്രസിദ്ധീകരിക്കുന്നതിന് മുൻപ് ഓരോ എൻട്രിയും ഒരു വ്യക്തി പരിശോധിക്കുന്നു.',
             )}
           </p>
         </div>
-        <div>
-          <p className="text-sm font-semibold text-ink-900">{t('Explore', 'അന്വേഷിക്കുക')}</p>
-          <nav className="mt-3 grid gap-2" aria-label="Footer explore">
-            <Link to="/" className={linkCls}>{t('District map', 'ജില്ലാ മാപ്പ്')}</Link>
-            <Link to="/upcoming" className={linkCls}>{t('Upcoming', 'വരാനിരിക്കുന്നവ')}</Link>
-            <Link to="/explore" className={linkCls}>{t('Districts', 'ജില്ലകൾ')}</Link>
-            <Link to="/calendar" className={linkCls}>{t('Calendar', 'കലണ്ടർ')}</Link>
-          </nav>
-        </div>
-        <div>
-          <p className="text-sm font-semibold text-ink-900">{t('Take part', 'പങ്കാളിയാകുക')}</p>
-          <nav className="mt-3 grid gap-2" aria-label="Footer take part">
-            <Link to="/contribute" className={linkCls}>{t('Add a festival', 'ഉത്സവം ചേർക്കുക')}</Link>
-          </nav>
-        </div>
-        <div>
-          <p className="text-sm font-semibold text-ink-900">{t('About', 'വിവരങ്ങൾ')}</p>
-          <nav className="mt-3 grid gap-2" aria-label="Footer about">
-            <Link to="/about" className={linkCls}>{t('About the project', 'പ്രോജക്ടിനെക്കുറിച്ച്')}</Link>
-            <Link to="/search" className={linkCls}>{t('Search', 'തിരയുക')}</Link>
-          </nav>
-        </div>
+        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Footer">
+          {links.map((item) => (
+            <Link key={item.to} to={item.to} className={linkCls}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </div>
       <div className="border-t border-rule">
-        <div className="container-x flex flex-col gap-2 py-4 text-[13px] leading-relaxed text-ink-500 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-2 py-3 text-[13px] leading-relaxed text-ink-500 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} ULSAVAM KERALA. {t('Dates are never copied year to year.', 'തീയതികൾ ഒരിക്കലും വർഷം തോറും പകർത്തുന്നില്ല.')}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <nav className="flex items-center gap-5" aria-label="Legal">

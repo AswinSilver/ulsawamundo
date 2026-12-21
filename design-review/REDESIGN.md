@@ -12,6 +12,7 @@ Direction: a printed temple notice board and a Malayalam panchangam. Paper and i
 | `design-review/header-calendar/` | Header Malayalam calendar popover at 390, 820, 1024 and 1440, light and dark, English and Malayalam, plus the updated `/calendar` page |
 | `design-review/tracking-removal/` | Home, Contribute, About, Privacy and Terms after removing submission tracking and CAPTCHA (390, 820, 1440; light and dark; English and Malayalam) |
 | `design-review/region-map/` | Home 3D map with South Kerala (default) and North Kerala selected, and Contribute with the Listed and Not listed yet place modes (390, 820, 1440; light and dark; English and Malayalam) |
+| `design-review/footer/` | Compact footer at 390, 820 and 1440, light and dark, English and Malayalam |
 | `design-review/admin-login.png` | Private admin sign-in page after the token changes |
 | `design-review/CONTRAST.md` | AA contrast ratios for every rendered token pair, light and dark |
 | `design-review/audit.json`, `design-review/audit-summary.txt` | DOM audit of all 15 routes at 390 and 1440, light and dark |
@@ -67,6 +68,10 @@ Direction: a printed temple notice board and a Malayalam panchangam. Paper and i
 - **Unlisted temple or church**: the Contribute place fieldset has an explicit "Listed" / "Not listed yet" choice. Listed searches real institutions in the chosen district and, once a match is picked, submits `institution_id` with the festival so no duplicate place is created; typing a new name clears the pick and validation asks for a listed match or the Not listed yet mode. Not listed yet is the inline-place flow that already existed on the API: free-text name, temple or church type, district, pin map and coordinates are sent as `place`, and on approval the moderator creates the institution, festival and edition together. English and Malayalam copy and the intro sentence were updated to mention it.
 - **Design rules**: the switch reuses the existing `.seg` control (flame active segment only), the confirmation row is a plain bordered surface with no shadow, and no new colour tokens or hardcoded hex were added.
 
+## Compact footer
+
+The four-column footer (brand block plus three headed link columns and a separate legal bar) was replaced by two short rows separated by a hairline. The first row holds the compact nilavilakku mark with the one-sentence description on the left and all seven site links in one wrapping inline nav on the right; the second row holds the copyright line, the Legal nav (Privacy, Terms of use) and the photo and map credit. Every link and the `Legal` landmark are kept; headings and vertical stacks are gone. Footer height drops to 145px on desktop and 290px on mobile in English (174px and 358px in Malayalam), with no text under 13px and no overflow at 390, 820 or 1440.
+
 ## Acceptance checks
 
 | Check | Result | Evidence |
@@ -102,4 +107,5 @@ Direction: a printed temple notice board and a Malayalam panchangam. Paper and i
 - Header calendar script: 28 passed, 0 failed (open, date selection and event list, adjacent-month day, next/previous month, Today, Escape with focus return, outside click, header and panel fit at 390, 820, 1024 and 1440, light and dark, English and Malayalam). Header width checked at 640, 768, 1024, 1100 and 1280 with no overflow.
 - Region switch, gallery removal and Contribute place-mode script: 23 passed, 0 failed (home defaults to South Kerala with the seven south district labels, North Kerala click shows the seven north labels, no festival-gallery copy, mobile hero ends above the fixed bottom nav, Listed search shows real matches, picking a match shows the confirmation and hides type and pin, Listed submit without a pick asks for a listed match or Not listed yet, Not listed yet reveals type and pin, the unlisted submission reaches the success screen with no reference code and is stored pending, mobile bottom nav has three items).
 - Region-map screenshots: `design-review/region-map/` (19 PNGs) reviewed at 390, 820 and 1440, light and dark, English and Malayalam.
+- Footer screenshots: `design-review/footer/` (7 PNGs) reviewed at 390, 820 and 1440, light and dark, English and Malayalam; footer height 145px desktop, 189px tablet, 290px mobile English (174px, 196px, 358px Malayalam); all 10 footer links and the Legal nav present; no text under 13px; no horizontal overflow.
 - Malayalam month-start check: 36/36 Prokerala dates matched for 2025 to 2027.
