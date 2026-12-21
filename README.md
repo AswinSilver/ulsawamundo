@@ -2,7 +2,7 @@
 
 A simple, community-powered festival tracker for Kerala: a map-first site that shows the ulsavams, poorams, velas and perunnals celebrated at the state's temples and churches, with the date and the place for each — contributed by the community and checked by hand before publishing.
 
-The map is the landing page. There are no accounts, no editorial sections and no long descriptions: visitors see a 3D district map of Kerala with pins for upcoming editions, upcoming dates with names and places, and a short form to add an ulsavam or perunnal. The application is a monorepo: a React/TypeScript front end (Three.js on the home map, Leaflet on district and taluk pages) and a Fastify/PostgreSQL/PostGIS API with a private single-owner moderation panel. Everything visitors see comes from a real database record; nothing is auto-published.
+The map is the landing page. There are no accounts, no editorial sections and no long descriptions: visitors see a 3D district map of Kerala with pins for upcoming editions, upcoming dates with names and places, and a short form to add an ulsavam or perunnal. The application is a monorepo: a React/TypeScript front end (Three.js on the home and district maps, Leaflet on taluk and place maps) and a Fastify/PostgreSQL/PostGIS API with a private single-owner moderation panel. Everything visitors see comes from a real database record; nothing is auto-published.
 
 ---
 
@@ -13,8 +13,8 @@ The map is the landing page. There are no accounts, no editorial sections and no
 | Page | Path | What it does |
 | --- | --- | --- |
 | Map (home) | `/` (also `/map`) | 3D district map of Kerala with pins for upcoming editions; South Kerala / North Kerala switch (South default, seven districts each); district popups; a compact upcoming list (name, date, place) with search |
-| District page | `/districts/:slug` | Upcoming dates in the district, clustered map of its temples and churches, taluk links and a searchable place list |
-| Taluk page | `/taluks/:id` | Clustered map and list of the taluk's institutions |
+| District page | `/districts/:slug` | Focused 3D map of the district's taluks and taluk links; temples, churches and festivals are listed on the taluk pages |
+| Taluk page | `/taluks/:id` | Map and list of the taluk's places with a published ulsavam or perunnal |
 | Institution page | `/institutions/:slug` | Name (incl. Malayalam), type, place, photo gallery with attribution, map, and its festivals with next dates |
 | Festival page | `/festivals/:slug` | Dates by year (no descriptions), next date, main day, place, map, photos and sources |
 | Upcoming | `/upcoming` | Chronological feed grouped by month, with optional date/tradition/district filters |
@@ -80,7 +80,7 @@ ulsavam-kerala/
 
 ## Tech stack
 
-* **Frontend:** React 18, TypeScript, Vite 5, Tailwind CSS, Three.js + `@react-three/fiber` + `@react-three/drei` (home map), Leaflet + `leaflet.markercluster` (district/taluk maps), Framer Motion, Zustand, Recharts (admin charts), `@simplewebauthn/browser`. Instrument Sans and Noto Sans Malayalam are self-hosted via Fontsource.
+* **Frontend:** React 18, TypeScript, Vite 5, Tailwind CSS, Three.js + `@react-three/fiber` + `@react-three/drei` (home and district 3D map), Leaflet + `leaflet.markercluster` (taluk, institution and festival maps), Framer Motion, Zustand, Recharts (admin charts), `@simplewebauthn/browser`. Instrument Sans and Noto Sans Malayalam are self-hosted via Fontsource.
 * **Backend:** Node.js 20+, TypeScript (ESM), Fastify 5, Zod, `pg`, PostGIS, `sharp` (WebP re-encoding, EXIF/GPS stripping).
 * **Security:** `@node-rs/argon2` (argon2id), `otplib` (TOTP), `@simplewebauthn/server` (passkeys), `@fastify/helmet`, `@fastify/rate-limit`, `@fastify/cookie`.
 * **Storage:** local disk by default; S3-compatible object storage (`@aws-sdk/client-s3`) for production.
@@ -198,7 +198,7 @@ All submissions are stored in separate pending tables (`community_submissions`, 
 * **Per-page head:** `apps/web/src/lib/meta.ts` exposes `usePageMeta({ title, description, path, image, type, noindex, jsonLd })`, used by every public page. It upserts the title, description, canonical link, robots, Open Graph and Twitter tags, and one `application/ld+json` graph. Default pages use `index, follow, max-image-preview:large, max-snippet:-1`; search and 404 pages use `noindex, nofollow` and carry no canonical.
 * **Structured data:** WebSite + SearchAction on the home page; AdministrativeArea + BreadcrumbList on district and taluk pages; HinduTemple or Church with address, geo coordinates and breadcrumbs on institution pages; Festival with the real upcoming edition (only when one exists) and PlaceOfWorship location on festival pages; WebPage + BreadcrumbList on Privacy and Terms.
 * **Crawlable shell:** `apps/web/index.html` carries default tags with absolute URLs written as `__PUBLIC_ORIGIN__`. Vite replaces it while serving in dev; in production the API fills it per request from `PUBLIC_ORIGIN`, so crawlers that do not run JavaScript still see absolute canonical and Open Graph URLs. Unknown paths return the SPA shell with a real `404` status; `/admin` is served `no-store` with `X-Robots-Tag: noindex, nofollow, noarchive`.
-* **`GET /sitemap.xml`:** generated from the live database (static pages, districts, taluks, published festivals, and published institutions that have a published festival or photo), cached one hour in memory with ETag + `304` revalidation and absolute `PUBLIC_ORIGIN` URLs. Institutions without a festival or photo remain linked from their district and taluk pages but are left out of the sitemap to keep it focused.
+* **`GET /sitemap.xml`:** generated from the live database (static pages, districts, taluks, published festivals, and published institutions that have a published festival or photo), cached one hour in memory with ETag + `304` revalidation and absolute `PUBLIC_ORIGIN` URLs. Institutions without a festival or photo are left out of the sitemap to keep it focused.
 * **`GET /robots.txt`:** generated by the API from `PUBLIC_ORIGIN` (allows public pages, disallows `/admin`, `/admin/` and `/api/`, and points at the sitemap). A static `apps/web/public/robots.txt` covers Vite dev.
 * **Brand assets:** `og-image.png` (1200×630 card drawn from the real district geometry with pins for the busiest districts), `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.svg` and `site.webmanifest` in `apps/web/public`.
 * **Legal pages:** bilingual `/privacy` and `/terms` describe what the site actually does: local storage keys (`ulsavam-theme`, `ulsavam-lang`), the owner-only `ulsavam_admin` cookie scoped to `/api/admin`, no analytics and no third-party scripts, submission fields (name and contact if given, salted IP hash, user agent, source note and payload), rate-limit records, photo re-encoding to WebP with EXIF/GPS stripped and originals not kept, photos staged until approved, OpenStreetMap tile requests on map pages, Google Maps opened only on click, and the `/contribute` route for corrections or removal. Both are linked from the footer and from the Contribute consent line.
@@ -274,4 +274,4 @@ The smoke test covers: public endpoints and 404s, district/taluk GeoJSON and nex
 * Coordinates come from OpenStreetMap/Wikidata as recorded; no geocoding or invented coordinates are used anywhere. One seeded institution has no taluk because its pin falls outside the supplied taluk polygons; it is kept visible at district level rather than guessed.
 * Only dates that could be sourced are present. Festivals whose next-year dates are unannounced show an honest "Dates awaited" state on their pages rather than extrapolated dates.
 * Photos are only attached where a Wikimedia Commons file with a clear licence was found. Attribution, licence and source link are shown in the gallery viewer.
-* The home 3D map is drawn from the Census district geometry stored in the database and makes no external requests. Leaflet maps on district and taluk pages use © OpenStreetMap contributors tiles (configurable via `VITE_TILE_URL`). Boundaries © Census of India (via the `data/raw/geo` assets). Festival date sources are listed per edition.
+* The 3D map on the home and district pages is drawn from the Census district and taluk geometry stored in the database and makes no external requests. Leaflet maps on taluk, institution and festival pages use © OpenStreetMap contributors tiles (configurable via `VITE_TILE_URL`). Boundaries © Census of India (via the `data/raw/geo` assets). Festival date sources are listed per edition.

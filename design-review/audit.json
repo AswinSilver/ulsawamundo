@@ -1670,25 +1670,48 @@
         "text": "Add a festival",
         "fg": false,
         "bg": true
-      },
-      {
-        "kind": "active-state",
-        "tag": "button",
-        "cls": "seg-btn seg-btn-on",
-        "text": "All",
-        "fg": false,
-        "bg": true
       }
     ],
     "fonts": {
-      "Noto Sans Malayalam": 7,
-      "Instrument Sans Variable": 104
+      "Noto Sans Malayalam": 4,
+      "Instrument Sans Variable": 33
     },
-    "small": [],
+    "small": [
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Ambalappuzha",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Chengannur",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Cherthala",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk kmap-label--tinted",
+        "text": "Karthikappally",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Mavelikkara",
+        "fs": 12
+      }
+    ],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 3859
+      "scrollH": 1442
     },
     "th": 0,
     "kickerClasses": 0
@@ -1708,25 +1731,48 @@
         "text": "Add a festival",
         "fg": false,
         "bg": true
-      },
-      {
-        "kind": "active-state",
-        "tag": "button",
-        "cls": "seg-btn seg-btn-on",
-        "text": "All",
-        "fg": false,
-        "bg": true
       }
     ],
     "fonts": {
-      "Noto Sans Malayalam": 7,
-      "Instrument Sans Variable": 104
+      "Noto Sans Malayalam": 4,
+      "Instrument Sans Variable": 33
     },
-    "small": [],
+    "small": [
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Ambalappuzha",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Chengannur",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Cherthala",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk kmap-label--tinted",
+        "text": "Karthikappally",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Mavelikkara",
+        "fs": 12
+      }
+    ],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 3859
+      "scrollH": 1442
     },
     "th": 0,
     "kickerClasses": 0
@@ -1754,25 +1800,54 @@
         "text": "Add a festival",
         "fg": false,
         "bg": true
-      },
-      {
-        "kind": "active-state",
-        "tag": "button",
-        "cls": "seg-btn seg-btn-on",
-        "text": "All",
-        "fg": false,
-        "bg": true
       }
     ],
     "fonts": {
-      "Noto Sans Malayalam": 7,
-      "Instrument Sans Variable": 111
+      "Noto Sans Malayalam": 4,
+      "Instrument Sans Variable": 41
     },
-    "small": [],
+    "small": [
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Ambalappuzha",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Chengannur",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Cherthala",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk kmap-label--tinted",
+        "text": "Karthikappally",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Kuttanad",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Mavelikkara",
+        "fs": 12
+      }
+    ],
     "overflow": {
       "scrollW": 1440,
       "innerW": 1440,
-      "scrollH": 2243
+      "scrollH": 1114
     },
     "th": 0,
     "kickerClasses": 0
@@ -1800,25 +1875,54 @@
         "text": "Add a festival",
         "fg": false,
         "bg": true
-      },
-      {
-        "kind": "active-state",
-        "tag": "button",
-        "cls": "seg-btn seg-btn-on",
-        "text": "All",
-        "fg": false,
-        "bg": true
       }
     ],
     "fonts": {
-      "Noto Sans Malayalam": 7,
-      "Instrument Sans Variable": 111
+      "Noto Sans Malayalam": 4,
+      "Instrument Sans Variable": 41
     },
-    "small": [],
+    "small": [
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Ambalappuzha",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Chengannur",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Cherthala",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk kmap-label--tinted",
+        "text": "Karthikappally",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Kuttanad",
+        "fs": 12
+      },
+      {
+        "tag": "div",
+        "cls": "kmap-label kmap-label--taluk",
+        "text": "Mavelikkara",
+        "fs": 12
+      }
+    ],
     "overflow": {
       "scrollW": 1440,
       "innerW": 1440,
-      "scrollH": 2243
+      "scrollH": 1114
     },
     "th": 0,
     "kickerClasses": 0

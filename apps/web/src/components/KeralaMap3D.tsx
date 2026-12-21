@@ -16,6 +16,7 @@ interface MapCallbacks {
   onSelectDistrict: (slug: string | null) => void;
   onOpenTaluk: (id: number) => void;
   onOpenFestival: (slug: string) => void;
+  keepSelected?: boolean;
 }
 
 interface Props {
@@ -25,6 +26,8 @@ interface Props {
   onSelectDistrict: (slug: string | null) => void;
   onOpenTaluk: (id: number) => void;
   onOpenFestival: (slug: string) => void;
+  keepSelected?: boolean;
+  fitClose?: boolean;
   className?: string;
 }
 
@@ -183,6 +186,7 @@ interface MapWorld {
   setTaluks: (slug: string, features: TalukFeature[]) => void;
   zoom: (factor: number) => void;
   resetView: () => void;
+  recenter: () => void;
   destroy: () => void;
 }
 
@@ -314,6 +318,7 @@ function createWorld(
   getCallbacks: () => MapCallbacks,
   theme: 'light' | 'dark',
   lang: 'en' | 'ml',
+  fitClose: boolean,
 ): MapWorld | null {
   const pal = readScenePalette(host, theme);
   const tr = (en: string, ml: string) => (lang === 'ml' ? ml : en);
@@ -689,6 +694,21 @@ function createWorld(
     return Math.min(170, base * (isTallLayout() ? Math.max(1, 1.42 / Math.max(aspect, 0.4)) : 1));
   }
 
+  /** A single district on its own fills the frame, so fit its box to the viewport aspect. */
+  function closeDistance() {
+    const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(36 / 2));
+    const aspect = size.w / Math.max(1, size.h);
+    const zSpan = bounds.extZ * 0.9 + 1.4;
+    const xSpan = bounds.extX + 1.4;
+    const dz = zSpan / (2 * tanHalfFov * 0.86);
+    const dx = xSpan / (2 * tanHalfFov * Math.max(aspect, 0.45) * 0.86);
+    return THREE.MathUtils.clamp(Math.max(dz, dx), 18, 140);
+  }
+
+  function selectedDistance(d: DistrictObj) {
+    return fitClose ? closeDistance() : focusDistance(d.radius);
+  }
+
   function overviewPos() {
     return overviewTarget.clone().addScaledVector(viewDir(), overviewDistance());
   }
@@ -723,7 +743,7 @@ function createWorld(
       const d = districtsMap.get(slug);
       if (d) {
         const target = new THREE.Vector3(d.centerX, 1.1, d.centerZ);
-        const dist = focusDistance(d.radius);
+        const dist = selectedDistance(d);
         moveCamera(target.clone().addScaledVector(viewDir(), dist), target, animateCamera);
       }
     } else {
@@ -737,6 +757,11 @@ function createWorld(
     } else {
       moveCamera(overviewPos(), overviewTarget.clone(), true);
     }
+  }
+
+  function recenter() {
+    if (selectedSlug) setSelected(selectedSlug, true);
+    else moveCamera(overviewPos(), overviewTarget.clone(), true);
   }
 
   function zoom(factor: number) {
@@ -875,7 +900,7 @@ function createWorld(
     const hit = pickAt(ev.clientX, ev.clientY);
     const cbs = getCallbacks();
     if (!hit) {
-      if (selectedSlug) cbs.onSelectDistrict(null);
+      if (selectedSlug && !cbs.keepSelected) cbs.onSelectDistrict(null);
       return;
     }
     if (hit.kind === 'festival') {
@@ -896,7 +921,7 @@ function createWorld(
   };
 
   const onKeyDown = (ev: KeyboardEvent) => {
-    if (ev.key === 'Escape' && selectedSlug) getCallbacks().onSelectDistrict(null);
+    if (ev.key === 'Escape' && selectedSlug && !getCallbacks().keepSelected) getCallbacks().onSelectDistrict(null);
   };
 
   renderer.domElement.addEventListener('pointerdown', onPointerDown);
@@ -937,7 +962,7 @@ function createWorld(
     const d = initialSelected ? districtsMap.get(initialSelected) : null;
     if (d) {
       const target = new THREE.Vector3(d.centerX, 1.1, d.centerZ);
-      const dist = focusDistance(d.radius);
+      const dist = selectedDistance(d);
       moveCamera(target.clone().addScaledVector(viewDir(), dist), target, false);
     } else {
       moveCamera(overviewPos(), overviewTarget.clone(), false);
@@ -1065,7 +1090,7 @@ function createWorld(
     hideTip();
   }
 
-  return { setSelected, setUpcoming, setTaluks, zoom, resetView, destroy };
+  return { setSelected, setUpcoming, setTaluks, zoom, resetView, recenter, destroy };
 }
 
 // ---------------------------------------------------------------------------
@@ -1078,6 +1103,8 @@ export function KeralaMap3D({
   onSelectDistrict,
   onOpenTaluk,
   onOpenFestival,
+  keepSelected = false,
+  fitClose = false,
   className,
 }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -1086,8 +1113,8 @@ export function KeralaMap3D({
   const worldRef = useRef<MapWorld | null>(null);
   const { theme } = useTheme();
   const { lang, t } = useI18n();
-  const callbacksRef = useRef<MapCallbacks>({ onSelectDistrict, onOpenTaluk, onOpenFestival });
-  callbacksRef.current = { onSelectDistrict, onOpenTaluk, onOpenFestival };
+  const callbacksRef = useRef<MapCallbacks>({ onSelectDistrict, onOpenTaluk, onOpenFestival, keepSelected });
+  callbacksRef.current = { onSelectDistrict, onOpenTaluk, onOpenFestival, keepSelected };
   const selectedRef = useRef<string | null>(selectedSlug);
   selectedRef.current = selectedSlug;
   const upcomingRef = useRef<UpcomingItem[]>(upcoming);
@@ -1114,6 +1141,7 @@ export function KeralaMap3D({
       () => callbacksRef.current,
       theme,
       lang,
+      fitClose,
     );
     if (!world) {
       setWebglError(true);
@@ -1130,7 +1158,7 @@ export function KeralaMap3D({
       world.destroy();
       worldRef.current = null;
     };
-  }, [districts, theme, lang]);
+  }, [districts, theme, lang, fitClose]);
 
   useEffect(() => {
     worldRef.current?.setUpcoming(upcoming);
@@ -1223,8 +1251,8 @@ export function KeralaMap3D({
           <button
             type="button"
             onClick={() => {
-              if (selectedSlug) onSelectDistrict(null);
-              else worldRef.current?.resetView();
+              if (selectedSlug && !keepSelected) onSelectDistrict(null);
+              else worldRef.current?.recenter();
             }}
             className="kmap-ctrl border-t border-rule"
             aria-label={t('Reset view', 'വീക്ഷണം പുനഃസ്ഥാപിക്കുക')}
