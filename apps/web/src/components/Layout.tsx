@@ -92,30 +92,32 @@ export function Header() {
 export function Footer() {
   const { t } = useI18n();
   const linkCls = 'text-sm text-ink-600 no-underline transition-colors hover:text-ink-900 hover:underline';
+  // On phones the bottom nav already carries Map, Upcoming and Add, so the footer
+  // keeps only the links that live nowhere else on a small screen.
   const links = [
-    { to: '/', label: t('District map', 'ജില്ലാ മാപ്പ്') },
-    { to: '/upcoming', label: t('Upcoming', 'വരാനിരിക്കുന്നവ') },
-    { to: '/explore', label: t('Districts', 'ജില്ലകൾ') },
-    { to: '/calendar', label: t('Calendar', 'കലണ്ടർ') },
-    { to: '/contribute', label: t('Add a festival', 'ഉത്സവം ചേർക്കുക') },
-    { to: '/about', label: t('About the project', 'പ്രോജക്ടിനെക്കുറിച്ച്') },
-    { to: '/search', label: t('Search', 'തിരയുക') },
+    { to: '/', label: t('District map', 'ജില്ലാ മാപ്പ്'), className: 'hidden sm:inline' },
+    { to: '/upcoming', label: t('Upcoming', 'വരാനിരിക്കുന്നവ'), className: 'hidden sm:inline' },
+    { to: '/explore', label: t('Districts', 'ജില്ലകൾ'), className: '' },
+    { to: '/calendar', label: t('Calendar', 'കലണ്ടർ'), className: '' },
+    { to: '/contribute', label: t('Add a festival', 'ഉത്സവം ചേർക്കുക'), className: 'hidden sm:inline' },
+    { to: '/about', label: t('About the project', 'പ്രോജക്ടിനെക്കുറിച്ച്'), className: '' },
+    { to: '/search', label: t('Search', 'തിരയുക'), className: 'hidden lg:inline' },
   ];
   return (
     <footer className="border-t border-rule bg-paper">
-      <div className="container-x flex flex-col gap-5 py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+      <div className="container-x flex flex-col gap-4 py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <div className="flex flex-col gap-2">
           <Logo />
           <p className="max-w-md text-[13px] leading-snug text-ink-600">
             {t(
-              'Community festival dates from Kerala’s temples and churches. Every entry is read by a person before it goes live.',
-              'കേരളത്തിലെ ക്ഷേത്രങ്ങളുടെയും പള്ളികളുടെയും ഉത്സവ തീയതികൾ സമൂഹം പങ്കിടുന്നു. പ്രസിദ്ധീകരിക്കുന്നതിന് മുൻപ് ഓരോ എൻട്രിയും ഒരു വ്യക്തി പരിശോധിക്കുന്നു.',
+              'Temple and church festival dates, checked by hand before publishing.',
+              'കേരളത്തിലെ ക്ഷേത്ര-പള്ളി ഉത്സവ തീയതികൾ, പരിശോധിച്ചതിന് ശേഷം പ്രസിദ്ധീകരിക്കുന്നു.',
             )}
           </p>
         </div>
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Footer">
+        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2" aria-label="Footer">
           {links.map((item) => (
-            <Link key={item.to} to={item.to} className={linkCls}>
+            <Link key={item.to} to={item.to} className={clsx(linkCls, item.className)}>
               {item.label}
             </Link>
           ))}

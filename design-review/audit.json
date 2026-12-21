@@ -42,7 +42,7 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 60
+      "Source Serif 4 Variable": 56
     },
     "small": [
       {
@@ -91,7 +91,7 @@
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 2439
+      "scrollH": 2388
     },
     "th": 0,
     "kickerClasses": 0
@@ -139,7 +139,7 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 60
+      "Source Serif 4 Variable": 56
     },
     "small": [
       {
@@ -188,7 +188,7 @@
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 2439
+      "scrollH": 2388
     },
     "th": 0,
     "kickerClasses": 0
@@ -413,13 +413,13 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 17,
-      "Source Serif 4 Variable": 111
+      "Source Serif 4 Variable": 107
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 2875
+      "scrollH": 2825
     },
     "th": 0,
     "kickerClasses": 0
@@ -434,13 +434,13 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 17,
-      "Source Serif 4 Variable": 111
+      "Source Serif 4 Variable": 107
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 2875
+      "scrollH": 2825
     },
     "th": 0,
     "kickerClasses": 0
@@ -598,13 +598,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 53
+      "Source Serif 4 Variable": 49
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 1948
+      "scrollH": 1897
     },
     "th": 0,
     "kickerClasses": 0
@@ -636,13 +636,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 53
+      "Source Serif 4 Variable": 49
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 1948
+      "scrollH": 1897
     },
     "th": 0,
     "kickerClasses": 0
@@ -749,7 +749,7 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 111
+      "Source Serif 4 Variable": 107
     },
     "small": [
       {
@@ -798,7 +798,7 @@
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 1882
+      "scrollH": 1831
     },
     "th": 7,
     "kickerClasses": 0
@@ -813,7 +813,7 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 111
+      "Source Serif 4 Variable": 107
     },
     "small": [
       {
@@ -862,7 +862,7 @@
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 1882
+      "scrollH": 1831
     },
     "th": 7,
     "kickerClasses": 0
@@ -1039,13 +1039,13 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 42
+      "Source Serif 4 Variable": 38
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 1001
+      "scrollH": 950
     },
     "th": 0,
     "kickerClasses": 0
@@ -1060,13 +1060,13 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 42
+      "Source Serif 4 Variable": 38
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 1001
+      "scrollH": 950
     },
     "th": 0,
     "kickerClasses": 0
@@ -1166,13 +1166,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 59
+      "Source Serif 4 Variable": 55
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 2718
+      "scrollH": 2667
     },
     "th": 0,
     "kickerClasses": 0
@@ -1212,13 +1212,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 59
+      "Source Serif 4 Variable": 55
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 2718
+      "scrollH": 2667
     },
     "th": 0,
     "kickerClasses": 0
@@ -1334,13 +1334,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 67
+      "Source Serif 4 Variable": 63
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 4036
+      "scrollH": 3985
     },
     "th": 0,
     "kickerClasses": 0
@@ -1364,13 +1364,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 67
+      "Source Serif 4 Variable": 63
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 4036
+      "scrollH": 3985
     },
     "th": 0,
     "kickerClasses": 0
@@ -1461,13 +1461,13 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 81
+      "Source Serif 4 Variable": 77
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 5013
+      "scrollH": 4962
     },
     "th": 0,
     "kickerClasses": 0
@@ -1482,13 +1482,13 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 81
+      "Source Serif 4 Variable": 77
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 5013
+      "scrollH": 4962
     },
     "th": 0,
     "kickerClasses": 0
@@ -1563,13 +1563,13 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 68
+      "Source Serif 4 Variable": 64
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 4746
+      "scrollH": 4695
     },
     "th": 0,
     "kickerClasses": 0
@@ -1584,13 +1584,13 @@
     "accents": [],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 68
+      "Source Serif 4 Variable": 64
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 4746
+      "scrollH": 4695
     },
     "th": 0,
     "kickerClasses": 0
@@ -1682,13 +1682,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 7,
-      "Source Serif 4 Variable": 109
+      "Source Serif 4 Variable": 105
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 3959
+      "scrollH": 3908
     },
     "th": 0,
     "kickerClasses": 0
@@ -1720,13 +1720,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 7,
-      "Source Serif 4 Variable": 109
+      "Source Serif 4 Variable": 105
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 3959
+      "scrollH": 3908
     },
     "th": 0,
     "kickerClasses": 0
@@ -1850,13 +1850,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 6,
-      "Source Serif 4 Variable": 113
+      "Source Serif 4 Variable": 109
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 4408
+      "scrollH": 4358
     },
     "th": 0,
     "kickerClasses": 0
@@ -1888,13 +1888,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 6,
-      "Source Serif 4 Variable": 113
+      "Source Serif 4 Variable": 109
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 4408
+      "scrollH": 4358
     },
     "th": 0,
     "kickerClasses": 0
@@ -2025,13 +2025,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 44
+      "Source Serif 4 Variable": 40
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 1753
+      "scrollH": 1702
     },
     "th": 0,
     "kickerClasses": 0
@@ -2070,13 +2070,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 44
+      "Source Serif 4 Variable": 40
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 1753
+      "scrollH": 1702
     },
     "th": 0,
     "kickerClasses": 0
@@ -2213,13 +2213,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 4,
-      "Source Serif 4 Variable": 65
+      "Source Serif 4 Variable": 61
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 2377
+      "scrollH": 2327
     },
     "th": 0,
     "kickerClasses": 0
@@ -2250,13 +2250,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 4,
-      "Source Serif 4 Variable": 65
+      "Source Serif 4 Variable": 61
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 2377
+      "scrollH": 2327
     },
     "th": 0,
     "kickerClasses": 0
@@ -2370,7 +2370,7 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 19
+      "Source Serif 4 Variable": 15
     },
     "small": [],
     "overflow": {
@@ -2400,7 +2400,7 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Source Serif 4 Variable": 19
+      "Source Serif 4 Variable": 15
     },
     "small": [],
     "overflow": {
