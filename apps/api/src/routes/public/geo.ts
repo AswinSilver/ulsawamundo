@@ -176,7 +176,7 @@ export const geoRoutes: FastifyPluginAsync = async (fastify) => {
     };
   });
 
-  // Level 3 — a taluk: boundary, stats and every published institution inside it
+  // Level 3 — a taluk: boundary, stats and the published institutions that have at least one published festival
   fastify.get('/geo/taluks/:id', async (req, reply) => {
     const id = Number((req.params as { id: string }).id);
     if (!Number.isInteger(id) || id <= 0) throw new HttpError(400, 'Invalid taluk id', 'bad_request');
@@ -202,6 +202,7 @@ export const geoRoutes: FastifyPluginAsync = async (fastify) => {
          ORDER BY fe.start_date ASC LIMIT 1
        ) ne ON true
        WHERE i.taluk_id = $1 AND i.status = 'published'
+         AND EXISTS (SELECT 1 FROM festivals f WHERE f.institution_id = i.id AND f.status = 'published')
        ORDER BY i.name`,
       [id, today],
     );

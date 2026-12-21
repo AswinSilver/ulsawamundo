@@ -21,16 +21,19 @@ export default function TalukPage() {
 
   const td = taluk.data;
   const tp = td?.taluk.properties;
+  const all = taluk.data?.institutions ?? [];
+  const templeCount = all.filter((i) => i.type === 'temple').length;
+  const churchCount = all.filter((i) => i.type === 'church').length;
   const origin = window.location.origin;
   const talukDescription = tp && td
     ? tp.counts.festivals > 0
       ? tr(
-          `${tp.name} taluk, ${td.district.name} district, Kerala: ${tp.counts.institutions.toLocaleString('en-IN')} temples and churches, ${tp.counts.festivals} ulsavams and perunnals, upcoming dates and a map.`,
-          `${td.district.name} ജില്ലയിലെ ${tp.name} താലൂക്ക്, കേരളം: ${tp.counts.institutions.toLocaleString('en-IN')} ക്ഷേത്രങ്ങളും പള്ളികളും, ${tp.counts.festivals} ഉത്സവങ്ങളും പെരുന്നാളുകളും, വരാനിരിക്കുന്ന തീയതികളും മാപ്പും.`,
+          `${tp.name} taluk, ${td.district.name} district, Kerala: ${all.length.toLocaleString('en-IN')} place${all.length === 1 ? '' : 's'} with ${tp.counts.festivals} ulsavam${tp.counts.festivals === 1 ? '' : 's'} and perunnal${tp.counts.festivals === 1 ? '' : 's'}, with dates and a map.`,
+          `${td.district.name} ജില്ലയിലെ ${tp.name} താലൂക്ക്, കേരളം: ${all.length.toLocaleString('en-IN')} സ്ഥലങ്ങളിൽ ${tp.counts.festivals} ഉത്സവങ്ങളും പെരുന്നാളുകളും, വരാനിരിക്കുന്ന തീയതികളും മാപ്പും.`,
         )
       : tr(
-          `${tp.name} taluk, ${td.district.name} district, Kerala: ${tp.counts.institutions.toLocaleString('en-IN')} temples and churches on a map, with upcoming ulsavam and perunnal dates as they are published.`,
-          `${td.district.name} ജില്ലയിലെ ${tp.name} താലൂക്ക്, കേരളം: മാപ്പിൽ ${tp.counts.institutions.toLocaleString('en-IN')} ക്ഷേത്രങ്ങളും പള്ളികളും; പ്രസിദ്ധീകരിക്കുന്ന ഉത്സവ-പെരുന്നാൾ തീയതികൾ.`,
+          `${tp.name} taluk, ${td.district.name} district, Kerala: ulsavams and perunnals at temples and churches, with upcoming dates and a map as they are published.`,
+          `${td.district.name} ജില്ലയിലെ ${tp.name} താലൂക്ക്, കേരളം: ക്ഷേത്രങ്ങളിലെയും പള്ളികളിലെയും ഉത്സവങ്ങളും പെരുന്നാളുകളും; പ്രസിദ്ധീകരിക്കുന്ന തീയതികളും മാപ്പും.`,
         )
     : undefined;
   usePageMeta(
@@ -65,7 +68,6 @@ export default function TalukPage() {
         },
   );
 
-  const all = taluk.data?.institutions ?? [];
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return all.filter((i) => (type === 'all' || i.type === type) && (!q || i.name.toLowerCase().includes(q) || (i.name_local ?? '').toLowerCase().includes(q) || (i.address ?? '').toLowerCase().includes(q)));
@@ -106,8 +108,6 @@ export default function TalukPage() {
   if (!tp || !td) return null;
 
   const locale = lang === 'ml' ? 'ml-IN' : 'en-IN';
-  const templeCount = all.filter((i) => i.type === 'temple').length;
-  const churchCount = all.filter((i) => i.type === 'church').length;
 
   return (
     <div>
@@ -127,9 +127,14 @@ export default function TalukPage() {
                 {tr('district', 'ജില്ല')}
               </p>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
-                <span className="tnum font-medium text-ink-900">{tp.counts.institutions.toLocaleString(locale)}</span> {tr('places of worship', 'ആരാധനാലയങ്ങൾ')},{' '}
-                <span className="tnum font-medium text-ink-900">{tp.counts.temples.toLocaleString(locale)}</span> {tr('temples', 'ക്ഷേത്രങ്ങൾ')},{' '}
-                <span className="tnum font-medium text-ink-900">{tp.counts.churches.toLocaleString(locale)}</span> {tr('churches', 'പള്ളികൾ')}
+                <span className="tnum font-medium text-ink-900">{all.length.toLocaleString(locale)}</span>{' '}
+                {lang === 'ml'
+                  ? 'ഉത്സവമുള്ള സ്ഥലങ്ങൾ'
+                  : all.length === 1
+                    ? 'place with an ulsavam or perunnal'
+                    : 'places with ulsavams or perunnals'},{' '}
+                <span className="tnum font-medium text-ink-900">{templeCount.toLocaleString(locale)}</span> {tr(templeCount === 1 ? 'temple' : 'temples', 'ക്ഷേത്രങ്ങൾ')},{' '}
+                <span className="tnum font-medium text-ink-900">{churchCount.toLocaleString(locale)}</span> {tr(churchCount === 1 ? 'church' : 'churches', 'പള്ളികൾ')}
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2">
@@ -149,7 +154,7 @@ export default function TalukPage() {
               {tr(`Places in ${tp.name}`, `${tp.name} താലൂക്കിലെ സ്ഥലങ്ങൾ`)}
             </h2>
             <p className="mt-1 text-sm text-ink-500">
-              {tr('Search by name or address, or narrow the list by type.', 'പേര് അല്ലെങ്കിൽ വിലാസം അനുസരിച്ച് തിരയുക, അല്ലെങ്കിൽ തരം അനുസരിച്ച് ചുരുക്കുക.')}
+              {tr('Temples and churches in this taluk with an ulsavam or perunnal added.', 'ഈ താലൂക്കിൽ ഉത്സവമോ പെരുന്നാളോ ചേർത്ത ക്ഷേത്രങ്ങളും പള്ളികളും.')}
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -183,17 +188,27 @@ export default function TalukPage() {
           </div>
         </div>
 
-        <div className="mt-4 overflow-hidden bg-sunk">
-          {mapPlaces.length ? (
-            <ClusteredPlacesMap places={mapPlaces} height="clamp(380px, 56vh, 520px)" center={tp.centroid ? [tp.centroid[1], tp.centroid[0]] : undefined} />
-          ) : (
-            <div className="p-6">
-              <EmptyState title={tr('No places match', 'പൊരുത്തമുള്ള സ്ഥലങ്ങളില്ല')} body={tr('Adjust the search or type filter above.', 'മുകളിലെ തിരയലോ തരം ഫിൽട്ടറോ മാറ്റുക.')} />
-            </div>
-          )}
-        </div>
+        {all.length > 0 && (
+          <div className="mt-4 overflow-hidden bg-sunk">
+            {mapPlaces.length ? (
+              <ClusteredPlacesMap places={mapPlaces} height="clamp(380px, 56vh, 520px)" center={tp.centroid ? [tp.centroid[1], tp.centroid[0]] : undefined} />
+            ) : (
+              <div className="p-6">
+                <EmptyState title={tr('No places match', 'പൊരുത്തമുള്ള സ്ഥലങ്ങളില്ല')} body={tr('Adjust the search or type filter above.', 'മുകളിലെ തിരയലോ തരം ഫിൽട്ടറോ മാറ്റുക.')} />
+              </div>
+            )}
+          </div>
+        )}
 
-        {cards.length > 0 ? (
+        {all.length === 0 ? (
+          <div className="mt-8 border-t border-rule">
+            <EmptyState
+              title={tr('No ulsavams or perunnals added in this taluk yet', 'ഈ താലൂക്കിൽ ഇതുവരെ ഉത്സവങ്ങളോ പെരുന്നാളുകളോ ചേർത്തിട്ടില്ല')}
+              body={tr('Temples and churches appear here once an ulsavam or perunnal is added for them. If one is missing, you can add it.', 'ഒരു ക്ഷേത്രത്തിനോ പള്ളിക്കോ ഉത്സവമോ പെരുന്നാളോ ചേർത്താൽ അത് ഇവിടെ കാണാം. വിട്ടുപോയതുണ്ടെങ്കിൽ നിങ്ങൾക്കത് ചേർക്കാം.')}
+              action={<Link to="/contribute" className="btn-primary btn-sm no-underline">{tr('Add a festival', 'ഉത്സവം ചേർക്കുക')}</Link>}
+            />
+          </div>
+        ) : cards.length > 0 ? (
           <>
             <div className="mt-8 grid gap-x-10 border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
               {cards.map((i) => <InstitutionCard key={i.id} item={i} />)}
