@@ -67,7 +67,7 @@ async function main() {
   const taluk = r.json.taluks.find((t) => t.district_id === r.json.districts.find((d) => d.slug === 'thrissur')?.id);
 
   r = await req('GET', `/api/v1/geo/taluks/${taluk.id}`);
-  check('taluk detail + next_edition shape', r.status === 200 && Array.isArray(r.json?.institutions) && r.json.institutions.every((i) => !i.next_edition || (i.next_edition.id && i.next_edition.year && i.next_edition.start_date)), r.json?.institutions?.find((i) => i.next_edition)?.next_edition);
+  check('taluk detail lists only places with a festival + next_edition shape', r.status === 200 && Array.isArray(r.json?.institutions) && r.json.institutions.every((i) => i.festival_count >= 1) && r.json.institutions.every((i) => !i.next_edition || (i.next_edition.id && i.next_edition.year && i.next_edition.start_date)), r.json?.institutions?.find((i) => i.next_edition)?.next_edition);
 
   r = await req('GET', '/api/v1/institutions?district=thrissur&limit=3');
   check('institutions list', r.status === 200 && r.json?.total > 1000 && r.json.items.length === 3, { total: r.json?.total });

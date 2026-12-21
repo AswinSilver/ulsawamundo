@@ -1840,14 +1840,6 @@
         "bg": true
       },
       {
-        "kind": "active-state",
-        "tag": "button",
-        "cls": "seg-btn seg-btn-on",
-        "text": "All 0",
-        "fg": false,
-        "bg": true
-      },
-      {
         "kind": "primary-button",
         "tag": "a",
         "cls": "btn-primary btn-sm no-underline",
@@ -1858,13 +1850,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 30
+      "Instrument Sans Variable": 29
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 1027
+      "scrollH": 1246
     },
     "th": 0,
     "kickerClasses": 0
@@ -1886,14 +1878,6 @@
         "bg": true
       },
       {
-        "kind": "active-state",
-        "tag": "button",
-        "cls": "seg-btn seg-btn-on",
-        "text": "All 0",
-        "fg": false,
-        "bg": true
-      },
-      {
         "kind": "primary-button",
         "tag": "a",
         "cls": "btn-primary btn-sm no-underline",
@@ -1904,13 +1888,13 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 30
+      "Instrument Sans Variable": 29
     },
     "small": [],
     "overflow": {
       "scrollW": 390,
       "innerW": 390,
-      "scrollH": 1027
+      "scrollH": 1246
     },
     "th": 0,
     "kickerClasses": 0
@@ -1940,14 +1924,6 @@
         "bg": true
       },
       {
-        "kind": "active-state",
-        "tag": "button",
-        "cls": "seg-btn seg-btn-on",
-        "text": "All 0",
-        "fg": false,
-        "bg": true
-      },
-      {
         "kind": "primary-button",
         "tag": "a",
         "cls": "btn-primary btn-sm no-underline",
@@ -1958,7 +1934,7 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 37
+      "Instrument Sans Variable": 36
     },
     "small": [],
     "overflow": {
@@ -1994,14 +1970,6 @@
         "bg": true
       },
       {
-        "kind": "active-state",
-        "tag": "button",
-        "cls": "seg-btn seg-btn-on",
-        "text": "All 0",
-        "fg": false,
-        "bg": true
-      },
-      {
         "kind": "primary-button",
         "tag": "a",
         "cls": "btn-primary btn-sm no-underline",
@@ -2012,7 +1980,7 @@
     ],
     "fonts": {
       "Noto Sans Malayalam": 3,
-      "Instrument Sans Variable": 37
+      "Instrument Sans Variable": 36
     },
     "small": [],
     "overflow": {

@@ -148,90 +148,116 @@ export default function TalukPage() {
       </section>
 
       <div className="container-x py-8 sm:py-10">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2 className="font-display text-[28px] font-semibold leading-tight text-ink-900">
-              {tr(`Places in ${tp.name}`, `${tp.name} താലൂക്കിലെ സ്ഥലങ്ങൾ`)}
-            </h2>
-            <p className="mt-1 text-sm text-ink-500">
-              {tr('Temples and churches in this taluk with an ulsavam or perunnal added.', 'ഈ താലൂക്കിൽ ഉത്സവമോ പെരുന്നാളോ ചേർത്ത ക്ഷേത്രങ്ങളും പള്ളികളും.')}
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <label className="relative block w-full sm:w-64">
-              <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-500" aria-hidden />
-              <input
-                value={query}
-                onChange={(e) => { setQuery(e.target.value); setLimit(36); }}
-                placeholder={tr('Search by name or address', 'പേര് അല്ലെങ്കിൽ വിലാസം അനുസരിച്ച് തിരയുക')}
-                className="input py-2 pl-9 text-[15px]"
-                aria-label={tr('Search institutions in this taluk', 'ഈ താലൂക്കിലെ സ്ഥാപനങ്ങൾ തിരയുക')}
-              />
-            </label>
-            <div className="seg" role="group" aria-label={tr('Filter by place type', 'തരം അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക')}>
-              {(['all', 'temple', 'church'] as const).map((o) => (
-                <button
-                  key={o}
-                  type="button"
-                  onClick={() => { setType(o); setLimit(36); }}
-                  className={clsx('seg-btn', type === o && 'seg-btn-on')}
-                  aria-pressed={type === o}
-                >
-                  {o === 'all'
-                    ? `${tr('All', 'എല്ലാം')} ${all.length}`
-                    : o === 'temple'
-                      ? `${tr('Temples', 'ക്ഷേത്രങ്ങൾ')} ${templeCount}`
-                      : `${tr('Churches', 'പള്ളികൾ')} ${churchCount}`}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {all.length > 0 && (
-          <div className="mt-4 overflow-hidden bg-sunk">
-            {mapPlaces.length ? (
-              <ClusteredPlacesMap places={mapPlaces} height="clamp(380px, 56vh, 520px)" center={tp.centroid ? [tp.centroid[1], tp.centroid[0]] : undefined} />
-            ) : (
-              <div className="p-6">
-                <EmptyState title={tr('No places match', 'പൊരുത്തമുള്ള സ്ഥലങ്ങളില്ല')} body={tr('Adjust the search or type filter above.', 'മുകളിലെ തിരയലോ തരം ഫിൽട്ടറോ മാറ്റുക.')} />
-              </div>
-            )}
-          </div>
-        )}
-
         {all.length === 0 ? (
-          <div className="mt-8 border-t border-rule">
-            <EmptyState
-              title={tr('No ulsavams or perunnals added in this taluk yet', 'ഈ താലൂക്കിൽ ഇതുവരെ ഉത്സവങ്ങളോ പെരുന്നാളുകളോ ചേർത്തിട്ടില്ല')}
-              body={tr('Temples and churches appear here once an ulsavam or perunnal is added for them. If one is missing, you can add it.', 'ഒരു ക്ഷേത്രത്തിനോ പള്ളിക്കോ ഉത്സവമോ പെരുന്നാളോ ചേർത്താൽ അത് ഇവിടെ കാണാം. വിട്ടുപോയതുണ്ടെങ്കിൽ നിങ്ങൾക്കത് ചേർക്കാം.')}
-              action={<Link to="/contribute" className="btn-primary btn-sm no-underline">{tr('Add a festival', 'ഉത്സവം ചേർക്കുക')}</Link>}
-            />
-          </div>
-        ) : cards.length > 0 ? (
-          <>
-            <div className="mt-8 grid gap-x-10 border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
-              {cards.map((i) => <InstitutionCard key={i.id} item={i} />)}
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
+            <div className="overflow-hidden bg-sunk">
+              <ClusteredPlacesMap
+                places={[]}
+                boundary={td.taluk.geometry}
+                ariaLabel={tr(`Map of ${tp.name} taluk`, `${tp.name} താലൂക്കിന്റെ മാപ്പ്`)}
+                height="clamp(380px, 56vh, 520px)"
+                center={tp.centroid ? [tp.centroid[1], tp.centroid[0]] : undefined}
+              />
             </div>
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-500">
-              <span>
-                {lang === 'ml'
-                  ? `${filtered.length} സ്ഥലങ്ങളിൽ ${cards.length} എണ്ണം കാണിക്കുന്നു${query ? `, “${query}” എന്നതിന് യോജിക്കുന്നവ` : ''}.`
-                  : `Showing ${cards.length} of ${filtered.length} place${filtered.length === 1 ? '' : 's'}${query ? ` matching “${query}”` : ''}.`}
-              </span>
-              {limit < filtered.length && (
-                <button type="button" onClick={() => setLimit((n) => n + 48)} className="btn-outline btn-sm">{tr('Show more', 'കൂടുതൽ കാണിക്കുക')}</button>
+            <div className="flex flex-col items-start justify-center gap-4">
+              <h2 className="font-display text-[24px] font-semibold leading-snug text-ink-900">
+                {tr('No ulsavams or perunnals added in this taluk yet', 'ഈ താലൂക്കിൽ ഇതുവരെ ഉത്സവങ്ങളോ പെരുന്നാളുകളോ ചേർത്തിട്ടില്ല')}
+              </h2>
+              <p className="text-sm leading-relaxed text-ink-600">
+                {tr(
+                  'Temples and churches appear on this map once an ulsavam or perunnal is added for them.',
+                  'ഒരു ക്ഷേത്രത്തിനോ പള്ളിക്കോ ഉത്സവമോ പെരുന്നാളോ ചേർത്താൽ അത് ഈ മാപ്പിൽ കാണാം.',
+                )}
+              </p>
+              <Link to="/contribute" className="btn-primary btn-sm no-underline">
+                {tr('Add a festival', 'ഉത്സവം ചേർക്കുക')}
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <h2 className="font-display text-[28px] font-semibold leading-tight text-ink-900">
+                  {tr(`Places in ${tp.name}`, `${tp.name} താലൂക്കിലെ സ്ഥലങ്ങൾ`)}
+                </h2>
+                <p className="mt-1 text-sm text-ink-500">
+                  {tr('Temples and churches in this taluk with an ulsavam or perunnal added.', 'ഈ താലൂക്കിൽ ഉത്സവമോ പെരുന്നാളോ ചേർത്ത ക്ഷേത്രങ്ങളും പള്ളികളും.')}
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <label className="relative block w-full sm:w-64">
+                  <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-500" aria-hidden />
+                  <input
+                    value={query}
+                    onChange={(e) => { setQuery(e.target.value); setLimit(36); }}
+                    placeholder={tr('Search by name or address', 'പേര് അല്ലെങ്കിൽ വിലാസം അനുസരിച്ച് തിരയുക')}
+                    className="input py-2 pl-9 text-[15px]"
+                    aria-label={tr('Search institutions in this taluk', 'ഈ താലൂക്കിലെ സ്ഥാപനങ്ങൾ തിരയുക')}
+                  />
+                </label>
+                <div className="seg" role="group" aria-label={tr('Filter by place type', 'തരം അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക')}>
+                  {(['all', 'temple', 'church'] as const).map((o) => (
+                    <button
+                      key={o}
+                      type="button"
+                      onClick={() => { setType(o); setLimit(36); }}
+                      className={clsx('seg-btn', type === o && 'seg-btn-on')}
+                      aria-pressed={type === o}
+                    >
+                      {o === 'all'
+                        ? `${tr('All', 'എല്ലാം')} ${all.length}`
+                        : o === 'temple'
+                          ? `${tr('Temples', 'ക്ഷേത്രങ്ങൾ')} ${templeCount}`
+                          : `${tr('Churches', 'പള്ളികൾ')} ${churchCount}`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 overflow-hidden bg-sunk">
+              {mapPlaces.length ? (
+                <ClusteredPlacesMap
+                  places={mapPlaces}
+                  boundary={td.taluk.geometry}
+                  ariaLabel={tr(`Map of ${tp.name} taluk`, `${tp.name} താലൂക്കിന്റെ മാപ്പ്`)}
+                  height="clamp(380px, 56vh, 520px)"
+                  center={tp.centroid ? [tp.centroid[1], tp.centroid[0]] : undefined}
+                />
+              ) : (
+                <div className="p-6">
+                  <EmptyState title={tr('No places match', 'പൊരുത്തമുള്ള സ്ഥലങ്ങളില്ല')} body={tr('Adjust the search or type filter above.', 'മുകളിലെ തിരയലോ തരം ഫിൽട്ടറോ മാറ്റുക.')} />
+                </div>
               )}
             </div>
+
+            {cards.length > 0 ? (
+              <>
+                <div className="mt-8 grid gap-x-10 border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
+                  {cards.map((i) => <InstitutionCard key={i.id} item={i} />)}
+                </div>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-500">
+                  <span>
+                    {lang === 'ml'
+                      ? `${filtered.length} സ്ഥലങ്ങളിൽ ${cards.length} എണ്ണം കാണിക്കുന്നു${query ? `, “${query}” എന്നതിന് യോജിക്കുന്നവ` : ''}.`
+                      : `Showing ${cards.length} of ${filtered.length} place${filtered.length === 1 ? '' : 's'}${query ? ` matching “${query}”` : ''}.`}
+                  </span>
+                  {limit < filtered.length && (
+                    <button type="button" onClick={() => setLimit((n) => n + 48)} className="btn-outline btn-sm">{tr('Show more', 'കൂടുതൽ കാണിക്കുക')}</button>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="mt-8 border-t border-rule">
+                <EmptyState
+                  title={tr('No place matches those filters', 'ആ ഫിൽട്ടറുകൾക്ക് യോജിക്കുന്ന സ്ഥലമില്ല')}
+                  body={tr('Try clearing the search. If an ulsavam is missing from this taluk, you can add it.', 'തിരയൽ മായ്ക്കുക. ഈ താലൂക്കിൽ നിന്ന് ഒരു ഉത്സവം വിട്ടുപോയിട്ടുണ്ടെങ്കിൽ നിങ്ങൾക്കത് ചേർക്കാം.')}
+                  action={<Link to="/contribute" className="btn-primary btn-sm no-underline">{tr('Add a festival', 'ഉത്സവം ചേർക്കുക')}</Link>}
+                />
+              </div>
+            )}
           </>
-        ) : (
-          <div className="mt-8 border-t border-rule">
-            <EmptyState
-              title={tr('No place matches those filters', 'ആ ഫിൽട്ടറുകൾക്ക് യോജിക്കുന്ന സ്ഥലമില്ല')}
-              body={tr('Try clearing the search. If an ulsavam is missing from this taluk, you can add it.', 'തിരയൽ മായ്ക്കുക. ഈ താലൂക്കിൽ നിന്ന് ഒരു ഉത്സവം വിട്ടുപോയിട്ടുണ്ടെങ്കിൽ നിങ്ങൾക്കത് ചേർക്കാം.')}
-              action={<Link to="/contribute" className="btn-primary btn-sm no-underline">{tr('Add a festival', 'ഉത്സവം ചേർക്കുക')}</Link>}
-            />
-          </div>
         )}
       </div>
     </div>

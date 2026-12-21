@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react';
 import clsx from 'clsx';
 import { useI18n } from '@/lib/i18n';
 import { KERALA_CENTER, createLeafletMap } from '@/lib/mapConfig';
+import { tokenColor } from '@/lib/tokens';
+import { useTheme } from '@/lib/theme';
 
 export interface MapPlace {
   id: string;
@@ -55,7 +57,18 @@ function popupNode(place: MapPlace, t: MapT = (en) => en): HTMLElement {
   return wrap;
 }
 
-/** Leaflet map with clustered institution pins. */
+function boundaryStyle(el: HTMLElement): L.PathOptions {
+  return {
+    color: tokenColor('--scene-taluk-edge', el),
+    weight: 1.6,
+    opacity: 0.72,
+    fillColor: tokenColor('--scene-rest-top', el),
+    fillOpacity: 0.34,
+    interactive: false,
+  };
+}
+
+/** Leaflet map with clustered institution pins and an optional taluk boundary under them. */
 export function ClusteredPlacesMap({
   places,
   className,
@@ -65,6 +78,8 @@ export function ClusteredPlacesMap({
   center = KERALA_CENTER,
   activeSlug,
   onSelect,
+  boundary = null,
+  ariaLabel,
 }: {
   places: MapPlace[];
   className?: string;
@@ -74,13 +89,17 @@ export function ClusteredPlacesMap({
   center?: [number, number];
   activeSlug?: string | null;
   onSelect?: (place: MapPlace) => void;
+  boundary?: GeoJSON.GeoJsonObject | null;
+  ariaLabel?: string;
 }) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const clusterRef = useRef<L.MarkerClusterGroup | null>(null);
+  const boundaryRef = useRef<L.GeoJSON | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
   const { t } = useI18n();
+  const { theme } = useTheme();
   const tRef = useRef(t);
   tRef.current = t;
   const centerLat = center[0];
@@ -91,6 +110,11 @@ export function ClusteredPlacesMap({
     if (!elRef.current) return;
     const map = createLeafletMap(elRef.current, [centerLat, centerLng], zoom);
     mapRef.current = map;
+    const boundaryLayer = L.geoJSON(undefined, {
+      style: () => boundaryStyle(elRef.current as HTMLElement),
+      interactive: false,
+    }).addTo(map);
+    boundaryRef.current = boundaryLayer;
     const cluster = L.markerClusterGroup({
       showCoverageOnHover: false,
       maxClusterRadius: 52,
@@ -112,9 +136,33 @@ export function ClusteredPlacesMap({
       map.remove();
       mapRef.current = null;
       clusterRef.current = null;
+      boundaryRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // draw the taluk boundary under the pins; frame the boundary when there are no pins
+  useEffect(() => {
+    const map = mapRef.current;
+    const layer = boundaryRef.current;
+    const el = elRef.current;
+    if (!map || !layer || !el) return;
+    layer.clearLayers();
+    if (boundary) {
+      layer.addData(boundary);
+      layer.setStyle(() => boundaryStyle(el));
+    }
+    const hasPlaces = places.some((p) => Number.isFinite(p.latitude) && Number.isFinite(p.longitude));
+    if (!hasPlaces) {
+      const bounds = layer.getBounds();
+      if (bounds.isValid()) {
+        requestAnimationFrame(() => {
+          map.invalidateSize();
+          map.fitBounds(bounds.pad(0.06), { maxZoom: 12, animate: false });
+        });
+      }
+    }
+  }, [boundary, theme, places]);
 
   // sync markers
   useEffect(() => {
@@ -137,7 +185,9 @@ export function ClusteredPlacesMap({
       const bounds = L.latLngBounds(valid.map((p) => [p.latitude, p.longitude] as [number, number]));
       map.fitBounds(bounds.pad(0.18), { maxZoom: 12, animate: false });
     } else if (fit && zoom) {
-      map.setView([centerLat, centerLng], zoom, { animate: false });
+      // With a boundary drawn, that layer already framed the taluk.
+      const boundaryBounds = boundaryRef.current?.getBounds();
+      if (!boundaryBounds || !boundaryBounds.isValid()) map.setView([centerLat, centerLng], zoom, { animate: false });
     }
   }, [places, activeSlug, fit, zoom, centerLat, centerLng]);
 
@@ -147,7 +197,7 @@ export function ClusteredPlacesMap({
       className={clsx('z-0 w-full overflow-hidden bg-sunk', className)}
       style={height !== undefined ? { height } : undefined}
       role="application"
-      aria-label={t('Map of places of worship', 'ആരാധനാലയങ്ങളുടെ മാപ്പ്')}
+      aria-label={ariaLabel ?? t('Map of places of worship', 'ആരാധനാലയങ്ങളുടെ മാപ്പ്')}
     />
   );
 }
