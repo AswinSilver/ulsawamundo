@@ -4,7 +4,52 @@ import { S3Client, PutObjectCommand, GetObjectCommand, CopyObjectCommand, Delete
 import { config } from '../config.js';
 import { HttpError } from './core.js';
 
-export type StorageDriver = 'local' | 's3';
+export type StorageDriver = 'local' | 's3' | 'supabase';
+
+// ---------------------------------------------------------------------------
+// Supabase Storage driver: uses the Storage REST API with the server-only
+// secret key, so no S3 access key pair has to be generated.
+// ---------------------------------------------------------------------------
+function supabaseUrl(pathname: string): string {
+  return `${config.storage.supabase.url}/storage/v1${pathname}`;
+}
+function supabaseHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  const key = config.storage.supabase.secretKey;
+  return { apikey: key, Authorization: `Bearer ${key}`, ...extra };
+}
+function encodeKey(key: string): string {
+  return key.split('/').map(encodeURIComponent).join('/');
+}
+function supabaseBucket(): string {
+  return encodeURIComponent(config.storage.supabase.bucket);
+}
+function supabaseObjectUrl(key: string): string {
+  return supabaseUrl(`/object/${supabaseBucket()}/${encodeKey(key)}`);
+}
+async function supabaseFailure(res: Response, action: string): Promise<Error> {
+  let detail = '';
+  try {
+    detail = (await res.text()).slice(0, 300);
+  } catch {
+    /* ignore */
+  }
+  return new Error(`Supabase storage ${action} failed (${res.status}): ${detail}`);
+}
+async function supabaseList(prefix: string, out: string[] = []): Promise<string[]> {
+  const res = await fetch(supabaseUrl(`/object/list/${supabaseBucket()}`), {
+    method: 'POST',
+    headers: supabaseHeaders({ 'Content-Type': 'application/json' }),
+    body: JSON.stringify({ prefix, limit: 1000, offset: 0, sortBy: { column: 'name', order: 'asc' } }),
+  });
+  if (!res.ok) throw await supabaseFailure(res, `list ${prefix}`);
+  const rows = (await res.json()) as Array<{ name: string; id: string | null }>;
+  for (const row of rows) {
+    const key = prefix ? `${prefix}/${row.name}` : row.name;
+    if (row.id === null) await supabaseList(key, out);
+    else out.push(key);
+  }
+  return out;
+}
 
 let s3: S3Client | null = null;
 function s3Client(): S3Client {
@@ -35,6 +80,19 @@ function localPath(key: string): string {
 }
 
 export async function putObject(key: string, body: Buffer, contentType: string): Promise<void> {
+  if (config.storage.driver === 'supabase') {
+    const res = await fetch(supabaseObjectUrl(key), {
+      method: 'POST',
+      headers: supabaseHeaders({
+        'Content-Type': contentType,
+        'x-upsert': 'true',
+        'cache-control': key.startsWith('staging/') ? 'no-store' : 'public, max-age=31536000, immutable',
+      }),
+      body: new Uint8Array(body),
+    });
+    if (!res.ok) throw await supabaseFailure(res, `upload ${key}`);
+    return;
+  }
   if (config.storage.driver === 's3') {
     await s3Client().send(new PutObjectCommand({
       Bucket: config.storage.s3.bucket,
@@ -53,6 +111,14 @@ export async function putObject(key: string, body: Buffer, contentType: string):
 /** Read an object's bytes (used for admin-only previews of staged uploads or serving S3 media). */
 export async function getObjectBuffer(key: string): Promise<{ body: Buffer; contentType: string } | null> {
   try {
+    if (config.storage.driver === 'supabase') {
+      const res = await fetch(supabaseObjectUrl(key), { headers: supabaseHeaders() });
+      if (!res.ok) return null;
+      return {
+        body: Buffer.from(await res.arrayBuffer()),
+        contentType: res.headers.get('content-type') ?? 'application/octet-stream',
+      };
+    }
     if (config.storage.driver === 's3') {
       const res = await s3Client().send(new GetObjectCommand({ Bucket: config.storage.s3.bucket, Key: key }));
       const bytes = await res.Body?.transformToByteArray();
@@ -68,6 +134,16 @@ export async function getObjectBuffer(key: string): Promise<{ body: Buffer; cont
 }
 
 export async function copyObject(fromKey: string, toKey: string): Promise<void> {
+  if (config.storage.driver === 'supabase') {
+    const bucket = config.storage.supabase.bucket;
+    const res = await fetch(supabaseUrl('/object/copy'), {
+      method: 'POST',
+      headers: supabaseHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ bucketId: bucket, sourceKey: fromKey, destinationBucket: bucket, destinationKey: toKey }),
+    });
+    if (!res.ok) throw await supabaseFailure(res, `copy ${fromKey}`);
+    return;
+  }
   if (config.storage.driver === 's3') {
     const bucket = config.storage.s3.bucket;
     await s3Client().send(new CopyObjectCommand({
@@ -88,6 +164,11 @@ export async function copyObject(fromKey: string, toKey: string): Promise<void> 
 
 export async function deleteObject(key: string): Promise<void> {
   try {
+    if (config.storage.driver === 'supabase') {
+      const res = await fetch(supabaseObjectUrl(key), { method: 'DELETE', headers: supabaseHeaders() });
+      if (!res.ok && res.status !== 404) throw await supabaseFailure(res, `delete ${key}`);
+      return;
+    }
     if (config.storage.driver === 's3') {
       await s3Client().send(new DeleteObjectCommand({ Bucket: config.storage.s3.bucket, Key: key }));
       return;
@@ -101,6 +182,20 @@ export async function deleteObject(key: string): Promise<void> {
 export async function deleteKeys(keys: string[]): Promise<void> {
   const unique = [...new Set(keys.filter(Boolean))];
   if (!unique.length) return;
+  if (config.storage.driver === 'supabase') {
+    for (let i = 0; i < unique.length; i += 500) {
+      const batch = unique.slice(i, i + 500);
+      const res = await fetch(supabaseUrl(`/object/${supabaseBucket()}`), {
+        method: 'DELETE',
+        headers: supabaseHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ prefixes: batch }),
+      });
+      if (!res.ok) {
+        for (const k of batch) await deleteObject(k);
+      }
+    }
+    return;
+  }
   if (config.storage.driver === 's3') {
     for (let i = 0; i < unique.length; i += 900) {
       const batch = unique.slice(i, i + 900);
@@ -116,6 +211,11 @@ export async function deleteKeys(keys: string[]): Promise<void> {
 
 export async function deletePrefix(prefix: string): Promise<void> {
   try {
+    if (config.storage.driver === 'supabase') {
+      const keys = await supabaseList(prefix.replace(/\/+$/, ''));
+      await deleteKeys(keys);
+      return;
+    }
     if (config.storage.driver === 's3') {
       const listed = await s3Client().send(new ListObjectsV2Command({ Bucket: config.storage.s3.bucket, Prefix: prefix }));
       const keys = (listed.Contents || []).map((c) => c.Key!).filter(Boolean);

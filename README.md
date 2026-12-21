@@ -83,7 +83,7 @@ ulsavam-kerala/
 * **Frontend:** React 18, TypeScript, Vite 5, Tailwind CSS, Three.js + `@react-three/fiber` + `@react-three/drei` (home and district 3D map), Leaflet + `leaflet.markercluster` (taluk, institution and festival maps), Framer Motion, Zustand, Recharts (admin charts), `@simplewebauthn/browser`. Instrument Sans and Noto Sans Malayalam are self-hosted via Fontsource.
 * **Backend:** Node.js 20+, TypeScript (ESM), Fastify 5, Zod, `pg`, PostGIS, `sharp` (WebP re-encoding, EXIF/GPS stripping).
 * **Security:** `@node-rs/argon2` (argon2id), `otplib` (TOTP), `@simplewebauthn/server` (passkeys), `@fastify/helmet`, `@fastify/rate-limit`, `@fastify/cookie`.
-* **Storage:** local disk by default; S3-compatible object storage (`@aws-sdk/client-s3`) for production.
+* **Storage:** local disk by default; S3-compatible object storage (`@aws-sdk/client-s3`) or Supabase Storage (Storage REST API with a server-only secret key) for production.
 
 ---
 
@@ -234,9 +234,10 @@ All submissions are stored in separate pending tables (`community_submissions`, 
 | `WEBAUTHN_RP_ID`, `WEBAUTHN_RP_NAME`, `WEBAUTHN_ORIGINS` | Passkey relying-party configuration |
 | `IP_HASH_SALT` | 48-hex-char salt for IP hashing |
 | `APP_ENCRYPTION_KEY` | Base64 32-byte key encrypting TOTP secrets |
-| `STORAGE_DRIVER` | `local` or `s3` |
+| `STORAGE_DRIVER` | `local`, `s3` or `supabase` |
 | `STORAGE_DIR`, `MEDIA_BASE_URL` | Local storage root (relative to `apps/api`) and public media prefix |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | S3-compatible object storage settings |
+| `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_BUCKET` | Supabase Storage settings when `STORAGE_DRIVER=supabase` (public bucket, default `ulsavam-media`; `MEDIA_BASE_URL` is then `https://<ref>.supabase.co/storage/v1/object/public/<bucket>`) |
 | `ADMIN_COOKIE_SECURE`, `ADMIN_SESSION_TTL_HOURS`, `ADMIN_SESSION_IDLE_MINUTES`, `ADMIN_MAX_FAILED_LOGINS`, `ADMIN_LOCKOUT_MINUTES` | Session cookie flag, idle/absolute session expiry and lockout policy |
 | `ADMIN_ALLOWED_CIDRS` | Optional comma-separated IP/CIDR allow-list for the owner panel |
 | `LOG_LEVEL` | Pino log level outside production (default `warn`) |
@@ -260,7 +261,7 @@ All submissions are stored in separate pending tables (`community_submissions`, 
 ```powershell
 npm run typecheck        # API + web TypeScript checks
 npm run build            # production builds for API and web
-npm run test:smoke       # end-to-end API smoke test (100 checks)
+npm run test:smoke       # end-to-end API smoke test (102 checks)
 ```
 
 `tests/smoke.mjs` runs against a live API (`API_BASE`, default `http://127.0.0.1:8787`) and the database (`DATABASE_URL`). It drives the real owner account (`SMOKE_ADMIN_USER`, `SMOKE_ADMIN_PASSWORD`, `SMOKE_TOTP_SECRET`; defaults match the local dev owner created for this repository), so it resets that owner's lockout/replay state before signing in, expects a freshly seeded dataset (14,864 institutions, 7 curated festivals with 10 editions), and cleans up its temporary `E2E Test…` records. It leaves audit-log entries. Do not run it against production data.

@@ -71,6 +71,11 @@ export const config = {
       secretAccessKey: optional('S3_SECRET_ACCESS_KEY', ''),
       forcePathStyle: optional('S3_FORCE_PATH_STYLE', 'true') === 'true',
     },
+    supabase: {
+      url: optional('SUPABASE_URL', '').replace(/\/+$/, ''),
+      secretKey: optional('SUPABASE_SECRET_KEY', ''),
+      bucket: optional('SUPABASE_BUCKET', 'ulsavam-media'),
+    },
   },
   webauthn: {
     rpID: optional('WEBAUTHN_RP_ID', 'localhost'),
@@ -114,6 +119,11 @@ export function assertProductionSafety(): void {
   if (!config.publicOrigin.startsWith('https://')) problems.push('PUBLIC_ORIGIN must be an https:// URL in production');
   if (config.trustProxy === true) problems.push('TRUST_PROXY must not be true in production (use loopback or explicit proxy IPs/CIDRs)');
   if (config.storage.driver === 's3' && !config.storage.s3.bucket) problems.push('S3_BUCKET is required when STORAGE_DRIVER=s3');
+  if (config.storage.driver === 'supabase') {
+    if (!config.storage.supabase.url.startsWith('https://')) problems.push('SUPABASE_URL must be an https:// URL when STORAGE_DRIVER=supabase');
+    if (!config.storage.supabase.secretKey) problems.push('SUPABASE_SECRET_KEY is required when STORAGE_DRIVER=supabase');
+    if (!config.storage.supabase.bucket) problems.push('SUPABASE_BUCKET is required when STORAGE_DRIVER=supabase');
+  }
   if (config.ipHashSalt.length < 32 || config.ipHashSalt === DEV_IP_HASH_SALT) problems.push('IP_HASH_SALT must be a fresh random value of at least 32 characters');
   if (config.encryptionKey === DEV_ENCRYPTION_KEY || encryptionKeyBytes(config.encryptionKey).length !== 32) {
     problems.push('APP_ENCRYPTION_KEY must be a fresh base64/hex value that decodes to exactly 32 bytes');

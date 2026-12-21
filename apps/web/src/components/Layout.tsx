@@ -175,7 +175,7 @@ export function Layout() {
   };
 
   return (
-    <div className="pub flex min-h-screen flex-col overflow-x-hidden bg-paper text-ink-900">
+    <div className="pub flex min-h-screen flex-col overflow-x-clip bg-paper text-ink-900">
       <a href="#main-content" className="skip-link" onClick={skipToMain}>
         {t('Skip to main content', 'പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക')}
       </a>
