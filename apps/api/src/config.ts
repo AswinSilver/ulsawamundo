@@ -97,7 +97,7 @@ export const config = {
   },
   webauthn: {
     rpID: optional('WEBAUTHN_RP_ID', 'localhost'),
-    rpName: optional('WEBAUTHN_RP_NAME', 'ULSAVAM KERALA'),
+    rpName: optional('WEBAUTHN_RP_NAME', 'ULSAVAMUNDO'),
     origins: optional('WEBAUTHN_ORIGINS', 'http://localhost:5173,http://localhost:8787')
       .split(',')
       .map((s) => s.trim())

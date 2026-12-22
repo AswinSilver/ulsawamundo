@@ -2,7 +2,7 @@ import fs from 'node:fs';
 const urls = ['https://www.keralatourism.org/event-calendar/', 'https://www.keralatourism.org/event/pooram/', 'https://www.keralatourism.org/event/feasts/', 'https://www.keralatourism.org/event/traditional-festivals/'];
 for (const u of urls) {
   const name = u.replace('https://www.keralatourism.org/', '').replace(/\W+/g, '_');
-  const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 UlsavamKerala/1.0' } });
+  const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 Ulsavamundo/1.0' } });
   const html = await r.text();
   fs.writeFileSync(`data/raw/kt_${name}.html`, html);
   const text = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, '\n').split('\n').map(s => s.trim()).filter(Boolean);

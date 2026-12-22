@@ -1,6 +1,6 @@
 import json, sys, time, urllib.parse, urllib.request
 sys.stdout.reconfigure(encoding="utf-8")
-UA = {"User-Agent": "ulsavam-kerala/1.0 (community festival atlas; educational)"}
+UA = {"User-Agent": "ulsavamundo/1.0 (community festival atlas; educational)"}
 q = '[out:json][timeout:170];(nwr["amenity"="place_of_worship"]["religion"~"^(hindu|christian)$"]["name"](8.18,74.80,12.85,77.55););out center;'
 eps = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 for attempt in range(2):

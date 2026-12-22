@@ -10,7 +10,7 @@ import sharp from 'sharp';
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const MEDIA = path.join(ROOT, 'apps/api/storage/media');
 const OUT = path.join(ROOT, 'data/seed/photos.json');
-const UA = 'UlsavamKerala/1.0 (festival discovery platform; seed photo import; educational)';
+const UA = 'Ulsavamundo/1.0 (festival discovery platform; seed photo import; educational)';
 
 const manifest = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { items: [] };
 const existing = new Map(manifest.items.filter((i) => i.source_url).map((i) => [i.source_url, i]));

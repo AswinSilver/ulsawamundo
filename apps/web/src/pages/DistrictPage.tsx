@@ -52,7 +52,7 @@ export default function DistrictPage() {
                     ...(d.description ? { description: d.description } : {}),
                   },
                   breadcrumbJsonLd(origin, [
-                    { name: 'ULSAVAM KERALA', path: '/' },
+                    { name: 'ULSAVAMUNDO', path: '/' },
                     { name: districtName ?? d.name, path: `/districts/${d.slug}` },
                   ]),
                 ],

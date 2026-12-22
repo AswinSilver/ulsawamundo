@@ -8,8 +8,8 @@ export default function AboutPage() {
   usePageMeta({
     title: t('About', 'കുറിച്ച്'),
     description: t(
-      'How ULSAVAM KERALA builds its map of Kerala’s ulsavams and perunnals: real district boundaries, hand-checked dates, sources for every edition and no guessed entries.',
-      'കേരളത്തിലെ ഉത്സവങ്ങളുടെയും പെരുന്നാളുകളുടെയും മാപ്പ് ULSAVAM KERALA എങ്ങനെ നിർമ്മിക്കുന്നു: യഥാർത്ഥ ജില്ലാ അതിർത്തികൾ, കൈകൊണ്ട് പരിശോധിച്ച തീയതികൾ, ഓരോ പതിപ്പിനും സ്രോതസ്സ്, ഊഹാപോഹങ്ങളില്ല.',
+      'How ULSAVAMUNDO builds its map of Kerala’s ulsavams and perunnals: real district boundaries, hand-checked dates, sources for every edition and no guessed entries.',
+      'കേരളത്തിലെ ഉത്സവങ്ങളുടെയും പെരുന്നാളുകളുടെയും മാപ്പ് ULSAVAMUNDO എങ്ങനെ നിർമ്മിക്കുന്നു: യഥാർത്ഥ ജില്ലാ അതിർത്തികൾ, കൈകൊണ്ട് പരിശോധിച്ച തീയതികൾ, ഓരോ പതിപ്പിനും സ്രോതസ്സ്, ഊഹാപോഹങ്ങളില്ല.',
     ),
     path: '/about',
   });
@@ -84,8 +84,8 @@ export default function AboutPage() {
         </h1>
         <p className="mt-4 text-[17px] leading-[1.7] text-ink-700">
           {t(
-            'ULSAVAM KERALA starts with a 3D district map. Open a district, see its taluks and the ulsavams and perunnals people have added there. Dates are kept year by year, so an unannounced festival stays empty instead of borrowing last year’s date.',
-            'ULSAVAM KERALA ആരംഭിക്കുന്നത് ഒരു 3D ജില്ലാ മാപ്പിലാണ്. ഒരു ജില്ല തുറന്ന് അതിലെ താലൂക്കുകളും ആളുകൾ ചേർത്ത ഉത്സവങ്ങളും പെരുന്നാളുകളും കാണുക. തീയതികൾ വർഷം തോറും വെവ്വേറെ സൂക്ഷിക്കുന്നു, അതിനാൽ പ്രഖ്യാപിക്കാത്ത ഉത്സവം കഴിഞ്ഞ വർഷത്തെ തീയതി കടമെടുക്കാതെ ഒഴിഞ്ഞുതന്നെ നിൽക്കും.',
+            'ULSAVAMUNDO starts with a 3D district map. Open a district, see its taluks and the ulsavams and perunnals people have added there. Dates are kept year by year, so an unannounced festival stays empty instead of borrowing last year’s date.',
+            'ULSAVAMUNDO ആരംഭിക്കുന്നത് ഒരു 3D ജില്ലാ മാപ്പിലാണ്. ഒരു ജില്ല തുറന്ന് അതിലെ താലൂക്കുകളും ആളുകൾ ചേർത്ത ഉത്സവങ്ങളും പെരുന്നാളുകളും കാണുക. തീയതികൾ വർഷം തോറും വെവ്വേറെ സൂക്ഷിക്കുന്നു, അതിനാൽ പ്രഖ്യാപിക്കാത്ത ഉത്സവം കഴിഞ്ഞ വർഷത്തെ തീയതി കടമെടുക്കാതെ ഒഴിഞ്ഞുതന്നെ നിൽക്കും.',
           )}
         </p>
       </div>
@@ -194,8 +194,8 @@ export default function AboutPage() {
           <h2 className="font-display text-[20px] font-semibold leading-snug text-ink-900">{t('For the record', 'രേഖയ്ക്കായി')}</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
             {t(
-              'ULSAVAM KERALA is an independent, non-commercial community reference. Festival dates can change at short notice, so confirm locally with the temple or parish committee before travelling.',
-              'ULSAVAM KERALA ഒരു സ്വതന്ത്ര, വാണിജ്യേതര സമൂഹ റഫറൻസാണ്. ഉത്സവ തീയതികൾ അപ്രതീക്ഷിതമായി മാറാം, അതിനാൽ യാത്രയ്ക്ക് മുൻപ് ക്ഷേത്രത്തിലോ ഇടവക കമ്മിറ്റിയിലോ നേരിട്ട് സ്ഥിരീകരിക്കുക.',
+              'ULSAVAMUNDO is an independent, non-commercial community reference. Festival dates can change at short notice, so confirm locally with the temple or parish committee before travelling.',
+              'ULSAVAMUNDO ഒരു സ്വതന്ത്ര, വാണിജ്യേതര സമൂഹ റഫറൻസാണ്. ഉത്സവ തീയതികൾ അപ്രതീക്ഷിതമായി മാറാം, അതിനാൽ യാത്രയ്ക്ക് മുൻപ് ക്ഷേത്രത്തിലോ ഇടവക കമ്മിറ്റിയിലോ നേരിട്ട് സ്ഥിരീകരിക്കുക.',
             )}
           </p>
         </section>

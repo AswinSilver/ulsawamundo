@@ -9,7 +9,7 @@ import sharp from 'sharp';
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const MEDIA = path.join(ROOT, 'apps/api/storage/media');
 const OUT = path.join(ROOT, 'data/seed/photos.json');
-const UA = 'UlsavamKerala/1.0 (festival discovery platform; seed photo import; educational)';
+const UA = 'Ulsavamundo/1.0 (festival discovery platform; seed photo import; educational)';
 const MAX_INSTITUTION_ITEMS = Number(process.env.MAX_INST_ITEMS ?? 170);
 const MAX_PER_INSTITUTION = 2;
 

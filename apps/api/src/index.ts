@@ -42,7 +42,7 @@ async function main() {
   await assertProductionOwnerNotDev();
   await app.listen({ port: config.port, host: config.host });
   // eslint-disable-next-line no-console
-  console.log(`ULSAVAM KERALA API listening on http://${config.host}:${config.port} (${config.nodeEnv})`);
+  console.log(`ULSAVAMUNDO API listening on http://${config.host}:${config.port} (${config.nodeEnv})`);
   const shutdown = async (signal: string) => {
     // eslint-disable-next-line no-console
     console.log(`\n${signal} received — shutting down…`);

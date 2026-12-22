@@ -83,7 +83,7 @@ export default function TalukPage() {
                       },
                     },
                     breadcrumbJsonLd(origin, [
-                      { name: 'ULSAVAM KERALA', path: '/' },
+                      { name: 'ULSAVAMUNDO', path: '/' },
                       { name: td.district.name, path: `/districts/${td.district.slug}` },
                       { name: tp.name, path: `/taluks/${tp.id}` },
                     ]),

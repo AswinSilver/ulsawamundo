@@ -236,7 +236,7 @@ function TotpPanel({ enabled, onChanged }: { enabled: boolean; onChanged: () => 
                 <code className="min-w-0 flex-1 break-all rounded-lg bg-forest-950 px-3 py-2 font-sans text-xs tracking-wider text-gold-300">{setup.secret}</code>
                 <button type="button" onClick={copySecret} className="btn-outline btn-sm shrink-0">{copied ? <CheckCircle2 size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}</button>
               </div>
-              <p><strong className="text-forest-900">3.</strong> Enter the 6-digit code the app shows for ULSAVAM KERALA to confirm.</p>
+              <p><strong className="text-forest-900">3.</strong> Enter the 6-digit code the app shows for ULSAVAMUNDO to confirm.</p>
             </div>
           </div>
           <form onSubmit={enable} className="flex flex-wrap items-end gap-2.5" noValidate>

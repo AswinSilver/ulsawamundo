@@ -25,7 +25,7 @@ SELECT ?item ?label ?desc ?coord ?kind ?image ?website ?denomLabel ?religionLabe
 }`;
 const url = 'https://qlever.cs.uni-freiburg.de/api/wikidata?query=' + encodeURIComponent(Q);
 const t = Date.now();
-const r = await fetch(url, { headers: { Accept: 'application/sparql-results+json', 'User-Agent': 'UlsavamKerala/1.0 (community festival atlas)' } });
+const r = await fetch(url, { headers: { Accept: 'application/sparql-results+json', 'User-Agent': 'Ulsavamundo/1.0 (community festival atlas)' } });
 if (!r.ok) { console.error('HTTP', r.status, (await r.text()).slice(0, 300)); process.exit(1); }
 const js = await r.json();
 const rows = js.results.bindings.map(b => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])));

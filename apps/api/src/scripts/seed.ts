@@ -1,5 +1,5 @@
 /* eslint-disable no-console */
-// Seeds ULSAVAM KERALA from real, attributed open data:
+// Seeds ULSAVAMUNDO from real, attributed open data:
 //  • Districts & taluks: Census of India boundaries via github.com/geohacker/kerala (GeoJSON)
 //  • Institutions: OpenStreetMap contributors (ODbL) + Wikidata (CC0), merged & located with PostGIS
 //  • Photos: Wikimedia Commons files (with attribution + licence from the manifest built by data/scripts/fetch_photos.mjs)
@@ -398,7 +398,7 @@ async function seedFestivalPhotos() {
 }
 
 async function main() {
-  console.log('Seeding ULSAVAM KERALA…');
+  console.log('Seeding ULSAVAMUNDO…');
   await seedGeography();
   await seedInstitutions();
   await seedFestivals();

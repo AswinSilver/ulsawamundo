@@ -5,7 +5,7 @@ for (const q of queries) {
   const window = process.env.NEWS_WINDOW ? ` ${process.env.NEWS_WINDOW}` : '';
   const u = 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + window) + '&hl=en-IN&gl=IN&ceid=IN:en';
   try {
-    const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 UlsavamKerala/1.0' } });
+    const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 Ulsavamundo/1.0' } });
     const xml = await r.text();
     const limit = Number(process.env.NEWS_LIMIT || 8);
     const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, limit).map((m) => {

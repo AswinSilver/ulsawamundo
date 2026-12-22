@@ -7,8 +7,8 @@ export default function NotFoundPage() {
   usePageMeta({
     title: t('Page not found', 'പേജ് കണ്ടെത്തിയില്ല'),
     description: t(
-      'This path does not lead to a page on ULSAVAM KERALA.',
-      'ഈ വഴി ULSAVAM KERALA-യിലെ ഒരു പേജിലേക്ക് നയിക്കുന്നില്ല.',
+      'This path does not lead to a page on ULSAVAMUNDO.',
+      'ഈ വഴി ULSAVAMUNDO-യിലെ ഒരു പേജിലേക്ക് നയിക്കുന്നില്ല.',
     ),
     noindex: true,
   });

@@ -140,7 +140,7 @@ function AdminShell() {
           </div>
         </main>
         <footer className="border-t border-forest-900/[0.07] px-4 py-4 text-center text-xs text-ink-500 sm:px-7">
-          ULSAVAM KERALA owner panel, private &amp; not indexed, every action is written to the audit log
+          ULSAVAMUNDO owner panel, private &amp; not indexed, every action is written to the audit log
         </footer>
       </div>
     </div>

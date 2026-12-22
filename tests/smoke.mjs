@@ -1,4 +1,4 @@
-﻿// End-to-end smoke test for the ULSAVAM KERALA API (public + admin + moderation flow).
+﻿// End-to-end smoke test for the ULSAVAMUNDO API (public + admin + moderation flow).
 //
 // Run from the repository root against a running API and a freshly seeded database:
 //   npm run db:seed

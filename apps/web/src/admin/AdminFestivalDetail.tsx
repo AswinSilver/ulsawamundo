@@ -604,7 +604,7 @@ function FestivalPhotosSection({ festivalId, photos, editions, onChanged }: { fe
         <p className="mt-0.5 text-xs leading-relaxed text-ink-500">JPEG, PNG or WebP, up to 6 files and 8 MB each. Re-encoded to WebP with thumbnails and metadata stripped.</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-4">
           <AField label="Caption" optional><input value={caption} onChange={(e) => setCaption(e.target.value)} className="input !py-2 !text-xs" maxLength={200} /></AField>
-          <AField label="Attribution"><input value={attribution} onChange={(e) => setAttribution(e.target.value)} className="input !py-2 !text-xs" maxLength={200} placeholder="ULSAVAM KERALA" /></AField>
+          <AField label="Attribution"><input value={attribution} onChange={(e) => setAttribution(e.target.value)} className="input !py-2 !text-xs" maxLength={200} placeholder="ULSAVAMUNDO" /></AField>
           <AField label="Licence" optional><input value={license} onChange={(e) => setLicense(e.target.value)} className="input !py-2 !text-xs" maxLength={80} /></AField>
           <AField label="Edition" optional>
             <select value={editionId} onChange={(e) => setEditionId(e.target.value)} className="input !py-2 !text-xs">
@@ -668,7 +668,7 @@ function FestivalPhotoRow({ photo, editions, busy, onPatch, onDelete }: { photo:
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             {dirty && (
-              <button type="button" disabled={busy !== null} onClick={() => onPatch(id, { caption: caption || null, attribution: attribution || 'ULSAVAM KERALA', license: license || null, edition_id: editionId || null }, `save-${id}`)} className="btn-primary btn-sm">
+              <button type="button" disabled={busy !== null} onClick={() => onPatch(id, { caption: caption || null, attribution: attribution || 'ULSAVAMUNDO', license: license || null, edition_id: editionId || null }, `save-${id}`)} className="btn-primary btn-sm">
                 {busy === `save-${id}` ? <Spinner /> : <Save size={13} />} Save details
               </button>
             )}

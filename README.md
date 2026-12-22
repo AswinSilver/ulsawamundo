@@ -1,4 +1,4 @@
-# ULSAVAM KERALA
+# ULSAVAMUNDO
 
 A simple, community-powered festival tracker for Kerala: a map-first site that shows the ulsavams, poorams, velas and perunnals celebrated at the state's temples and churches, with the date and the place for each — contributed by the community and checked by hand before publishing.
 
@@ -250,10 +250,11 @@ All submissions are stored in separate pending tables (`community_submissions`, 
 ## Production checklist
 
 1. Provision PostgreSQL 14+ with PostGIS; run `npm run db:migrate` and `npm run db:seed` (or import your own data), then `npm run admin:create` for the owner.
-2. Set all variables in `apps/api/.env` from `.env.example`: strong random `IP_HASH_SALT` / `APP_ENCRYPTION_KEY`, `NODE_ENV=production`, `ADMIN_COOKIE_SECURE=true`, HTTPS origins in `PUBLIC_ORIGIN` / `WEBAUTHN_ORIGINS`, and S3 storage credentials.
+2. Set all variables in `apps/api/.env` from `.env.example`: strong random `IP_HASH_SALT` / `APP_ENCRYPTION_KEY`, `NODE_ENV=production`, `ADMIN_COOKIE_SECURE=true`, HTTPS origins in `PUBLIC_ORIGIN` / `WEBAUTHN_ORIGINS`, and the storage driver settings (`STORAGE_DRIVER`, `MEDIA_BASE_URL`, and the matching S3 or Supabase credentials).
 3. Set a random `ADMIN_PATH` slug (for example `rm9248ucl10`) so the owner panel is not guessable at `/admin`. When running `npm run admin:create` against the production database from your own machine, set `$env:APP_ENCRYPTION_KEY` to the same value as the production host first so the encrypted TOTP secret is readable by the server; then sign in at `/<ADMIN_PATH>`. `npm run build` and run `npm start` behind an HTTPS reverse proxy (Caddy/nginx) that forwards to `127.0.0.1:8787`. Keep `TRUST_PROXY=loopback` unless your proxy is elsewhere; set `ADMIN_ALLOWED_CIDRS` if the owner panel should only be reachable over a VPN/private network.
-4. Keep `.env`, database backups and object storage private. Serve public media through `MEDIA_BASE_URL` (CDN or `/media`).
-5. Re-verify festival editions annually from published sources and add each year as a new edition; never copy dates forward.
+4. To serve the site on a custom domain, point the domain at the host and set `PUBLIC_ORIGIN`, `WEBAUTHN_RP_ID` and `WEBAUTHN_ORIGINS` to that domain, then redeploy. Canonical links, Open Graph URLs and the sitemap follow `PUBLIC_ORIGIN`. Passkeys are bound to `WEBAUTHN_RP_ID`, so passkeys enrolled on an old hostname must be re-enrolled on the new one; TOTP sign-in is unaffected.
+5. Keep `.env`, database backups and object storage private. Serve public media through `MEDIA_BASE_URL` (CDN or `/media`).
+6. Re-verify festival editions annually from published sources and add each year as a new edition; never copy dates forward.
 
 ---
 

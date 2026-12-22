@@ -2,7 +2,7 @@
   "name": "ulsavam-kerala",
   "version": "1.0.0",
   "private": true,
-  "description": "ULSAVAM KERALA - a community-powered festival discovery platform for Kerala's temples, churches and celebrations.",
+  "description": "ULSAVAMUNDO - a community-powered festival discovery platform for Kerala's temples, churches and celebrations.",
   "workspaces": ["apps/*"],
   "scripts": {
     "dev": "concurrently -n API,WEB -c green,yellow \"npm run dev -w @ulsavam/api\" \"npm run dev -w @ulsavam/web\"",

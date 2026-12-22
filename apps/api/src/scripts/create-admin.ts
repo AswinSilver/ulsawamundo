@@ -40,7 +40,7 @@ function arg(name: string): string | undefined {
 }
 
 async function main() {
-  console.log('\nULSAVAM KERALA — owner account setup');
+  console.log('\nULSAVAMUNDO — owner account setup');
   console.log('This creates the single private administrator account. There is no default password.\n');
 
   const existing = await one<{ username: string }>(`SELECT username FROM admin_users LIMIT 1`);

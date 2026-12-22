@@ -280,7 +280,7 @@ export const adminFestivalRoutes: FastifyPluginAsync = async (fastify) => {
     const { fields, files } = await readMultipart(req);
     if (!files.length) throw new HttpError(422, 'Choose at least one image to upload.', 'validation_error');
     const caption = cleanLine(fields.caption ?? '', 200) || null;
-    const attribution = cleanLine(fields.attribution ?? '', 200) || 'ULSAVAM KERALA';
+    const attribution = cleanLine(fields.attribution ?? '', 200) || 'ULSAVAMUNDO';
     const license = cleanLine(fields.license ?? '', 80) || null;
     const sourceUrl = fields.source_url ? safeHttpUrl(fields.source_url) : null;
     if (fields.source_url && !sourceUrl) throw new HttpError(422, 'Source link must be a valid http(s) URL.', 'validation_error');
@@ -325,7 +325,7 @@ export const adminFestivalRoutes: FastifyPluginAsync = async (fastify) => {
     const params: unknown[] = [photoId];
     const set = (c: string, v: unknown) => { params.push(v); sets.push(`${c} = $${params.length}`); };
     if (p.caption !== undefined) set('caption', cleanLine(p.caption ?? '', 200) || null);
-    if (p.attribution !== undefined) set('attribution', cleanLine(p.attribution, 200) || 'ULSAVAM KERALA');
+    if (p.attribution !== undefined) set('attribution', cleanLine(p.attribution, 200) || 'ULSAVAMUNDO');
     if (p.license !== undefined) set('license', cleanLine(p.license ?? '', 80) || null);
     if (p.status !== undefined) set('status', p.status);
     if (p.edition_id !== undefined) set('edition_id', p.edition_id);

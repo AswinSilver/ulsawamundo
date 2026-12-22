@@ -60,7 +60,7 @@ export default function InstitutionPage() {
               },
             },
             breadcrumbJsonLd(origin, [
-              { name: 'ULSAVAM KERALA', path: '/' },
+              { name: 'ULSAVAMUNDO', path: '/' },
               { name: d.district.name, path: `/districts/${d.district.slug}` },
               { name: d.name, path: `/institutions/${d.slug}` },
             ]),

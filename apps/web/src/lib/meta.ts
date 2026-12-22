@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useI18n } from '@/lib/i18n';
 
-export const SITE_NAME = 'ULSAVAM KERALA';
+export const SITE_NAME = 'ULSAVAMUNDO';
 export const DEFAULT_DESCRIPTION =
   "Ulsavams, poorams, velas and perunnals across Kerala's temples and churches: dates, places and a district map. Every entry is checked by hand before it is published.";
 export const DEFAULT_OG_IMAGE = '/og-image.png';
@@ -16,7 +16,7 @@ export type OgType = 'website' | 'place';
 
 export interface PageMetaInput {
   /**
-   * Page title without the "| ULSAVAM KERALA" suffix. Pass null while the data for
+   * Page title without the "| ULSAVAMUNDO" suffix. Pass null while the data for
    * a page is still loading (or on error pages) to leave the current title alone.
    */
   title: string | null;
@@ -142,7 +142,7 @@ export function usePageMeta(input: PageMetaInput): void {
 
     const url = absoluteUrl(path, origin);
     const image = absoluteUrl(imageInput || DEFAULT_OG_IMAGE, origin);
-    const alt = imageAlt.trim() || 'ULSAVAM KERALA: Kerala ulsavam and perunnal map';
+    const alt = imageAlt.trim() || 'ULSAVAMUNDO: Kerala ulsavam and perunnal map';
     const locale = lang === 'ml' ? 'ml_IN' : 'en_IN';
     const alternateLocale = lang === 'ml' ? 'en_IN' : 'ml_IN';
 

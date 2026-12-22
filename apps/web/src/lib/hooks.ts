@@ -43,7 +43,7 @@ export function usePageTitle(title: string | null | undefined) {
   useEffect(() => {
     if (!title) return;
     const prev = document.title;
-    document.title = `${title} | ULSAVAM KERALA`;
+    document.title = `${title} | ULSAVAMUNDO`;
     return () => {
       document.title = prev;
     };

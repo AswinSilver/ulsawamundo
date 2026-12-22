@@ -4,7 +4,7 @@ const out = {};
 for (const title of titles) {
   try {
     const u = 'https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=extracts&explaintext=1&titles=' + encodeURIComponent(title);
-    const r = await fetch(u, { headers: { 'User-Agent': 'UlsavamKerala/1.0 (research; contact dev@example.org)' } });
+    const r = await fetch(u, { headers: { 'User-Agent': 'Ulsavamundo/1.0 (research; contact dev@example.org)' } });
     const j = await r.json();
     for (const p of Object.values(j.query.pages)) {
       if (p.extract) out[p.title] = p.extract;

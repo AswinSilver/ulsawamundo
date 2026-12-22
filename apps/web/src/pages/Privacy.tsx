@@ -13,8 +13,8 @@ export default function PrivacyPage() {
   const { t } = useI18n();
   const title = t('Privacy notice', 'സ്വകാര്യതാ നോട്ടീസ്');
   const description = t(
-    'What ULSAVAM KERALA stores when you browse, contribute or open the private moderation area, why it is kept, and how to ask for a correction or removal.',
-    'സൈറ്റ് കാണുമ്പോൾ, സംഭാവന അയയ്ക്കുമ്പോൾ, അല്ലെങ്കിൽ സ്വകാര്യ മോഡറേഷൻ മേഖല തുറക്കുമ്പോൾ ULSAVAM KERALA എന്താണ് സൂക്ഷിക്കുന്നത്, എന്തിന്, തിരുത്തലോ നീക്കലോ എങ്ങനെ അഭ്യർത്ഥിക്കാം.',
+    'What ULSAVAMUNDO stores when you browse, contribute or open the private moderation area, why it is kept, and how to ask for a correction or removal.',
+    'സൈറ്റ് കാണുമ്പോൾ, സംഭാവന അയയ്ക്കുമ്പോൾ, അല്ലെങ്കിൽ സ്വകാര്യ മോഡറേഷൻ മേഖല തുറക്കുമ്പോൾ ULSAVAMUNDO എന്താണ് സൂക്ഷിക്കുന്നത്, എന്തിന്, തിരുത്തലോ നീക്കലോ എങ്ങനെ അഭ്യർത്ഥിക്കാം.',
   );
   const origin = window.location.origin;
 
@@ -26,15 +26,15 @@ export default function PrivacyPage() {
       '@graph': [
         {
           '@type': 'WebPage',
-          name: `${title} | ULSAVAM KERALA`,
+          name: `${title} | ULSAVAMUNDO`,
           description,
           url: `${origin}/privacy`,
           dateModified: UPDATED_ISO,
           inLanguage: ['en-IN', 'ml-IN'],
-          isPartOf: { '@type': 'WebSite', name: 'ULSAVAM KERALA', url: `${origin}/` },
+          isPartOf: { '@type': 'WebSite', name: 'ULSAVAMUNDO', url: `${origin}/` },
         },
         breadcrumbJsonLd(origin, [
-          { name: 'ULSAVAM KERALA', path: '/' },
+          { name: 'ULSAVAMUNDO', path: '/' },
           { name: title, path: '/privacy' },
         ]),
       ],
@@ -250,8 +250,8 @@ export default function PrivacyPage() {
         <h1 className="font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.01em] text-ink-900 sm:text-[40px]">{title}</h1>
         <p className="mt-4 text-[17px] leading-[1.7] text-ink-700">
           {t(
-            'ULSAVAM KERALA is a community reference map with no public accounts, no analytics and no advertising. This page explains, in plain terms, what the site stores and why.',
-            'ULSAVAM KERALA പൊതുജനങ്ങൾക്ക് അക്കൗണ്ട് ഇല്ലാത്ത, അനലിറ്റിക്സും പരസ്യവുമില്ലാത്ത ഒരു സമൂഹ റഫറൻസ് മാപ്പാണ്. സൈറ്റ് എന്താണ് സൂക്ഷിക്കുന്നത്, എന്തിനുവേണ്ടി എന്ന് ലളിതമായി ഇവിടെ വിശദീകരിക്കുന്നു.',
+            'ULSAVAMUNDO is a community reference map with no public accounts, no analytics and no advertising. This page explains, in plain terms, what the site stores and why.',
+            'ULSAVAMUNDO പൊതുജനങ്ങൾക്ക് അക്കൗണ്ട് ഇല്ലാത്ത, അനലിറ്റിക്സും പരസ്യവുമില്ലാത്ത ഒരു സമൂഹ റഫറൻസ് മാപ്പാണ്. സൈറ്റ് എന്താണ് സൂക്ഷിക്കുന്നത്, എന്തിനുവേണ്ടി എന്ന് ലളിതമായി ഇവിടെ വിശദീകരിക്കുന്നു.',
           )}
         </p>
         <p className="tnum mt-4 text-sm text-ink-500">{t('Last updated: 21 December 2026', 'അവസാനം പുതുക്കിയത്: 2026 ഡിസംബർ 21')}</p>

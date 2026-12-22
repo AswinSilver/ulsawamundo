@@ -63,16 +63,16 @@ export function Logo({ light, compact, markOnly }: { light?: boolean; compact?: 
     <Link
       to="/"
       className="group inline-flex items-center gap-2.5 no-underline"
-      aria-label="ULSAVAM KERALA, home"
+      aria-label="ULSAVAMUNDO, home"
     >
       <span className={clsx('shrink-0 text-ink-900', compact ? 'h-7 w-7' : 'h-9 w-[34px]')}>
         <LampGlyph />
       </span>
       {!compact && !markOnly && (
         <span className="flex flex-col justify-center leading-none">
-          <span className="font-ml text-[19px] font-semibold leading-none text-ink-900">ഉത്സവം</span>
+          <span className="font-ml text-[17px] font-semibold leading-none text-ink-900">ഉത്സവമുണ്ടോ</span>
           <span className={clsx('mt-1 font-display text-[13px] font-semibold leading-none', light ? 'text-paper' : 'text-ink-600')}>
-            Ulsavam Kerala
+            Ulsavamundo
           </span>
         </span>
       )}

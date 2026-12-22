@@ -31,8 +31,8 @@ export default function HomePage() {
     path: '/',
     jsonLd: {
       '@type': 'WebSite',
-      name: 'ULSAVAM KERALA',
-      alternateName: 'ഉത്സവം കേരളം',
+      name: 'ULSAVAMUNDO',
+      alternateName: 'ഉത്സവമുണ്ടോ',
       url: `${origin}/`,
       inLanguage: ['en', 'ml'],
       description,

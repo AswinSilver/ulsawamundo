@@ -57,7 +57,7 @@ async function insertFestivalPhoto(client: Client, festivalId: string, keys: { s
   await client.query(
     `INSERT INTO festival_photos (festival_id, edition_id, storage_key, thumb_key, medium_key, width, height, caption, attribution, license, source_url)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NULL, NULL)`,
-    [festivalId, opts.editionId ?? null, keys.storageKey, keys.thumbKey, keys.mediumKey, photo.width ?? null, photo.height ?? null, opts.caption ?? null, 'ULSAVAM Kerala community contribution'],
+    [festivalId, opts.editionId ?? null, keys.storageKey, keys.thumbKey, keys.mediumKey, photo.width ?? null, photo.height ?? null, opts.caption ?? null, 'ULSAVAMUNDO community contribution'],
   );
 }
 

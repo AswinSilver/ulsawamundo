@@ -9,8 +9,8 @@ export default function TermsPage() {
   const { t } = useI18n();
   const title = t('Terms of use', 'ഉപയോഗ നിബന്ധനകൾ');
   const description = t(
-    'Rules for using ULSAVAM KERALA and contributing ulsavam and perunnal dates: accuracy, moderation, photo rights and the limits of a community reference.',
-    'ULSAVAM KERALA ഉപയോഗിക്കുന്നതിനും ഉത്സവ-പെരുന്നാൾ തീയതികൾ സംഭാവന ചെയ്യുന്നതിനുമുള്ള നിയമങ്ങൾ: കൃത്യത, മോഡറേഷൻ, ഫോട്ടോ അവകാശങ്ങൾ, സമൂഹ റഫറൻസിന്റെ പരിധികൾ.',
+    'Rules for using ULSAVAMUNDO and contributing ulsavam and perunnal dates: accuracy, moderation, photo rights and the limits of a community reference.',
+    'ULSAVAMUNDO ഉപയോഗിക്കുന്നതിനും ഉത്സവ-പെരുന്നാൾ തീയതികൾ സംഭാവന ചെയ്യുന്നതിനുമുള്ള നിയമങ്ങൾ: കൃത്യത, മോഡറേഷൻ, ഫോട്ടോ അവകാശങ്ങൾ, സമൂഹ റഫറൻസിന്റെ പരിധികൾ.',
   );
   const origin = window.location.origin;
 
@@ -22,15 +22,15 @@ export default function TermsPage() {
       '@graph': [
         {
           '@type': 'WebPage',
-          name: `${title} | ULSAVAM KERALA`,
+          name: `${title} | ULSAVAMUNDO`,
           description,
           url: `${origin}/terms`,
           dateModified: UPDATED_ISO,
           inLanguage: ['en-IN', 'ml-IN'],
-          isPartOf: { '@type': 'WebSite', name: 'ULSAVAM KERALA', url: `${origin}/` },
+          isPartOf: { '@type': 'WebSite', name: 'ULSAVAMUNDO', url: `${origin}/` },
         },
         breadcrumbJsonLd(origin, [
-          { name: 'ULSAVAM KERALA', path: '/' },
+          { name: 'ULSAVAMUNDO', path: '/' },
           { name: title, path: '/terms' },
         ]),
       ],
@@ -45,8 +45,8 @@ export default function TermsPage() {
         <>
           <p>
             {t(
-              'ULSAVAM KERALA is a free community reference to ulsavams, poorams, velas and perunnals at temples and churches in Kerala, organised by district, taluk and place. By browsing the site or sending a contribution, you accept these terms and the ',
-              'കേരളത്തിലെ ക്ഷേത്രങ്ങളിലും പള്ളികളിലും നടക്കുന്ന ഉത്സവങ്ങൾ, പൂരങ്ങൾ, വേലകൾ, പെരുന്നാളുകൾ എന്നിവ ജില്ല, താലൂക്ക്, സ്ഥലം അനുസരിച്ച് ക്രമീകരിച്ച ഒരു സൗജന്യ സമൂഹ റഫറൻസാണ് ULSAVAM KERALA. സൈറ്റ് കാണുന്നതിലൂടെയോ സംഭാവന അയയ്ക്കുന്നതിലൂടെയോ നിങ്ങൾ ഈ നിബന്ധനകളും ',
+              'ULSAVAMUNDO is a free community reference to ulsavams, poorams, velas and perunnals at temples and churches in Kerala, organised by district, taluk and place. By browsing the site or sending a contribution, you accept these terms and the ',
+              'കേരളത്തിലെ ക്ഷേത്രങ്ങളിലും പള്ളികളിലും നടക്കുന്ന ഉത്സവങ്ങൾ, പൂരങ്ങൾ, വേലകൾ, പെരുന്നാളുകൾ എന്നിവ ജില്ല, താലൂക്ക്, സ്ഥലം അനുസരിച്ച് ക്രമീകരിച്ച ഒരു സൗജന്യ സമൂഹ റഫറൻസാണ് ULSAVAMUNDO. സൈറ്റ് കാണുന്നതിലൂടെയോ സംഭാവന അയയ്ക്കുന്നതിലൂടെയോ നിങ്ങൾ ഈ നിബന്ധനകളും ',
             )}
             <Link to="/privacy" className="link-quiet">
               {t('privacy notice', 'സ്വകാര്യതാ നോട്ടീസും')}
@@ -115,8 +115,8 @@ export default function TermsPage() {
         <>
           <p>
             {t(
-              'You keep ownership of your photos. By sending a photo with a festival contribution you grant ULSAVAM KERALA a non-exclusive, worldwide, royalty-free licence to host, resize, crop, re-encode and display it on this site on the festival page it documents. Photos are published on festival pages only; temple and church pages do not show photos.',
-              'ഫോട്ടോകളുടെ ഉടമസ്ഥാവകാശം നിങ്ങൾക്ക് തന്നെ നിലനിൽക്കും. ഉത്സവ സംഭാവനയ്ക്കൊപ്പം ഫോട്ടോ അയയ്ക്കുന്നതിലൂടെ, അത് രേഖപ്പെടുത്തുന്ന ഉത്സവത്തിന്റെ പേജിൽ ഈ സൈറ്റിൽ സൂക്ഷിക്കാനും വലുപ്പം മാറ്റാനും ക്രോപ്പ് ചെയ്യാനും വീണ്ടും എൻകോഡ് ചെയ്യാനും പ്രദർശിപ്പിക്കാനും ആവശ്യമായ, ആഗോളവ്യാപകമായ, റോയൽറ്റി ഇല്ലാത്ത, എല്ലാവർക്കുമുള്ളതല്ലാത്ത ലൈസൻസ് ULSAVAM KERALA-യ്ക്ക് നൽകുന്നു. ഫോട്ടോകൾ ഉത്സവ പേജുകളിൽ മാത്രം പ്രസിദ്ധീകരിക്കുന്നു; ക്ഷേത്ര-പള്ളി പേജുകളിൽ ഫോട്ടോ കാണിക്കുന്നില്ല.',
+              'You keep ownership of your photos. By sending a photo with a festival contribution you grant ULSAVAMUNDO a non-exclusive, worldwide, royalty-free licence to host, resize, crop, re-encode and display it on this site on the festival page it documents. Photos are published on festival pages only; temple and church pages do not show photos.',
+              'ഫോട്ടോകളുടെ ഉടമസ്ഥാവകാശം നിങ്ങൾക്ക് തന്നെ നിലനിൽക്കും. ഉത്സവ സംഭാവനയ്ക്കൊപ്പം ഫോട്ടോ അയയ്ക്കുന്നതിലൂടെ, അത് രേഖപ്പെടുത്തുന്ന ഉത്സവത്തിന്റെ പേജിൽ ഈ സൈറ്റിൽ സൂക്ഷിക്കാനും വലുപ്പം മാറ്റാനും ക്രോപ്പ് ചെയ്യാനും വീണ്ടും എൻകോഡ് ചെയ്യാനും പ്രദർശിപ്പിക്കാനും ആവശ്യമായ, ആഗോളവ്യാപകമായ, റോയൽറ്റി ഇല്ലാത്ത, എല്ലാവർക്കുമുള്ളതല്ലാത്ത ലൈസൻസ് ULSAVAMUNDO-യ്ക്ക് നൽകുന്നു. ഫോട്ടോകൾ ഉത്സവ പേജുകളിൽ മാത്രം പ്രസിദ്ധീകരിക്കുന്നു; ക്ഷേത്ര-പള്ളി പേജുകളിൽ ഫോട്ടോ കാണിക്കുന്നില്ല.',
             )}
           </p>
           <p>
@@ -197,8 +197,8 @@ export default function TermsPage() {
           </p>
           <p>
             {t(
-              'This is a volunteer community reference, not an official announcement. To the fullest extent allowed by law, ULSAVAM KERALA is not liable for indirect or consequential loss, or for decisions taken in reliance on dates, maps or other content on the site. Nothing in these terms limits liability that cannot be limited by law.',
-              'ഇത് ഒരു സന്നദ്ധ സമൂഹ റഫറൻസാണ്, ഔദ്യോഗിക പ്രഖ്യാപനമല്ല. നിയമം അനുവദിക്കുന്ന പരമാവധി പരിധിവരെ, സൈറ്റിലെ തീയതികളെയോ മാപ്പുകളെയോ മറ്റ് ഉള്ളടക്കത്തെയോ ആശ്രയിച്ചുള്ള തീരുമാനങ്ങൾക്കോ പരോക്ഷമായതോ തുടർച്ചയായതോ ആയ നഷ്ടങ്ങൾക്കോ ULSAVAM KERALA ബാധ്യസ്ഥമല്ല. നിയമപ്രകാരം പരിമിതപ്പെടുത്താൻ കഴിയാത്ത ബാധ്യതകളെ ഈ നിബന്ധനകളൊന്നും പരിമിതപ്പെടുത്തുന്നില്ല.',
+              'This is a volunteer community reference, not an official announcement. To the fullest extent allowed by law, ULSAVAMUNDO is not liable for indirect or consequential loss, or for decisions taken in reliance on dates, maps or other content on the site. Nothing in these terms limits liability that cannot be limited by law.',
+              'ഇത് ഒരു സന്നദ്ധ സമൂഹ റഫറൻസാണ്, ഔദ്യോഗിക പ്രഖ്യാപനമല്ല. നിയമം അനുവദിക്കുന്ന പരമാവധി പരിധിവരെ, സൈറ്റിലെ തീയതികളെയോ മാപ്പുകളെയോ മറ്റ് ഉള്ളടക്കത്തെയോ ആശ്രയിച്ചുള്ള തീരുമാനങ്ങൾക്കോ പരോക്ഷമായതോ തുടർച്ചയായതോ ആയ നഷ്ടങ്ങൾക്കോ ULSAVAMUNDO ബാധ്യസ്ഥമല്ല. നിയമപ്രകാരം പരിമിതപ്പെടുത്താൻ കഴിയാത്ത ബാധ്യതകളെ ഈ നിബന്ധനകളൊന്നും പരിമിതപ്പെടുത്തുന്നില്ല.',
             )}
           </p>
         </>
@@ -237,8 +237,8 @@ export default function TermsPage() {
         <h1 className="font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.01em] text-ink-900 sm:text-[40px]">{title}</h1>
         <p className="mt-4 text-[17px] leading-[1.7] text-ink-700">
           {t(
-            'ULSAVAM KERALA is an independent, non-commercial community reference. By browsing the site or sending a contribution, you accept these terms and the privacy notice.',
-            'ULSAVAM KERALA ഒരു സ്വതന്ത്ര, വാണിജ്യേതര സമൂഹ റഫറൻസാണ്. സൈറ്റ് കാണുന്നതിലൂടെയോ സംഭാവന അയയ്ക്കുന്നതിലൂടെയോ നിങ്ങൾ ഈ നിബന്ധനകളും സ്വകാര്യതാ നോട്ടീസും അംഗീകരിക്കുന്നു.',
+            'ULSAVAMUNDO is an independent, non-commercial community reference. By browsing the site or sending a contribution, you accept these terms and the privacy notice.',
+            'ULSAVAMUNDO ഒരു സ്വതന്ത്ര, വാണിജ്യേതര സമൂഹ റഫറൻസാണ്. സൈറ്റ് കാണുന്നതിലൂടെയോ സംഭാവന അയയ്ക്കുന്നതിലൂടെയോ നിങ്ങൾ ഈ നിബന്ധനകളും സ്വകാര്യതാ നോട്ടീസും അംഗീകരിക്കുന്നു.',
           )}
         </p>
         <p className="tnum mt-4 text-sm text-ink-500">{t('Last updated: 21 December 2026', 'അവസാനം പുതുക്കിയത്: 2026 ഡിസംബർ 21')}</p>

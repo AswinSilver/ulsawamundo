@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const r = await fetch('https://www.keralatourism.org/event/', { headers: { 'User-Agent': 'Mozilla/5.0 UlsavamKerala/1.0' } });
+const r = await fetch('https://www.keralatourism.org/event/', { headers: { 'User-Agent': 'Mozilla/5.0 Ulsavamundo/1.0' } });
 const html = await r.text();
 fs.writeFileSync('data/raw/keralatourism_event.html', html);
 const text = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, '\n').split('\n').map(s => s.trim()).filter(Boolean);

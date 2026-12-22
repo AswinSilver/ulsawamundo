@@ -10,7 +10,7 @@
 @tailwind utilities;
 
 /* ---------------------------------------------------------------------------
-   ULSAVAM KERALA design tokens
+   ULSAVAMUNDO design tokens
    The public site is a printed temple notice board and Malayalam panchangam:
    paper, ink, one flame accent, hairlines. Tokens are "r g b" triples so
    Tailwind opacity modifiers work. The private admin keeps the legacy values

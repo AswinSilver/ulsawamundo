@@ -112,7 +112,7 @@ export function verifyTotpCode(secret: string, code: string): boolean {
 }
 
 export function totpUri(username: string, secret: string): string {
-  return totp.keyuri(username, 'ULSAVAM KERALA Admin', secret);
+  return totp.keyuri(username, 'ULSAVAMUNDO Admin', secret);
 }
 
 // ---------------------------------------------------------------------------

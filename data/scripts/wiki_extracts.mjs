@@ -4,7 +4,7 @@ const out = {};
 for (let i = 0; i < titles.length; i += 10) {
   const chunk = titles.slice(i, i + 10);
   const u = 'https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=extracts&explaintext=1&exlimit=10&titles=' + encodeURIComponent(chunk.join('|'));
-  const r = await fetch(u, { headers: { 'User-Agent': 'UlsavamKerala/1.0 (research; contact dev@example.org)' } });
+  const r = await fetch(u, { headers: { 'User-Agent': 'Ulsavamundo/1.0 (research; contact dev@example.org)' } });
   const j = await r.json();
   for (const p of Object.values(j.query.pages)) {
     if (!p.extract) continue;

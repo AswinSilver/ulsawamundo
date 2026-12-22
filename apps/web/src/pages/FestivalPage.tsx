@@ -116,7 +116,7 @@ export default function FestivalPage() {
                 },
               },
               breadcrumbJsonLd(origin, [
-                { name: 'ULSAVAM KERALA', path: '/' },
+                { name: 'ULSAVAMUNDO', path: '/' },
                 { name: inst.district.name, path: `/districts/${inst.district.slug}` },
                 { name: inst.name, path: `/institutions/${inst.slug}` },
                 { name: d.name, path: `/festivals/${d.slug}` },
